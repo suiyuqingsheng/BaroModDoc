@@ -1,0 +1,99 @@
+name: Sync upstream and rebuild Chinese docs
+
+on:
+  schedule:
+    # 每天 UTC 03:00（北京时间 11:00）自动检查上游更新
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout zh-docs
+        uses: actions/checkout@v4
+        with:
+          ref: zh-docs
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/Regalis11/BaroModDoc.git
+
+      - name: Merge upstream main into zh-docs
+        id: merge
+        run: |
+          git fetch upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "zh-docs is already up to date with upstream/main."
+            echo "status=up-to-date" >> "$GITHUB_OUTPUT"
+          elif git merge --no-edit upstream/main; then
+            echo "status=merged" >> "$GITHUB_OUTPUT"
+          else
+            git merge --abort || true
+            echo "status=conflict" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fast-forward main to upstream/main when possible
+        if: steps.merge.outputs.status == 'merged'
+        continue-on-error: true
+        run: |
+          git fetch origin main
+          if git merge-base --is-ancestor origin/main upstream/main; then
+            git push origin upstream/main:refs/heads/main
+          else
+            echo "main has diverged from upstream/main; skipping fast-forward."
+          fi
+
+      - name: Setup .NET
+        if: steps.merge.outputs.status == 'merged'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Regenerate Chinese docs
+        if: steps.merge.outputs.status == 'merged'
+        run: dotnet run --project BaroAutoDocZh
+
+      - name: Commit and push sync result
+        if: steps.merge.outputs.status == 'merged'
+        id: push
+        run: |
+          git add docs translations
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate Chinese docs after upstream sync"
+          fi
+          git fetch origin zh-docs
+          if [ "$(git rev-list --count origin/zh-docs..HEAD)" != "0" ]; then
+            git push origin HEAD:zh-docs
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger GitHub Pages rebuild
+        if: steps.merge.outputs.status == 'merged' && steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: Open issue on merge conflict
+        if: steps.merge.outputs.status == 'conflict'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Upstream sync conflict - $(date -u +%Y-%m-%d)" \
+            --body "Merging Regalis11/BaroModDoc:main into \`zh-docs\` failed due to conflicts. Resolve them manually, then rerun the **Sync upstream and rebuild Chinese docs** workflow."
+          exit 1
