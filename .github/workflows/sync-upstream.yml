@@ -19,10 +19,10 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout zh-docs
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
-          ref: zh-docs
+          ref: main
           fetch-depth: 0
 
       - name: Configure git
@@ -31,12 +31,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/Regalis11/BaroModDoc.git
 
-      - name: Merge upstream main into zh-docs
+      - name: Merge upstream main into main
         id: merge
         run: |
           git fetch upstream main
           if git merge-base --is-ancestor upstream/main HEAD; then
-            echo "zh-docs is already up to date with upstream/main."
+            echo "main is already up to date with upstream/main."
             echo "status=up-to-date" >> "$GITHUB_OUTPUT"
           elif git merge --no-edit upstream/main; then
             echo "status=merged" >> "$GITHUB_OUTPUT"
@@ -44,22 +44,6 @@ jobs:
             git merge --abort || true
             echo "status=conflict" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Sync main with upstream/main
-        if: steps.merge.outputs.status == 'merged'
-        continue-on-error: true
-        run: |
-          git fetch origin main
-          git switch -C main-sync origin/main
-          if git merge-base --is-ancestor upstream/main HEAD; then
-            echo "main is already up to date with upstream/main."
-          elif git merge --no-edit upstream/main; then
-            git push origin HEAD:refs/heads/main
-          else
-            git merge --abort || true
-            echo "main merge with upstream/main failed; leaving main unchanged."
-          fi
-          git switch zh-docs
 
       - name: Setup .NET
         if: steps.merge.outputs.status == 'merged'
@@ -79,9 +63,9 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Regenerate Chinese docs after upstream sync"
           fi
-          git fetch origin zh-docs
-          if [ "$(git rev-list --count origin/zh-docs..HEAD)" != "0" ]; then
-            git push origin HEAD:zh-docs
+          git fetch origin main
+          if [ "$(git rev-list --count origin/main..HEAD)" != "0" ]; then
+            git push origin HEAD:main
             echo "pushed=true" >> "$GITHUB_OUTPUT"
           else
             echo "pushed=false" >> "$GITHUB_OUTPUT"
@@ -100,5 +84,5 @@ jobs:
         run: |
           gh issue create \
             --title "Upstream sync conflict - $(date -u +%Y-%m-%d)" \
-            --body "Merging Regalis11/BaroModDoc:main into \`zh-docs\` failed due to conflicts. Resolve them manually, then rerun the **Sync upstream and rebuild Chinese docs** workflow."
+            --body "Merging Regalis11/BaroModDoc:main into \`main\` failed due to conflicts. Resolve them manually, then rerun the **Sync upstream and rebuild Chinese docs** workflow."
           exit 1
