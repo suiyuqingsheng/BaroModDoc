@@ -45,16 +45,21 @@ jobs:
             echo "status=conflict" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Fast-forward main to upstream/main when possible
+      - name: Sync main with upstream/main
         if: steps.merge.outputs.status == 'merged'
         continue-on-error: true
         run: |
           git fetch origin main
-          if git merge-base --is-ancestor origin/main upstream/main; then
-            git push origin upstream/main:refs/heads/main
+          git switch -C main-sync origin/main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "main is already up to date with upstream/main."
+          elif git merge --no-edit upstream/main; then
+            git push origin HEAD:refs/heads/main
           else
-            echo "main has diverged from upstream/main; skipping fast-forward."
+            git merge --abort || true
+            echo "main merge with upstream/main failed; leaving main unchanged."
           fi
+          git switch zh-docs
 
       - name: Setup .NET
         if: steps.merge.outputs.status == 'merged'
