@@ -1,0 +1,5 @@
+{
+  "strings": {
+    "Events can also be triggered by any status effect, for example when some item is used, some monster spawned or killed, or when a player touches a trigger on a level object. See the [status effect documentation](../StatusEffectIntroduction.html) for more details.": "事件也可以由任何状态效果触发，例如使用某个物品、生成或杀死某个怪物，或者玩家触碰关卡对象上的触发器时。更多详情请参阅 [状态效果文档](StatusEffect.md)。"
+  }
+}

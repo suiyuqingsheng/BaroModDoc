@@ -1,0 +1,19 @@
+---
+lang: zh
+---
+
+# NPCWaitAction
+
+Makes an NPC stop and wait.
+
+## 属性 {#attributes}
+
+| 属性           | 类型       | 默认值                     | 描述                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| -------------- | ---------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| NPCTag         | Identifier | ""                         | Tag of the NPC(s) that should wait.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Wait           | bool       | true                       | Should the NPC start or stop waiting?                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| AbandonOnReset | bool       | true                       | The event actions reset when a GoTo action makes the event jump to a different point. Should the NPC stop waiting when the event resets?                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Priority       | float      | EmergencyObjectivePriority | AI priority for the action. Uses 90 by default, which is the priority of the emergency objectives, meaning the character can still react to emergencies, such as find safety and combat, while waiting.Setting the priority to 100 (the absolute maximum for any objectives) would mean nothing can be prioritized over it, including the emergency objectives.Setting the priority to 70 would function like a regular order, but with the highest priority.A priority of 60 would make the objective work like a lowest priority order. |
+
+
+

@@ -1,0 +1,57 @@
+---
+lang: zh
+---
+
+# IBarotraumaPlugin
+
+```cs
+public interface IBarotraumaPlugin : IDisposable
+```
+
+The main entry point for a Barotrauma plugin. The interface implements `IDisposable` to allow for cleanup when the plugin is unloaded.
+
+## 示例 {#example}
+
+```csharp
+internal sealed class MyBarotraumaPlugin : IBarotraumaPlugin
+{
+    public static IDebugConsole DebugConsole = PluginServiceProvider.GetService<IDebugConsole>();
+
+    public void Init()
+    {
+        DebugConsole.NewMessage("My plugin was enabled!");
+        // Call services here.
+    }
+
+    public void Dispose()
+    {
+        DebugConsole.NewMessage("My plugin was disabled!");
+        // The plugin was disabled, clean up resources if needed.
+    }
+}
+```
+
+## 成员 {#members}
+
+| Member                                  | 描述                                                                                                                              |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [`Init()`](#init)                       | Used to initialize the plugin. This is where you would call plugin services to register events, hooks and whatever else you need. |
+| [`OnContentLoaded()`](#oncontentloaded) | Called after all the content of the content package has been loaded.                                                              |
+
+## 方法 {#methods}
+
+### Init
+
+```cs
+void Init()
+```
+
+Used to initialize the plugin. This is where you would call plugin services to register events, hooks and whatever else you need.
+
+### OnContentLoaded
+
+```cs
+void OnContentLoaded()
+```
+
+Called after all the content of the content package has been loaded.

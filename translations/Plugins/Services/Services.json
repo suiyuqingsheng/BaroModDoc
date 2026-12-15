@@ -1,0 +1,6 @@
+{
+  "strings": {
+    "Plugin services are the interfaces plugins use to interact with the game. Get a service in your plugin with `PluginServiceProvider.GetService<T>()`, for example:": "插件服务是插件用来与游戏交互的接口。在插件中通过 `PluginServiceProvider.GetService<T>()` 获取服务，例如：",
+    "This documentation is generated from the documentation comments in the game's code.": "本文档根据游戏代码中的文档注释自动生成。"
+  }
+}
