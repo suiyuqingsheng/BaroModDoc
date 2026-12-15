@@ -20,9 +20,9 @@ title: "主题"
   - [脚本化事件](Misc/ScriptedEvents.md)
   - [条件](Misc/Conditional.md)
   - [属性类型](Misc/StatTypes.md)
-  - [RelatedItem](Misc/RelatedItem.md)
-  - [Attack](Misc/Attack.md)
-  - [Explosion](Misc/Explosion.md)
+  - [物品关系](Misc/RelatedItem.md)
+  - [攻击](Misc/Attack.md)
+  - [爆炸](Misc/Explosion.md)
 
 - 插件
   - [什么是插件？](Plugins/WhatArePlugins.md)
