@@ -9,15 +9,15 @@ title: "IAIObjectiveRegistrar"
 public interface IAIObjectiveRegistrar : IPluginService
 ```
 
-Allows plugins to configure what AIObjective is created for an order identifier.
+允许插件配置针对某个命令标识符创建什么 AIObjective。
 
 ## 备注 {#remarks}
 
-Factories are queried before the built-in objectives, so returning an objective for a vanilla order identifier overrides the vanilla behavior.
+工厂会先于内置目标被查询，因此为原版命令标识符返回目标会覆盖原版行为。
 
 ## 示例 {#example}
 
-Create a factory by implementing [`IOrderObjectiveFactory`](IAIObjectiveRegistrar.md#iorderobjectivefactory). Return an objective for the orders you want to handle, and null for everything else:
+通过实现 [`IOrderObjectiveFactory`](IAIObjectiveRegistrar.md#iorderobjectivefactory) 创建工厂。为想要处理的命令返回目标，其他情况返回 null：
 
 ```csharp
 public class FooObjectiveFactory : IOrderObjectiveFactory
@@ -33,7 +33,7 @@ public class FooObjectiveFactory : IOrderObjectiveFactory
 }
 ```
 
-The objective itself is a regular `AIObjective`:
+目标本身就是一个普通的 `AIObjective`：
 
 ```csharp
 public class AIObjectiveFoo : AIObjective
@@ -52,13 +52,13 @@ public class AIObjectiveFoo : AIObjective
 }
 ```
 
-Then register the factory, e.g. when the plugin is initialized:
+然后注册该工厂，例如在插件初始化时：
 
 ```csharp
 AIObjectiveRegistrar.RegisterObjectiveFactory(new FooObjectiveFactory());
 ```
 
-Now any order with the identifier "foo" will make the bot pursue `AIObjectiveFoo`.
+现在，任何标识符为 "foo" 的命令都会让机器人去执行 `AIObjectiveFoo`。
 
 ## 成员 {#members}
 
@@ -92,8 +92,8 @@ AIObjective? CreateObjectiveFromOrder(
     float priorityModifier)
 ```
 
-Creates a new AIObjective based on the passed order
+根据传入的命令创建一个新的 AIObjective
 
 **备注**
 
-If the return value is null, the result is ignored
+如果返回值为 null，该结果会被忽略

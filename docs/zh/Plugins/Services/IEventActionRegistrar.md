@@ -9,7 +9,7 @@ title: "IEventActionRegistrar"
 public interface IEventActionRegistrar : IPluginService
 ```
 
-Provides methods for registering custom event actions to be loaded in `ScriptedEvent`.
+提供用于注册可在 `ScriptedEvent` 中加载的自定义事件动作的方法。
 
 ## 备注 {#remarks}
 
@@ -21,11 +21,11 @@ public static readonly IEventActionRegistrar EventActionRegistrar = PluginServic
 
 ## 成员 {#members}
 
-| Member                                                  | 描述                                                                         |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| [`RegisterEventAction<T>()`](#registereventaction)      | Registers a custom event action to be recognized by `ScriptedEvent`.         |
-| [`RegisterEventActions()`](#registereventactions)       | Registers multiple custom event actions to be recognized by `ScriptedEvent`. |
-| [`RegisterAllEventActions()`](#registeralleventactions) | Registers all types in the calling plugin that inherit `EventAction`.        |
+| Member                                                  | 描述                                                      |
+| ------------------------------------------------------- | --------------------------------------------------------- |
+| [`RegisterEventAction<T>()`](#registereventaction)      | 注册一个自定义事件动作，使 `ScriptedEvent` 能够识别它。   |
+| [`RegisterEventActions()`](#registereventactions)       | 注册多个自定义事件动作，使 `ScriptedEvent` 能够识别它们。 |
+| [`RegisterAllEventActions()`](#registeralleventactions) | 注册调用插件中所有继承 `EventAction` 的类型。             |
 
 ## 方法 {#methods}
 
@@ -35,15 +35,15 @@ public static readonly IEventActionRegistrar EventActionRegistrar = PluginServic
 void RegisterEventAction<T>() where T : EventAction
 ```
 
-Registers a custom event action to be recognized by `ScriptedEvent`.
+注册一个自定义事件动作，使 `ScriptedEvent` 能够识别它。
 
-| 类型参数 | 描述                                         |
-| -------- | -------------------------------------------- |
-| `T`      | Implementation of `EventAction` to register. |
+| 类型参数 | 描述                          |
+| -------- | ----------------------------- |
+| `T`      | 要注册的 `EventAction` 实现。 |
 
 **示例**
 
-MyEventAction.cs:
+MyEventAction.cs：
 
 ```csharp
 public class MyEventAction(ScriptedEvent parentEvent, ContentXElement element) : EventAction(parentEvent, element)
@@ -76,19 +76,19 @@ EventActionRegistrar.RegisterEventAction<MyEventAction>();
 void RegisterEventActions(params Type[] types)
 ```
 
-Registers multiple custom event actions to be recognized by `ScriptedEvent`.
+注册多个自定义事件动作，使 `ScriptedEvent` 能够识别它们。
 
-| 参数    | 类型     | 描述                                |
-| ------- | -------- | ----------------------------------- |
-| `types` | `Type[]` | Types of `EventAction` to register. |
+| 参数    | 类型     | 描述                          |
+| ------- | -------- | ----------------------------- |
+| `types` | `Type[]` | 要注册的 `EventAction` 类型。 |
 
-| 异常                | 条件                                      |
-| ------------------- | ----------------------------------------- |
-| `ArgumentException` | if a type does not inherit `EventAction`. |
+| 异常                | 条件                               |
+| ------------------- | ---------------------------------- |
+| `ArgumentException` | 如果某个类型未继承 `EventAction`。 |
 
 **示例**
 
-MyEventAction.cs:
+MyEventAction.cs：
 
 ```csharp
 public class MyEventAction(ScriptedEvent parentEvent, ContentXElement element) : EventAction(parentEvent, element)
@@ -121,11 +121,11 @@ EventActionRegistrar.RegisterEventActions(typeof(MyEventAction), typeof(MyOtherE
 void RegisterAllEventActions()
 ```
 
-Registers all types in the calling plugin that inherit `EventAction`.
+注册调用插件中所有继承 `EventAction` 的类型。
 
 **备注**
 
-The method will find all types in the calling assembly that inherit `EventAction` and register them using [`RegisterEventActions`](#registereventactions).
+该方法会查找调用程序集中所有继承 `EventAction` 的类型，并使用 [`RegisterEventActions`](#registereventactions) 注册它们。
 
 **示例**
 

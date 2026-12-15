@@ -8,29 +8,29 @@ title: "Controller"
 
 ## 属性 {#attributes}
 
-| 属性                              | 类型           | 默认值 | 描述                                                                                                                                                                                                                        |
-| --------------------------------- | -------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| IsToggle                          | bool           | false  | When enabled, the item will continuously send out a signal and interacting with it will flip the signal (making the item behave like a switch). When disabled, the item will simply send out a signal when interacted with. |
-| Output                            | string         | "1"    | The signal sent when the controller is being activated or is toggled on. If empty, no signal is sent.                                                                                                                       |
-| FalseOutput                       | string         | "0"    | The signal sent when the controller is toggled off. If empty, no signal is sent. Only valid if IsToggle is true.                                                                                                            |
-| State                             | bool           | false  | Whether the item is toggled on/off. Only valid if IsToggle is set to true.                                                                                                                                                  |
-| HideHUD                           | bool           | true   | Should the HUD (inventory, health bar, etc) be hidden when this item is selected.                                                                                                                                           |
-| HideAllItemComponentHUDs          | bool           | false  | Should the HUDs of all item components in this item be hidden when a character is using this controller.                                                                                                                    |
-| UsableIn                          | UseEnvironment | Both   | Can the item be selected in air, underwater or both.                                                                                                                                                                        |
-| DrawUserBehind                    | bool           | false  | Should the character using the item be drawn behind the item.                                                                                                                                                               |
-| AllowSelectingWhenSelectedByOther | bool           | true   | Can another character select this controller when another character has already selected it?                                                                                                                                |
-| AllowSelectingWhenSelectedByBot   | bool           | true   | Can another character select this controller when a bot has already selected it?                                                                                                                                            |
-| AllowPuttingInOtherCharacters     | bool           | false  | Can a character put another character into this controller by dragging them and selecting this controller?                                                                                                                  |
-| CanBeSelectedByCharacters         | bool           | true   | Can a character select this controller by themselves?                                                                                                                                                                       |
-| SelectingKicksCharacterOut        | bool           | false  | If a character selects this controller, but another character already has it selected, should it be kicked out?                                                                                                             |
-| KickOutCharacterMsg               | string         | ""     | Message displayed when there's a character inside this controller.                                                                                                                                                          |
-| PutOtherCharacterMsg              | string         | ""     | Message displayed when you are putting a character into the controller.                                                                                                                                                     |
-| SpawnItemOnSelected               | Identifier     | ""     | Spawns this item in the first available item container slot when a character selects this controller, if the item container is full, the character will not be able to select the controller.                               |
-| NonInteractableWhenFlippedX       | bool           | false  |                                                                                                                                                                                                                             |
-| NonInteractableWhenFlippedY       | bool           | false  |                                                                                                                                                                                                                             |
-| RequirePower                      | bool           | false  | Does the Controller require power to function (= to send signals and move the camera focus to a connected item)?                                                                                                            |
-| IsSecondaryItem                   | bool           | false  | If true, other items can be used simultaneously.                                                                                                                                                                            |
-| ForceUserToStayAttached           | bool           | false  | If enabled, the user sticks to the position of this item even if the item moves.                                                                                                                                            |
+| 属性                              | 类型           | 默认值 | 描述                                                                                                                 |
+| --------------------------------- | -------------- | ------ | -------------------------------------------------------------------------------------------------------------------- |
+| IsToggle                          | bool           | false  | 启用后，物品会持续发出信号，与其交互会翻转该信号（使物品表现得像一个开关）。禁用时，物品在被交互时只会发出一次信号。 |
+| Output                            | string         | "1"    | 当控制器被激活或切换到开启状态时发送的信号。若为空，则不发送任何信号。                                               |
+| FalseOutput                       | string         | "0"    | 当控制器切换到关闭状态时发送的信号。若为空，则不发送任何信号。仅在 IsToggle 为 true 时有效。                         |
+| State                             | bool           | false  | 物品当前是开启还是关闭状态。仅在 IsToggle 设为 true 时有效。                                                         |
+| HideHUD                           | bool           | true   | 选中此物品时是否隐藏 HUD（物品栏、生命条等）。                                                                       |
+| HideAllItemComponentHUDs          | bool           | false  | 当角色使用此控制器时，是否隐藏此物品中所有物品组件的 HUD。                                                           |
+| UsableIn                          | UseEnvironment | Both   | 物品可以在空气中、水下还是两者皆可被选中。                                                                           |
+| DrawUserBehind                    | bool           | false  | 使用该物品的角色是否绘制在物品后方。                                                                                 |
+| AllowSelectingWhenSelectedByOther | bool           | true   | 当另一个角色已经选中此控制器时，其他角色是否还能选中它？                                                             |
+| AllowSelectingWhenSelectedByBot   | bool           | true   | 当机器人已经选中此控制器时，其他角色是否还能选中它？                                                                 |
+| AllowPuttingInOtherCharacters     | bool           | false  | 角色是否可以通过拖动另一个角色并选中此控制器，将其放入此控制器中？                                                   |
+| CanBeSelectedByCharacters         | bool           | true   | 角色是否可以自行选中此控制器？                                                                                       |
+| SelectingKicksCharacterOut        | bool           | false  | 如果某个角色选中了此控制器，而另一个角色已经占用了它，是否应将原来的角色踢出？                                       |
+| KickOutCharacterMsg               | string         | ""     | 当此控制器内有角色时显示的消息。                                                                                     |
+| PutOtherCharacterMsg              | string         | ""     | 当你正把角色放入控制器时显示的消息。                                                                                 |
+| SpawnItemOnSelected               | Identifier     | ""     | 当角色选中此控制器时，将此物品生成到第一个可用的物品容器槽位中；如果物品容器已满，角色将无法选中该控制器。           |
+| NonInteractableWhenFlippedX       | bool           | false  |                                                                                                                      |
+| NonInteractableWhenFlippedY       | bool           | false  |                                                                                                                      |
+| RequirePower                      | bool           | false  | 控制器是否需要电力才能运作（即发送信号并将摄像机焦点移动到所连接的物品）？                                           |
+| IsSecondaryItem                   | bool           | false  | 若为 true，则可以同时使用其他物品。                                                                                  |
+| ForceUserToStayAttached           | bool           | false  | 启用后，即使该物品移动，用户也会紧贴此物品的位置。                                                                   |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

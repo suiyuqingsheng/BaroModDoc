@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "Gives experience to a specific character.": "给予特定角色经验。",
+    "The amount of experience to give. Cannot be negative.": "要给予的经验量。不能为负数。",
+    "Tag of the character(s) to give the experience to.": "要给予经验的角色的标签。"
+  }
+}

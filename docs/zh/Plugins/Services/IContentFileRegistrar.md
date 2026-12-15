@@ -9,7 +9,7 @@ title: "IContentFileRegistrar"
 public interface IContentFileRegistrar : IPluginService
 ```
 
-Interface that allows registering custom XML content in your mod.
+允许在模组中注册自定义 XML 内容的接口。
 
 ## 备注 {#remarks}
 
@@ -21,9 +21,9 @@ public static readonly IContentFileRegistrar ContentFileRegistrar = PluginServic
 
 ## 成员 {#members}
 
-| Member                                             | 描述                                                                                                                                                                                                           |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`RegisterContentFile<T>()`](#registercontentfile) | Registers a content file type to be recognized by the game. The class should have the name "%NAME%File" where %NAME% is the name of the content type, and it should preferably inherit `GenericPrefabFile<T>`. |
+| Member                                             | 描述                                                                                                                                     |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [`RegisterContentFile<T>()`](#registercontentfile) | 注册一种内容文件类型，使游戏能够识别它。该类的名称应为 "%NAME%File"，其中 %NAME% 是内容类型的名称，并且最好继承 `GenericPrefabFile<T>`。 |
 
 ## 方法 {#methods}
 
@@ -33,15 +33,15 @@ public static readonly IContentFileRegistrar ContentFileRegistrar = PluginServic
 void RegisterContentFile<T>() where T : ContentFile
 ```
 
-Registers a content file type to be recognized by the game. The class should have the name "%NAME%File" where %NAME% is the name of the content type, and it should preferably inherit `GenericPrefabFile<T>`.
+注册一种内容文件类型，使游戏能够识别它。该类的名称应为 "%NAME%File"，其中 %NAME% 是内容类型的名称，并且最好继承 `GenericPrefabFile<T>`。
 
-| 类型参数 | 描述                                         |
-| -------- | -------------------------------------------- |
-| `T`      | Implementation of `ContentFile` to register. |
+| 类型参数 | 描述                          |
+| -------- | ----------------------------- |
+| `T`      | 要注册的 `ContentFile` 实现。 |
 
 **示例**
 
-Barotrauma will recognize this example content type with the name "MyContent" due to the class name and alternatively as "FooBar" due to the attribute.<br/><br/> The content file implementation handles parsing the XML documents defined in filelist.xml and passing the found elements to the prefab class.
+由于类名，Barotrauma 会将该示例内容类型识别为 "MyContent"；由于该特性，也可以将其识别为 "FooBar"。<br/><br/> 内容文件实现负责解析 filelist.xml 中定义的 XML 文档，并将找到的元素传递给预制体类。
 
 ```csharp
 [Barotrauma.AlternativeContentTypeNames("FooBar")]
@@ -55,7 +55,7 @@ public class MyContentFile : Barotrauma.GenericPrefabFile<MyPrefab>
 }
 ```
 
-<br/> An instance of the prefab class is created for each matching XML element found in the content file.
+<br/> 为内容文件中找到的每个匹配的 XML 元素创建一个预制体类的实例。
 
 ```csharp
 public class MyPrefab : Barotrauma.Prefab
@@ -70,7 +70,7 @@ public class MyPrefab : Barotrauma.Prefab
 }
 ```
 
-<br/> Plugin init:
+<br/>插件初始化：
 
 ```csharp
 ContentFileRegistrar.RegisterContentFile<MyContentFile>();

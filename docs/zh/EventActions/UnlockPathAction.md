@@ -5,7 +5,7 @@ title: "UnlockPathAction"
 
 # UnlockPathAction
 
-Unlocks a "locked" pathways between locations, if there are any such paths adjacent to the current location.
+解锁地点之间“锁定”的路径（如果存在与当前地点相邻的此类路径）。
 
 ## 属性 {#attributes}
 

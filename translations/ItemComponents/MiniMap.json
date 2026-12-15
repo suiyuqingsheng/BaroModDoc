@@ -1,0 +1,11 @@
+{
+  "strings": {
+    "Does the machine require inputs from water detectors in order to show the water levels inside rooms.": "该机器是否需要来自水探测器的输入才能显示房间内的水位。",
+    "Does the machine require inputs from oxygen detectors in order to show the oxygen levels inside rooms.": "该机器是否需要来自氧气探测器的输入才能显示房间内的氧气水平。",
+    "Should damaged walls be displayed by the machine.": "该机器是否应显示受损的墙壁。",
+    "Enable hull status mode.": "启用船体状态模式。",
+    "Enable electrical view mode.": "启用电力视图模式。",
+    "Enable item finder mode.": "启用物品查找器模式。",
+    "If this item is portable, should it be usable outside the player submarine?": "如果此物品是便携式的，它是否应在玩家潜艇之外也可使用？"
+  }
+}

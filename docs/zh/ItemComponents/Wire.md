@@ -8,14 +8,14 @@ title: "Wire"
 
 ## 属性 {#attributes}
 
-| 属性           | 类型  | 默认值 | 描述                                                                                                                                                       |
-| -------------- | ----- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Width          | float | 0.3    |                                                                                                                                                            |
-| MaxLength      | float | 5000   | The maximum distance the wire can extend (in pixels).                                                                                                      |
-| HiddenInGame   | bool  | false  | If enabled, the wire will not be visible in connection panels outside the submarine editor.                                                                |
-| NoAutoLock     | bool  | false  | If enabled, this wire will be ignored by the "Lock all default wires" setting.                                                                             |
-| UseSpriteDepth | bool  | false  | If enabled, this wire will use the sprite depth instead of a constant depth.                                                                               |
-| DropOnConnect  | bool  | true   | If disabled, the wire will not be dropped from the inventory it's in when connected from both ends. Used in circuit box to store the wires inside the box. |
+| 属性           | 类型  | 默认值 | 描述                                                                                 |
+| -------------- | ----- | ------ | ------------------------------------------------------------------------------------ |
+| Width          | float | 0.3    |                                                                                      |
+| MaxLength      | float | 5000   | 电线可延伸的最大距离（像素）。                                                       |
+| HiddenInGame   | bool  | false  | 如果启用，电线在潜艇编辑器之外的连接面板中将不可见。                                 |
+| NoAutoLock     | bool  | false  | 如果启用，此电线将被“锁定所有默认电线”设置忽略。                                     |
+| UseSpriteDepth | bool  | false  | 如果启用，此电线将使用精灵深度而非固定深度。                                         |
+| DropOnConnect  | bool  | true   | 如果禁用，当电线两端都连接时不会从所在物品栏中掉落。用于电路盒，以将电线存放在盒内。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

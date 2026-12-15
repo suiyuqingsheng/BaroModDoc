@@ -1,0 +1,10 @@
+{
+  "strings": {
+    "Gives an affliction to a specific character.": "为特定角色施加一种病痛。",
+    "Identifier of the affliction.": "病痛的标识符。",
+    "Strength of the affliction.": "病痛的强度。",
+    "Type of the limb(s) to apply the affliction on. Only valid if the affliction is limb-specific.": "施加病痛的肢体类型。仅当病痛是特定于肢体时有效。",
+    "Tag of the character to apply the affliction on.": "施加病痛的角色标签。",
+    "Should the strength be multiplied by the maximum vitality of the target?": "强度是否应乘以目标的最大生命力？"
+  }
+}

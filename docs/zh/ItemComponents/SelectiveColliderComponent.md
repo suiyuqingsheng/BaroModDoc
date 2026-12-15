@@ -8,15 +8,15 @@ title: "SelectiveColliderComponent"
 
 ## 属性 {#attributes}
 
-| 属性                                     | 类型         | 默认值 | 描述                                                                                                           |
-| ---------------------------------------- | ------------ | ------ | -------------------------------------------------------------------------------------------------------------- |
-| SpeciesAllowedToPass                     | Identifier[] | ""     | Allows the specified species to pass through this collider.                                                    |
-| ItemTagsAllowedToPass                    | Identifier[] | ""     | Allows items with the specified tags to pass through this collider.                                            |
-| AllowPassingIfSelectedByAnotherCharacter | bool         | false  | Allows characters to pass through the collider if they are selected by another character (e.g. grabbing a pet) |
-| DisableColliderIfBroken                  | bool         | false  | Disables the selective collider if the item is broken.                                                         |
-| DisableColliderIfNotAttached             | bool         | true   | Disables the selective collider if the item is not attached to a wall through a holdable component.            |
-| BlockClosestWayPoint                     | bool         | false  | If set to true, blocks the closest waypoint to this item.                                                      |
-| ClosestWayPointDistance                  | float        | 300    | The maximum squared distance of a waypoint to be considered close enough for BlockClosestWayPoint.             |
+| 属性                                     | 类型         | 默认值 | 描述                                                              |
+| ---------------------------------------- | ------------ | ------ | ----------------------------------------------------------------- |
+| SpeciesAllowedToPass                     | Identifier[] | ""     | 允许指定的物种穿过此碰撞体。                                      |
+| ItemTagsAllowedToPass                    | Identifier[] | ""     | 允许具有指定标签的物品穿过此碰撞体。                              |
+| AllowPassingIfSelectedByAnotherCharacter | bool         | false  | 如果角色被另一个角色选中（例如抓住宠物），则允许其穿过碰撞体      |
+| DisableColliderIfBroken                  | bool         | false  | 若物品损坏，则禁用选择性碰撞体。                                  |
+| DisableColliderIfNotAttached             | bool         | true   | 若物品未通过可持有组件附着在墙上，则禁用选择性碰撞体。            |
+| BlockClosestWayPoint                     | bool         | false  | 若设为 true，则阻挡距此物品最近的路径点。                         |
+| ClosestWayPointDistance                  | float        | 300    | 路径点被视为足够接近（用于 BlockClosestWayPoint）的最大平方距离。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

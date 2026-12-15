@@ -8,25 +8,25 @@ title: "Reactor"
 
 ## 属性 {#attributes}
 
-| 属性                      | 类型  | 默认值 | 描述                                                                                                                                                 |
-| ------------------------- | ----- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MeltdownDelay             | float | 120    | How long the temperature has to stay critical until a meltdown occurs.                                                                               |
-| FireDelay                 | float | 30     | How long the temperature has to stay critical until the reactor catches fire.                                                                        |
-| Temperature               | float | 0      | Current temperature of the reactor (0% - 100%). Indended to be used by StatusEffect conditionals.                                                    |
-| FissionRate               | float | 0      | Current fission rate of the reactor (0% - 100%). Intended to be used by StatusEffect conditionals (setting the value from XML is not recommended).   |
-| TurbineOutput             | float | 0      | Current turbine output of the reactor (0% - 100%). Intended to be used by StatusEffect conditionals (setting the value from XML is not recommended). |
-| TemperatureCritical       | bool  | false  | Is the temperature currently critical. Intended to be used by StatusEffect conditionals (setting the value from XML has no effect).                  |
-| TargetFissionRate         | float | 0      |                                                                                                                                                      |
-| TargetTurbineOutput       | float | 0      |                                                                                                                                                      |
-| CorrectTurbineOutput      | float | 0      |                                                                                                                                                      |
-| ExplosionDamagesOtherSubs | bool  | true   |                                                                                                                                                      |
-| PowerOn                   | bool  | false  |                                                                                                                                                      |
-| LastUserWasPlayer         | bool  | false  |                                                                                                                                                      |
-| MaxPowerOutput            | float | 10000  | How much power (kW) the reactor generates when operating at full capacity.                                                                           |
-| FuelConsumptionRate       | float | 0.2    | How fast the condition of the contained fuel rods deteriorates per second.                                                                           |
-| AutoTemp                  | bool  | false  | Is the automatic temperature control currently on. Indended to be used by StatusEffect conditionals (setting the value from XML is not recommended). |
-| AvailableFuel             | float | 0      |                                                                                                                                                      |
-| Load                      | float | 0      |                                                                                                                                                      |
+| 属性                      | 类型  | 默认值 | 描述                                                                                           |
+| ------------------------- | ----- | ------ | ---------------------------------------------------------------------------------------------- |
+| MeltdownDelay             | float | 120    | 温度持续处于临界状态多久后会发生熔毁。                                                         |
+| FireDelay                 | float | 30     | 温度持续处于临界状态多久后反应堆会起火。                                                       |
+| Temperature               | float | 0      | 反应堆的当前温度（0% - 100%）。专供 StatusEffect 条件判断使用。                                |
+| FissionRate               | float | 0      | 反应堆的当前裂变速率（0% - 100%）。专供 StatusEffect 条件判断使用（不建议在 XML 中设置该值）。 |
+| TurbineOutput             | float | 0      | 反应堆的当前涡轮输出（0% - 100%）。专供 StatusEffect 条件判断使用（不建议在 XML 中设置该值）。 |
+| TemperatureCritical       | bool  | false  | 当前温度是否处于临界状态。专供 StatusEffect 条件判断使用（在 XML 中设置该值无效）。            |
+| TargetFissionRate         | float | 0      |                                                                                                |
+| TargetTurbineOutput       | float | 0      |                                                                                                |
+| CorrectTurbineOutput      | float | 0      |                                                                                                |
+| ExplosionDamagesOtherSubs | bool  | true   |                                                                                                |
+| PowerOn                   | bool  | false  |                                                                                                |
+| LastUserWasPlayer         | bool  | false  |                                                                                                |
+| MaxPowerOutput            | float | 10000  | 反应堆满负荷运行时产生的功率（kW）。                                                           |
+| FuelConsumptionRate       | float | 0.2    | 所装燃料棒的状态值每秒劣化的速度。                                                             |
+| AutoTemp                  | bool  | false  | 自动温度控制当前是否开启。专供 StatusEffect 条件判断使用（不建议在 XML 中设置该值）。          |
+| AvailableFuel             | float | 0      |                                                                                                |
+| Load                      | float | 0      |                                                                                                |
 
 此组件还支持以下组件定义的属性：[Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

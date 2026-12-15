@@ -1,0 +1,11 @@
+{
+  "strings": {
+    "The amount of padding around the text in pixels (left,top,right,bottom).": "文本周围的内边距像素值（左、上、右、下）。",
+    "The text displayed in the label.": "标签中显示的文本。",
+    "Whether or not to skip localization and always display the raw value.": "是否跳过本地化并始终显示原始值。",
+    "The color of the text displayed on the label (R,G,B,A).": "标签上显示的文本颜色（R,G,B,A）。",
+    "The scale of the text displayed on the label.": "标签上显示的文本缩放比例。",
+    "Should the text scroll horizontally across the item if it's too long to be displayed all at once.": "当文本过长而无法一次全部显示时，是否在物品上水平滚动显示。",
+    "How fast the text scrolls across the item (only valid if Scrollable is set to true).": "文本在物品上滚动的速度（仅在 Scrollable 设为 true 时有效）。"
+  }
+}

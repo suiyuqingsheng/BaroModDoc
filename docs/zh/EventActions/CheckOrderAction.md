@@ -5,17 +5,17 @@ title: "CheckOrderAction"
 
 # CheckOrderAction
 
-Check whether a specific character has been given a specific order.
+检查特定角色是否已被下达特定命令。
 
 ## 属性 {#attributes}
 
-| 属性            | 类型          | 默认值 | 描述                                                                                                                                                  |
-| --------------- | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TargetTag       | Identifier    | ""     | Tag of the character to check.                                                                                                                        |
-| OrderIdentifier | Identifier    | ""     | Identifier of the order the target character must have.                                                                                               |
-| OrderOption     | Identifier    | ""     | The option that must be selected for the order. If the order has multiple options (such as turning on or turning off a reactor).                      |
-| OrderTargetTag  | Identifier    | ""     | Tag of the entity the order must be targeting. Only valid for orders that can target a specific entity (such as orders to operate a specific turret). |
-| Priority        | OrderPriority | Any    | Does the order need to have top priority, or is any priority fine?                                                                                    |
+| 属性            | 类型          | 默认值 | 描述                                                                                           |
+| --------------- | ------------- | ------ | ---------------------------------------------------------------------------------------------- |
+| TargetTag       | Identifier    | ""     | 要检查的角色的标签。                                                                           |
+| OrderIdentifier | Identifier    | ""     | 目标角色必须拥有的命令的标识符。                                                               |
+| OrderOption     | Identifier    | ""     | 命令必须选中的选项。如果命令有多个选项（例如开启或关闭反应堆）。                               |
+| OrderTargetTag  | Identifier    | ""     | 命令必须以之为目标的实体的标签。仅对可以以特定实体为目标的命令有效（例如操作特定炮塔的命令）。 |
+| Priority        | OrderPriority | Any    | 命令是否需要具有最高优先级，还是任何优先级都可以？                                             |
 
 
 

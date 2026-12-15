@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "What outpost module tags does the NPC prefer to spawn in.": "NPC 偏好生成在带有哪些前哨站模块标签的模块中。",
+    "Tag(s) of the spawnpoints the NPC prefers to spawn at.": "NPC 偏好生成的出生点的标签。",
+    "If enabled, the NPC will not spawn if the specified spawn point tags can't be found.": "如果启用，当找不到指定的出生点标签时，NPC 将不会生成。",
+    "Affects how far the character can hear sounds created by AI targets with the tag ProvocativeToHumanAI. Used as a multiplier on the sound range of the target, e.g. a value of 0.5 would mean a target with a sound range of 1000 would need to be within 500 units for this character to hear it. Only affects the \"fight intruders\" objective, which makes the character go and inspect noises.": "影响角色能听到带有 ProvocativeToHumanAI 标签的 AI 目标所产生声音的距离。用作目标声音范围的乘数，例如值为 0.5 意味着声音范围为 1000 的目标需要处于 500 单位以内，该角色才能听到。仅影响 \"fight intruders\" 目标，该目标会让角色前去检查噪音。"
+  }
+}

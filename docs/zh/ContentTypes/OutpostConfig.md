@@ -19,26 +19,26 @@ title: "OutpostConfig"
 
 ## 属性 {#attributes}
 
-| 属性                          | 类型       | 默认值 | 描述                                                                                                                                                                                     |
-| ----------------------------- | ---------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ForceToEndLocationIndex       | int        | -1     | Should this type of outpost be forced to the locations at the end of the campaign map? 0 = first end level, 1 = second end level, and so on.                                             |
-| PreferredDifficulty           | int        | -1     | The closer to the current level difficulty this value is, the higher the probability of choosing these generation params are. Defaults to -1, which means we use the current difficulty. |
-| TotalModuleCount              | int        | 10     | Total number of modules in the outpost.                                                                                                                                                  |
-| AppendToReachTotalModuleCount | bool       | true   | Should the generator append generic (module flag "none") modules to the outpost to reach the total module count.                                                                         |
-| MinHallwayLength              | float      | 200    | Minimum length of the hallways between modules. If 0, the generator will place the modules directly against each other assuming it can be done without making any modules overlap.       |
-| AlwaysGenerateHallways        | bool       | true   | Should hallways of the minimum hallway length be always generated between modules, even if they could be placed directly against each other with no overlaps?                            |
-| AlwaysDestructible            | bool       | false  | Should this outpost always be destructible, regardless if damaging outposts is allowed by the server?                                                                                    |
-| AlwaysRewireable              | bool       | false  | Should this outpost always be rewireable, regardless if rewiring is allowed by the server?                                                                                               |
-| AllowStealing                 | bool       | false  | Should stealing from this outpost be always allowed?                                                                                                                                     |
-| SpawnCrewInsideOutpost        | bool       | true   | Should the crew spawn inside the outpost (if not, they'll spawn in the submarine).                                                                                                       |
-| LockUnusedDoors               | bool       | true   | Should doors at the edges of an outpost module that didn't get connected to another module be locked?                                                                                    |
-| RemoveUnusedGaps              | bool       | true   | Should gaps at the edges of an outpost module that didn't get connected to another module be removed?                                                                                    |
-| DrawBehindSubs                | bool       | false  | Should the whole outpost render behind submarines? Only set this to true if the submarine is intended to go inside the outpost.                                                          |
-| MinWaterPercentage            | float      | 0      | Minimum amount of water in the hulls of the outpost.                                                                                                                                     |
-| MaxWaterPercentage            | float      | 0      | Maximum amount of water in the hulls of the outpost.                                                                                                                                     |
-| ReplaceInRadiation            | string     | ""     | Identifier of the outpost generation parameters that should be used if this outpost has become critically irradiated.                                                                    |
-| AlwaysShowStructuresOnSonar   | bool       | false  | By default, sonar only shows the outline of the sub/outpost from the outside. Enable this if you want to see each structure individually.                                                |
-| OutpostTag                    | Identifier | ""     | If set, a fully pre-built outpost with this tag will be used instead of generating the outpost.                                                                                          |
+| 属性                          | 类型       | 默认值 | 描述                                                                                               |
+| ----------------------------- | ---------- | ------ | -------------------------------------------------------------------------------------------------- |
+| ForceToEndLocationIndex       | int        | -1     | 此类前哨站是否应被强制放置在战役地图末尾的地点？0 = 第一个最终关卡，1 = 第二个最终关卡，依此类推。 |
+| PreferredDifficulty           | int        | -1     | 此值越接近当前关卡难度，选择这些生成参数的概率就越高。默认为 -1，表示使用当前难度。                |
+| TotalModuleCount              | int        | 10     | 前哨站中模块的总数。                                                                               |
+| AppendToReachTotalModuleCount | bool       | true   | 生成器是否应向前哨站追加通用（模块标志为 "none"）模块以达到模块总数。                              |
+| MinHallwayLength              | float      | 200    | 模块之间走廊的最小长度。如果为 0，生成器会在假设不会使任何模块重叠的前提下将模块直接紧贴放置。     |
+| AlwaysGenerateHallways        | bool       | true   | 即使在模块可以无重叠地直接紧贴放置的情况下，是否也总是在模块之间生成最小走廊长度的走廊？           |
+| AlwaysDestructible            | bool       | false  | 无论服务器是否允许破坏前哨站，此前哨站是否应始终可破坏？                                           |
+| AlwaysRewireable              | bool       | false  | 无论服务器是否允许重新接线，此前哨站是否应始终可重新接线？                                         |
+| AllowStealing                 | bool       | false  | 是否应始终允许从此前哨站偷窃？                                                                     |
+| SpawnCrewInsideOutpost        | bool       | true   | 船员是否应在前哨站内部出生（否则他们将在潜艇中出生）。                                             |
+| LockUnusedDoors               | bool       | true   | 未与其他模块连接的前哨站模块边缘处的门是否应锁上？                                                 |
+| RemoveUnusedGaps              | bool       | true   | 未与其他模块连接的前哨站模块边缘处的缺口是否应移除？                                               |
+| DrawBehindSubs                | bool       | false  | 整个前哨站是否应渲染在潜艇后方？仅当潜艇打算进入前哨站内部时才将其设为 true。                      |
+| MinWaterPercentage            | float      | 0      | 前哨站船体中的最小水量。                                                                           |
+| MaxWaterPercentage            | float      | 0      | 前哨站船体中的最大水量。                                                                           |
+| ReplaceInRadiation            | string     | ""     | 当此前哨站受到严重辐射时应使用的前哨站生成参数的标识符。                                           |
+| AlwaysShowStructuresOnSonar   | bool       | false  | 默认情况下，声呐仅从外部显示潜艇/前哨站的轮廓。如果希望单独看到每个结构，请启用此项。              |
+| OutpostTag                    | Identifier | ""     | 如果设置，将使用带有此标签的完全预制前哨站，而不是生成前哨站。                                     |
 
 
 

@@ -5,16 +5,16 @@ title: "CheckPurchasedItemsAction"
 
 # CheckPurchasedItemsAction
 
-Check whether specific kinds of items have been purchased or sold during the round.
+检查特定种类的物品在回合期间是否被购买或出售。
 
 ## 属性 {#attributes}
 
-| 属性           | 类型            | 默认值    | 描述                                                                    |
-| -------------- | --------------- | --------- | ----------------------------------------------------------------------- |
-| 类型           | TransactionType | Purchased | Do the items need to have been purchased or sold?                       |
-| ItemIdentifier | Identifier      | ""        | Identifier of the item that must have been purchased or sold.           |
-| ItemTag        | Identifier      | ""        | Tag of the item that must have been purchased or sold.                  |
-| MinCount       | int             | 1         | Minimum number of matching items that must have been purchased or sold. |
+| 属性           | 类型            | 默认值    | 描述                                     |
+| -------------- | --------------- | --------- | ---------------------------------------- |
+| 类型           | TransactionType | Purchased | 物品需要是被购买还是被出售？             |
+| ItemIdentifier | Identifier      | ""        | 必须已被购买或出售的物品的标识符。       |
+| ItemTag        | Identifier      | ""        | 必须已被购买或出售的物品的标签。         |
+| MinCount       | int             | 1         | 必须已被购买或出售的匹配物品的最小数量。 |
 
 
 

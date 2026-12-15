@@ -1,0 +1,26 @@
+{
+  "strings": {
+    "The impulse applied to the physics body of the item when it's launched. Higher values make the projectile faster.": "物品发射时施加到其物理体上的冲量。数值越高，射弹速度越快。",
+    "The random percentage modifier used to add variance to the launch impulse.": "用于为发射冲量添加随机偏差的随机百分比修正系数。",
+    "The rotation of the item relative to the rotation of the weapon when launched (in degrees).": "物品发射时相对于武器朝向的旋转角度（单位：度）。",
+    "When set to true, the item can stick to any target it hits.": "设为 true 时，物品可以粘附到它命中的任何目标上。",
+    "Can the projectile stick to characters.": "射弹是否可以粘附到角色上。",
+    "Can the projectile stick to walls.": "射弹是否可以粘附到墙壁上。",
+    "Can the projectile stick to items.": "射弹是否可以粘附到物品上。",
+    "Can the projectile stick to doors. Caution: may cause issues.": "射弹是否可以粘附到门上。注意：可能导致问题。",
+    "Can the item stick even to deflective targets.": "物品是否可以粘附到会偏转的目标上。",
+    "Minimum mass of targets to stick to when StickToLightTargets is disabled. Defaults to half of the projectile's mass.": "禁用 StickToLightTargets 时可粘附目标的最小质量。默认为射弹质量的一半。",
+    "Hitscan projectiles cast a ray forwards and immediately hit whatever the ray hits. It is recommended to use hitscans for very fast-moving projectiles such as bullets, because using extremely fast launch velocities may cause physics glitches.": "命中扫描（hitscan）射弹会向前投射一条射线，并立即命中射线所触及的任何物体。建议对子弹等速度极快的射弹使用命中扫描，因为使用极高的发射速度可能导致物理异常。",
+    "How many hitscans should be done when the projectile is launched. Multiple hitscans can be used to simulate weapons that fire multiple projectiles at the same time without having to actually use multiple projectile items, for example shotguns.": "射弹发射时应执行多少次命中扫描。多次命中扫描可用于模拟同时发射多枚射弹的武器（例如霰弹枪），而无需实际使用多个射弹物品。",
+    "How many targets the projectile can hit before it stops.": "射弹在停止前可以命中的目标数量。",
+    "How far from the launch point can the hitscan projectile still do damage? Default: 50000 (pixels), which is also the max value. On non-hitscan projectiles, use DeactivationTime": "命中扫描射弹在距离发射点多远时仍能造成伤害？默认值：50000（像素），这也是最大值。对于非命中扫描的射弹，请使用 DeactivationTime",
+    "How many walls or doors the projectile can hit before it stops. If not set, defaults to MaxTargetsToHit.": "射弹在停止前可以命中的墙壁或门的数量。若未设置，默认为 MaxTargetsToHit。",
+    "How many characters the projectile can hit before it stops. If not set, defaults to MaxTargetsToHit.": "射弹在停止前可以命中的角色数量。若未设置，默认为 MaxTargetsToHit。",
+    "Should the item be deleted when it hits something.": "物品命中物体时是否应被删除。",
+    "Random spread applied to the launch angle of the projectile (in degrees).": "施加到射弹发射角度上的随机散布（单位：度）。",
+    "Override random spread with static spread; projectiles are launched with an equal amount of angle between them. Only applies when firing multiple projectiles.": "用固定散布覆盖随机散布；各射弹发射时彼此之间的夹角相等。仅在发射多枚射弹时适用。",
+    "Enable only if you want to make the projectile ignore collisions with other projectiles when it's shot. Doesn't have any effect, if the item is not set to be damaged by projectiles.": "仅当希望射弹被射出时忽略与其他射弹的碰撞时才启用。若物品未设置为会被射弹伤害，则此项没有任何效果。",
+    "Similar to IgnoreProjectilesWhileActive, but makes the projectile only ignore collisions with projectiles of the same type.": "与 IgnoreProjectilesWhileActive 类似，但使射弹只忽略与同类型射弹的碰撞。",
+    "Can the projectile hit the user? Should generally be disabled, unless the projectile is for example something like shrapnel launched by a projectile impact.": "射弹是否可以命中使用者？通常应禁用，除非该射弹是例如由射弹撞击产生的破片之类的东西。"
+  }
+}

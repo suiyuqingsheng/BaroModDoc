@@ -5,16 +5,16 @@ title: "NPCChangeTeamAction"
 
 # NPCChangeTeamAction
 
-Changes the team of an NPC. Most common use cases are adding a character to the crew, or turning an NPC hostile to the crew by changing their team to a hostile one.
+更改 NPC 的队伍。最常见的用途是将角色添加到船员中，或通过将 NPC 的队伍更改为敌对队伍来使其对船员敌对。
 
 ## 属性 {#attributes}
 
-| 属性           | 类型              | 默认值 | 描述                                                                                                                                                                         |
-| -------------- | ----------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| NPCTag         | Identifier        | ""     | Tag of the NPC(s) whose team to change.                                                                                                                                      |
-| TeamID         | CharacterTeamType | None   | The team to move the NPC to. None = unspecified, Team1 = player crew, Team2 = the team opposing Team1 (= hostile to player crew), FriendlyNPC = friendly to all other teams. |
-| AddToCrew      | bool              | false  | Should the NPC be added to the player crew?                                                                                                                                  |
-| RemoveFromCrew | bool              | false  | Should the NPC be removed from the player crew?                                                                                                                              |
+| 属性           | 类型              | 默认值 | 描述                                                                                                                                        |
+| -------------- | ----------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| NPCTag         | Identifier        | ""     | 要更改其队伍的 NPC 的标签。                                                                                                                 |
+| TeamID         | CharacterTeamType | None   | 要将 NPC 移动到的队伍。None = 未指定，Team1 = 玩家船员，Team2 = 与 Team1 对立的队伍（= 对玩家船员敌对），FriendlyNPC = 对所有其他队伍友好。 |
+| AddToCrew      | bool              | false  | 是否应将 NPC 添加到玩家船员中？                                                                                                             |
+| RemoveFromCrew | bool              | false  | 是否应将 NPC 从玩家船员中移除？                                                                                                             |
 
 
 

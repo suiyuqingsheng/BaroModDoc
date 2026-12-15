@@ -8,11 +8,11 @@ title: "DemultiplexerComponent"
 
 ## 属性 {#attributes}
 
-| 属性                 | 类型 | 默认值 | 描述                                                                                                    |
-| -------------------- | ---- | ------ | ------------------------------------------------------------------------------------------------------- |
-| SelectedConnection   | int  | 0      | The index of the selected connection.                                                                   |
-| WrapAround           | bool | true   | Should the selected connection go back to the first one when moving past the last one?                  |
-| SkipEmptyConnections | bool | true   | Should empty connections (connections with no wires in them) be skipped over when moving the selection? |
+| 属性                 | 类型 | 默认值 | 描述                                           |
+| -------------------- | ---- | ------ | ---------------------------------------------- |
+| SelectedConnection   | int  | 0      | 所选连接的索引。                               |
+| WrapAround           | bool | true   | 当移过最后一个连接时，所选连接是否回到第一个？ |
+| SkipEmptyConnections | bool | true   | 移动选择时是否跳过空连接（未接线的连接）？     |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

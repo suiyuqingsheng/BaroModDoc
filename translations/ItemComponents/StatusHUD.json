@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "How close to a target the user must be to see their health data (in pixels).": "使用者必须离目标多近才能看到其健康数据（以像素为单位）。",
+    "The range within which the health info texts fades out.": "健康信息文本淡出的范围。",
+    "Shows the detailed character health state info.": "显示详细的角色健康状态信息。"
+  }
+}

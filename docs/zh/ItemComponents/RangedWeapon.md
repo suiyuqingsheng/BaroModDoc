@@ -8,25 +8,25 @@ title: "RangedWeapon"
 
 ## 属性 {#attributes}
 
-| 属性                                 | 类型    | 默认值     | 描述                                                                                                                                                     |
-| ------------------------------------ | ------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BarrelPos                            | string  | "0.0,0.0"  | The position of the barrel as an offset from the item's center (in pixels). Determines where the projectiles spawn.                                      |
-| Reload                               | float   | 1          | How long the user has to wait before they can fire the weapon again (in seconds).                                                                        |
-| ReloadSkillRequirement               | float   | 0          | Weapons skill requirement to reload at normal speed.                                                                                                     |
-| ReloadNoSkill                        | float   | 1          | Reload time at 0 skill level. Reload time scales with skill level up to the Weapons skill requirement.                                                   |
-| HoldTrigger                          | bool    | false      | Tells the AI to hold the trigger down when it uses this weapon                                                                                           |
-| AIHoldAimTimer                       | float   | 0          | Tells the AI to keep aiming for this duration after firing the weapon.                                                                                   |
-| ProjectileCount                      | int     | 1          | How many projectiles the weapon launches when fired once.                                                                                                |
-| Spread                               | float   | 0          | Random spread applied to the firing angle of the projectiles when used by a character with sufficient skills to use the weapon (in degrees).             |
-| UnskilledSpread                      | float   | 0          | Random spread applied to the firing angle of the projectiles when used by a character with insufficient skills to use the weapon (in degrees).           |
-| LaunchImpulse                        | float   | 0          | The impulse applied to the physics body of the projectile (the higher the impulse, the faster the projectiles are launched). Sum of weapon + projectile. |
-| Penetration                          | float   | 0          | Percentage of damage mitigation ignored when hitting armored body parts (deflecting limbs). Sum of weapon + projectile.                                  |
-| WeaponDamageModifier                 | float   | 1          | Weapon's damage modifier                                                                                                                                 |
-| MaxChargeTime                        | float   | 0          | The time required for a charge-type turret to charge up before able to fire.                                                                             |
-| DualWieldReloadTimePenaltyMultiplier | float   | 1          | Penalty multiplier to reload time when dual-wielding.                                                                                                    |
-| DualWieldAccuracyPenalty             | float   | 0          | Additive penalty to accuracy (spread angle) when dual-wielding.                                                                                          |
-| ChargeSoundWindupPitchSlide          | Vector2 | "0.5, 1.5" | Pitch slides from X to Y over the charge time                                                                                                            |
-| CrossHairScale                       | float   | 1          | The scale of the crosshair sprite (if there is one).                                                                                                     |
+| 属性                                 | 类型    | 默认值     | 描述                                                                                 |
+| ------------------------------------ | ------- | ---------- | ------------------------------------------------------------------------------------ |
+| BarrelPos                            | string  | "0.0,0.0"  | 枪管的位置，以相对物品中心的偏移量表示（单位：像素）。决定射弹生成的位置。           |
+| Reload                               | float   | 1          | 使用者再次开火前必须等待的时间（单位：秒）。                                         |
+| ReloadSkillRequirement               | float   | 0          | 以正常速度装填所需的武器技能要求。                                                   |
+| ReloadNoSkill                        | float   | 1          | 技能等级为 0 时的装填时间。装填时间随技能等级提升而缩短，直至达到武器技能要求。      |
+| HoldTrigger                          | bool    | false      | 指示 AI 在使用此武器时保持按住扳机                                                   |
+| AIHoldAimTimer                       | float   | 0          | 指示 AI 在武器开火后继续瞄准此持续时间。                                             |
+| ProjectileCount                      | int     | 1          | 武器每次开火时发射的射弹数量。                                                       |
+| Spread                               | float   | 0          | 当具备足够技能使用该武器的角色使用它时，施加到射弹发射角度上的随机散布（单位：度）。 |
+| UnskilledSpread                      | float   | 0          | 当技能不足以使用该武器的角色使用它时，施加到射弹发射角度上的随机散布（单位：度）。   |
+| LaunchImpulse                        | float   | 0          | 施加到射弹物理体上的冲量（冲量越高，射弹发射速度越快）。取武器与射弹之和。           |
+| Penetration                          | float   | 0          | 命中带护甲的身体部位（会偏转的肢体）时被忽略的伤害减免百分比。取武器与射弹之和。     |
+| WeaponDamageModifier                 | float   | 1          | 武器的伤害修正系数                                                                   |
+| MaxChargeTime                        | float   | 0          | 蓄力型炮塔在能够开火前所需的蓄力时间。                                               |
+| DualWieldReloadTimePenaltyMultiplier | float   | 1          | 双持时对装填时间的惩罚乘数。                                                         |
+| DualWieldAccuracyPenalty             | float   | 0          | 双持时对精度（散布角）的叠加惩罚。                                                   |
+| ChargeSoundWindupPitchSlide          | Vector2 | "0.5, 1.5" | 音高（Pitch）在蓄力时间内从 X 滑动到 Y                                               |
+| CrossHairScale                       | float   | 1          | 准星精灵图的缩放比例（如果有的话）。                                                 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

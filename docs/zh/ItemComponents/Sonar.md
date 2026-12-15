@@ -8,15 +8,15 @@ title: "Sonar"
 
 ## 属性 {#attributes}
 
-| 属性                 | 类型  | 默认值                    | 描述                                                                                                                                     |
-| -------------------- | ----- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Range                | float | Same as DefaultSonarRange | The maximum range of the sonar.                                                                                                          |
-| DetectSubmarineWalls | bool  | false                     | Should the sonar display the walls of the submarine it is inside.                                                                        |
-| UseTransducers       | bool  | false                     | Does the sonar have to be connected to external transducers to work.                                                                     |
-| CenterOnTransducers  | bool  | false                     | Should the sonar view be centered on the transducers or the submarine's center of mass. Only has an effect if UseTransducers is enabled. |
-| HasMineralScanner    | bool  | false                     | Does the sonar have mineral scanning mode.                                                                                               |
-| UseMineralScanner    | bool  | true                      |                                                                                                                                          |
-| RightLayout          | bool  | false                     |                                                                                                                                          |
+| 属性                 | 类型  | 默认值                    | 描述                                                                   |
+| -------------------- | ----- | ------------------------- | ---------------------------------------------------------------------- |
+| Range                | float | Same as DefaultSonarRange | 声纳的最大范围。                                                       |
+| DetectSubmarineWalls | bool  | false                     | 声纳是否显示其所在潜艇的墙壁。                                         |
+| UseTransducers       | bool  | false                     | 声纳是否必须连接到外部换能器才能工作。                                 |
+| CenterOnTransducers  | bool  | false                     | 声纳视图是以换能器还是潜艇质心为中心。仅当启用 UseTransducers 时有效。 |
+| HasMineralScanner    | bool  | false                     | 声纳是否有矿物扫描模式。                                               |
+| UseMineralScanner    | bool  | true                      |                                                                        |
+| RightLayout          | bool  | false                     |                                                                        |
 
 此组件还支持以下组件定义的属性：[Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

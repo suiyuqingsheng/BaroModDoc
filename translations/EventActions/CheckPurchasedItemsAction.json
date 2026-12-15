@@ -1,0 +1,9 @@
+{
+  "strings": {
+    "Check whether specific kinds of items have been purchased or sold during the round.": "检查特定种类的物品在回合期间是否被购买或出售。",
+    "Do the items need to have been purchased or sold?": "物品需要是被购买还是被出售？",
+    "Identifier of the item that must have been purchased or sold.": "必须已被购买或出售的物品的标识符。",
+    "Tag of the item that must have been purchased or sold.": "必须已被购买或出售的物品的标签。",
+    "Minimum number of matching items that must have been purchased or sold.": "必须已被购买或出售的匹配物品的最小数量。"
+  }
+}

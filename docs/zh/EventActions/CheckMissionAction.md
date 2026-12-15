@@ -5,17 +5,17 @@ title: "CheckMissionAction"
 
 # CheckMissionAction
 
-Check whether a specific mission is currently active, selected for the next round or available.
+检查特定任务当前是处于激活状态、被选为下一轮任务，还是可用状态。
 
 ## 属性 {#attributes}
 
-| 属性              | 类型        | 默认值  | 描述                                                                                    |
-| ----------------- | ----------- | ------- | --------------------------------------------------------------------------------------- |
-| 类型              | MissionType | Current | Does the mission need to be currently active, selected for the next round or available. |
-| MissionIdentifier | Identifier  | ""      | Identifier of the mission.                                                              |
-| MissionTag        | Identifier  | ""      | Tag of the mission. Ignored if MissionIdentifier is set.                                |
-| MissionCount      | int         | 1       | Minimum number of matching missions for the check to succeed.                           |
-| MissionState      | int         | -1      | The state of the mission must be equal to this value for the check to succeed.          |
+| 属性              | 类型        | 默认值  | 描述                                                   |
+| ----------------- | ----------- | ------- | ------------------------------------------------------ |
+| 类型              | MissionType | Current | 任务需要处于当前激活、被选为下一轮还是可用状态。       |
+| MissionIdentifier | Identifier  | ""      | 任务的标识符。                                         |
+| MissionTag        | Identifier  | ""      | 任务的标签。如果设置了 MissionIdentifier，则忽略此项。 |
+| MissionCount      | int         | 1       | 检查成功所需的匹配任务的最小数量。                     |
+| MissionState      | int         | -1      | 任务的状态必须等于此值，检查才会成功。                 |
 
 
 

@@ -1,0 +1,28 @@
+{
+  "strings": {
+    "Can the item be used in air, water or both.": "物品是否可以在空气中、水中或两者中使用。",
+    "When set to true, the item cannot be used by a character. Used by repair tools that are part of turrets.": "设为 true 时，角色无法使用该物品。用于作为炮塔一部分的修理工具。",
+    "The distance at which the item can repair targets.": "物品可以修理目标的距离。",
+    "Random spread applied to the firing angle when used by a character with sufficient skills to use the tool (in degrees).": "当具备足够技能使用该工具的角色使用它时，施加到发射角度上的随机散布（单位：度）。",
+    "Random spread applied to the firing angle when used by a character with insufficient skills to use the tool (in degrees).": "当技能不足以使用该工具的角色使用它时，施加到发射角度上的随机散布（单位：度）。",
+    "How many units of damage the item removes from structures per second.": "物品每秒从结构上消除的伤害量。",
+    "How much damage is applied to ballast flora.": "施加到压载舱菌群（ballast flora）上的伤害量。",
+    "How many units of damage the item removes from destructible level walls per second.": "物品每秒从可破坏的关卡墙壁上消除的伤害量。",
+    "How much the item decreases the size of fires per second.": "物品每秒减少火焰规模的量。",
+    "How much water the item provides to planters per second.": "物品每秒为种植箱提供的水量。",
+    "How much fertilizer the item provides to planters per second.": "物品每秒为种植箱提供的肥料量。",
+    "The position of the barrel as an offset from the item's center (in pixels).": "枪管的位置，以相对物品中心的偏移量表示（单位：像素）。",
+    "Can the item repair things through walls.": "物品是否可以隔墙修理物体。",
+    "Can the item repair multiple things at once, or will it only affect the first thing the ray from the barrel hits.": "物品是否可以同时修理多个物体，还是只影响枪管发出的射线命中的第一个物体。",
+    "Can the item repair multiple walls at once? Only relevant if RepairMultiple is true.": "物品是否可以同时修理多面墙壁？仅在 RepairMultiple 为 true 时有效。",
+    "Can the item repair things through holes in walls.": "物品是否可以通过墙上的孔洞修理物体。",
+    "How far two walls need to not be considered overlapping and to stop the ray.": "两面墙壁之间相距多远才不被视为重叠并停止射线。",
+    "How fast the tool detaches level resources (e.g. minerals). Acts as a multiplier on the speed: with a value of 2, detaching an item whose DeattachDuration is set to 30 seconds would take 15 seconds.": "工具分离关卡资源（例如矿物）的速度。该值作为速度的乘数：值为 2 时，分离 DeattachDuration 设为 30 秒的物品只需 15 秒。",
+    "Can the item hit doors.": "物品是否可以击中门。",
+    "Can the item hit broken doors.": "物品是否可以击中破损的门。",
+    "Should the tool ignore characters? Enabled e.g. for fire extinguisher.": "工具是否忽略角色？例如灭火器会启用此项。",
+    "The probability of starting a fire somewhere along the ray fired from the barrel (for example, 0.1 = 10% chance to start a fire during a second of use).": "从枪管发出的射线路径上某处引发火灾的概率（例如 0.1 = 使用一秒期间有 10% 的几率引发火灾）。",
+    "Force applied to the entity the ray hits.": "施加到射线命中的实体上的力。",
+    "Rotation of the barrel in degrees.": "枪管的旋转角度（单位：度）。"
+  }
+}

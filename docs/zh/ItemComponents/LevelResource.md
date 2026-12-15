@@ -8,11 +8,11 @@ title: "LevelResource"
 
 ## 属性 {#attributes}
 
-| 属性                 | 类型  | 默认值 | 描述                                                                                                               |
-| -------------------- | ----- | ------ | ------------------------------------------------------------------------------------------------------------------ |
-| DeattachDuration     | float | 1      | How long it takes to deattach the item from the level walls (in seconds).                                          |
-| DeattachTimer        | float | 0      | How far along the item is to being deattached. When the timer goes above DeattachDuration, the item is deattached. |
-| RandomOffsetFromWall | float | 1      | How much the position of the item can vary from the wall the item spawns on.                                       |
+| 属性                 | 类型  | 默认值 | 描述                                                             |
+| -------------------- | ----- | ------ | ---------------------------------------------------------------- |
+| DeattachDuration     | float | 1      | 将物品从关卡墙壁上分离所需的时间（秒）。                         |
+| DeattachTimer        | float | 0      | 物品分离的进度。当计时器超过 DeattachDuration 时，物品即被分离。 |
+| RandomOffsetFromWall | float | 1      | 物品位置相对于其生成所在墙壁可偏离的程度。                       |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

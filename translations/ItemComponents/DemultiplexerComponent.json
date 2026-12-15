@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "The index of the selected connection.": "所选连接的索引。",
+    "Should the selected connection go back to the first one when moving past the last one?": "当移过最后一个连接时，所选连接是否回到第一个？",
+    "Should empty connections (connections with no wires in them) be skipped over when moving the selection?": "移动选择时是否跳过空连接（未接线的连接）？"
+  }
+}

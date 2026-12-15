@@ -8,13 +8,13 @@ title: "PowerTransfer"
 
 ## 属性 {#attributes}
 
-| 属性            | 类型   | 默认值 | 描述                                                                                                                                                                                                                         |
-| --------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CanBeOverloaded | bool   | true   | Can the item be damaged if too much power is supplied to the power grid.                                                                                                                                                     |
-| OverloadVoltage | float  | 2      | How much power has to be supplied to the grid relative to the load before item starts taking damage. E.g. a value of 2 means that the grid has to be receiving twice as much power as the devices in the grid are consuming. |
-| FireProbability | float  | 0.15   | The probability for a fire to start when the item breaks.                                                                                                                                                                    |
-| ZapSoundTag     | string | "zap"  | Tag of the sound (defined in sounds.xml) played when the item breaks due to overvoltage.                                                                                                                                     |
-| Overload        | bool   | false  | Is the item currently overloaded. Intended to be used by StatusEffect conditionals (setting the value from XML is not recommended).                                                                                          |
+| 属性            | 类型   | 默认值 | 描述                                                                                                          |
+| --------------- | ------ | ------ | ------------------------------------------------------------------------------------------------------------- |
+| CanBeOverloaded | bool   | true   | 向电网输送过多功率时物品是否会受损。                                                                          |
+| OverloadVoltage | float  | 2      | 相对于负载，向电网输送多少功率后物品才开始受损。例如值为 2 表示电网接收的功率必须达到电网中设备消耗量的两倍。 |
+| FireProbability | float  | 0.15   | 物品损坏时引发火灾的概率。                                                                                    |
+| ZapSoundTag     | string | "zap"  | 物品因过压而损坏时播放的声音标签（定义于 sounds.xml）。                                                       |
+| Overload        | bool   | false  | 物品当前是否过载。专供 StatusEffect 条件判断使用（不建议在 XML 中设置该值）。                                 |
 
 此组件还支持以下组件定义的属性：[Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

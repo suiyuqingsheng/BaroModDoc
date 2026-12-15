@@ -8,9 +8,9 @@ title: "ModuloComponent"
 
 ## 属性 {#attributes}
 
-| 属性    | 类型  | 默认值 | 描述                                            |
-| ------- | ----- | ------ | ----------------------------------------------- |
-| Modulus | float | 1      | The modulus of the operation. Must be non-zero. |
+| 属性    | 类型  | 默认值 | 描述                   |
+| ------- | ----- | ------ | ---------------------- |
+| Modulus | float | 1      | 运算的模数。必须非零。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

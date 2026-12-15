@@ -8,12 +8,12 @@ title: "SignalCheckComponent"
 
 ## 属性 {#attributes}
 
-| 属性            | 类型   | 默认值 | 描述                                                                                                                 |
-| --------------- | ------ | ------ | -------------------------------------------------------------------------------------------------------------------- |
-| MaxOutputLength | int    | 200    | The maximum length of the output strings. Warning: Large values can lead to large memory usage or networking issues. |
-| Output          | string | "1"    | The signal this item outputs when the received signal matches the target signal.                                     |
-| FalseOutput     | string | "0"    | The signal this item outputs when the received signal does not match the target signal.                              |
-| TargetSignal    | string | ""     | The value to compare the received signals against.                                                                   |
+| 属性            | 类型   | 默认值 | 描述                                                                 |
+| --------------- | ------ | ------ | -------------------------------------------------------------------- |
+| MaxOutputLength | int    | 200    | 输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络问题。 |
+| Output          | string | "1"    | 当接收到的信号与目标信号匹配时，此物品输出的信号。                   |
+| FalseOutput     | string | "0"    | 当接收到的信号与目标信号不匹配时，此物品输出的信号。                 |
+| TargetSignal    | string | ""     | 用于与接收到的信号进行比较的值。                                     |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

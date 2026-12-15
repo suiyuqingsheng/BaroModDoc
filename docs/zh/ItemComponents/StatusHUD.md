@@ -8,16 +8,16 @@ title: "StatusHUD"
 
 ## 属性 {#attributes}
 
-| 属性               | 类型  | 默认值          | 描述                                                                         |
-| ------------------ | ----- | --------------- | ---------------------------------------------------------------------------- |
-| Range              | float | 500             | How close to a target the user must be to see their health data (in pixels). |
-| FadeOutRange       | float | 50              | The range within which the health info texts fades out.                      |
-| ThermalGoggles     | bool  | false           |                                                                              |
-| DebugWiring        | bool  | false           |                                                                              |
-| ShowPlantInfo      | bool  | false           |                                                                              |
-| ShowDeadCharacters | bool  | true            |                                                                              |
-| ShowTexts          | bool  | true            | Shows the detailed character health state info.                              |
-| OverlayColor       | Color | "72,119,72,120" |                                                                              |
+| 属性               | 类型  | 默认值          | 描述                                                     |
+| ------------------ | ----- | --------------- | -------------------------------------------------------- |
+| Range              | float | 500             | 使用者必须离目标多近才能看到其健康数据（以像素为单位）。 |
+| FadeOutRange       | float | 50              | 健康信息文本淡出的范围。                                 |
+| ThermalGoggles     | bool  | false           |                                                          |
+| DebugWiring        | bool  | false           |                                                          |
+| ShowPlantInfo      | bool  | false           |                                                          |
+| ShowDeadCharacters | bool  | true            |                                                          |
+| ShowTexts          | bool  | true            | 显示详细的角色健康状态信息。                             |
+| OverlayColor       | Color | "72,119,72,120" |                                                          |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

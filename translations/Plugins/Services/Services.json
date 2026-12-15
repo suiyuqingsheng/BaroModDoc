@@ -1,6 +1,20 @@
 {
   "strings": {
     "Plugin services are the interfaces plugins use to interact with the game. Get a service in your plugin with `PluginServiceProvider.GetService<T>()`, for example:": "插件服务是插件用来与游戏交互的接口。在插件中通过 `PluginServiceProvider.GetService<T>()` 获取服务，例如：",
-    "This documentation is generated from the documentation comments in the game's code.": "本文档根据游戏代码中的文档注释自动生成。"
+    "This documentation is generated from the documentation comments in the game's code.": "本文档根据游戏代码中的文档注释自动生成。",
+    "The main entry point for a Barotrauma plugin. The interface implements `IDisposable` to allow for cleanup when the plugin is unloaded.": "Barotrauma 插件的主要入口点。该接口实现了 `IDisposable`，以便在插件卸载时进行清理。",
+    "Allows plugins to configure what AIObjective is created for an order identifier.": "允许插件为订单标识符配置创建何种 AIObjective。",
+    "Interface that allows registering custom XML content in your mod.": "允许在模组中注册自定义 XML 内容的接口。",
+    "Provides a way for plugins to get their own Content Package and check for dependencies.": "为插件提供一种获取其自身内容包（Content Package）并检查依赖项的方式。",
+    "Provides an interface to `DebugConsole` for plugins. Allows registering commands and writing messages to F3 debug console.": "为插件提供 `DebugConsole` 的接口。允许注册命令以及向 F3 调试控制台写入消息。",
+    "Provides methods for registering custom event actions to be loaded in `ScriptedEvent`.": "提供用于注册自定义事件动作的方法，以便在 `ScriptedEvent` 中加载。",
+    "Provides a service to allow client and server side network communication in multiplayer.": "提供一种服务，用于在多人游戏中实现客户端与服务端之间的网络通信。",
+    "Provides a service to add events that trigger on resolution change.": "提供一种服务，用于添加在分辨率变化时触发的事件。",
+    "Provides a [HarmonyX](https://github.com/BepInEx/HarmonyX) instance that plugins can use to patch game methods at runtime, i.e. run their own code before (prefix), after (postfix) or instead of existing methods.": "提供 [HarmonyX](https://github.com/BepInEx/HarmonyX) 实例，插件可用其在运行时对游戏方法打补丁，即在现有方法之前（prefix）、之后（postfix）或替代现有方法运行自己的代码。",
+    "Provides methods for registering custom implementations of `ItemComponent` that can be added to items.": "提供用于注册自定义 `ItemComponent` 实现的方法，这些实现可添加到物品中。",
+    "Allows plugins to create their own settings that can be saved to disk, edited in game and networked.": "允许插件创建自己的设置，这些设置可保存到磁盘、在游戏内编辑并通过网络同步。",
+    "Allows plugins to register callback functions that get called at specific points in the game.": "允许插件注册在游戏中特定时机被调用的回调函数。",
+    "Allows plugins to register custom status effect actions.": "允许插件注册自定义状态效果动作。",
+    "Hooks are callbacks that get called at specific points in the game. Register one with [ISimpleHookService](ISimpleHookService.md)'s `RegisterHook<T>()`, where `T` is one of the delegate types listed here.": "钩子是在游戏中的特定时机被调用的回调。通过 [ISimpleHookService](ISimpleHookService.md) 的 `RegisterHook<T>()` 注册钩子，其中 `T` 是此处列出的委托类型之一。"
   }
 }

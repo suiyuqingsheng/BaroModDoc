@@ -1,0 +1,20 @@
+{
+  "strings": {
+    "Does the structure have a physics body?": "结构是否拥有物理体？",
+    "Rotation of the physics body in degrees.": "物理体的旋转角度（以度为单位）。",
+    "Width of the physics body in pixels.": "物理体的宽度（以像素为单位）。",
+    "Height of the physics body in pixels.": "物理体的高度（以像素为单位）。",
+    "Offset of the physics body from the center of the structure in pixels.": "物理体相对结构中心的偏移（以像素为单位）。",
+    "Is the structure a platform (i.e. a \"floor\" the players can pass through)? Only relevant if the structure has a physics body.": "结构是否为平台（即玩家可以穿过的“地板”）？仅在结构拥有物理体时相关。",
+    "Can items like signal components be attached on this structure? Should be enabled on structures like decorative background walls.": "是否可以将信号组件之类的物品附着在此结构上？在装饰性背景墙之类的结构上应启用。",
+    "Can the structure be rotated in the submarine editor?": "结构是否可以在潜艇编辑器中旋转？",
+    "Should the structure be indestructible when used in an outpost?": "结构用于前哨站时是否应不可摧毁？",
+    "Should the structure cast shadows and obstruct visibility when LOS is enabled?": "当启用 LOS 时，结构是否应投射阴影并阻挡视野？",
+    "Makes the structure function as a staircase.": "使结构作为楼梯使用。",
+    "Angle of the stairs in degrees. Only relevant if StairDirection is something else than None.": "楼梯的角度（以度为单位）。仅在 StairDirection 不为 None 时相关。",
+    "If enabled, monsters will not be able to target this structure.": "如果启用，怪物将无法以该结构为目标。",
+    "Size of the structure in pixels. If not set, the size is determined, based on the attributes width and height, and if those aren't defined either, based on the size of the structure's sprite.": "结构的大小（以像素为单位）。如果未设置，则根据属性 width 和 height 确定大小；如果这些也未定义，则根据结构精灵的大小确定。",
+    "Tag of the sound that plays when something damages the wall.": "当有东西损伤墙面时播放的声音的标签。",
+    "Identifier of the particles emitted when something damages the wall.": "当有东西损伤墙面时发射的粒子的标识符。"
+  }
+}

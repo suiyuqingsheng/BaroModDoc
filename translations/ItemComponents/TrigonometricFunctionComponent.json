@@ -1,0 +1,6 @@
+{
+  "strings": {
+    "Which kind of function to run the input through.": "对输入执行哪种函数运算。",
+    "If set to true, the trigonometric function uses radians instead of degrees.": "若设为 true，则三角函数使用弧度而非角度。"
+  }
+}

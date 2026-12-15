@@ -1,0 +1,6 @@
+{
+  "strings": {
+    "The amount of force exerted on the submarine when the engine is operating at full power.": "发动机以全功率运行时施加在潜艇上的力的大小。",
+    "The position of the propeller as an offset from the item's center (in pixels). Determines where the particles spawn and the position that causes characters to take damage from the engine if the PropellerDamage is defined.": "螺旋桨相对于物品中心的偏移位置（以像素为单位）。决定粒子的生成位置，以及在定义了 PropellerDamage 时导致角色受到发动机伤害的位置。"
+  }
+}

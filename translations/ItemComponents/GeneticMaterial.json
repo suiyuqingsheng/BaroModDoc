@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "Either the identifier or the type for the tainted effect prefab": "污染效果预制体的标识符或类型",
+    "When refining, min value for condition increase bonus based on the quality of the worse gene.": "精炼时，基于较差基因的品质得出的状态值增量加成最小值。",
+    "When refining, max value for condition increase bonus based on the quality of the worse gene.": "精炼时，基于较差基因的品质得出的状态值增量加成最大值。"
+  }
+}

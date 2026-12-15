@@ -8,28 +8,28 @@ title: "Rope"
 
 ## 属性 {#attributes}
 
-| 属性                            | 类型    | 默认值            | 描述                                                                                                                                             |
-| ------------------------------- | ------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SnapAnimDuration                | float   | 1                 |                                                                                                                                                  |
-| ProjectilePullForce             | float   | 0                 | How much force is applied to pull the projectile the rope is attached to.                                                                        |
-| TargetPullForce                 | float   | 0                 | How much force is applied to pull the target the rope is attached to.                                                                            |
-| SourcePullForce                 | float   | 0                 | How much force is applied to pull the source the rope is attached to.                                                                            |
-| MaxLength                       | float   | 1000              | How far the source item can be from the projectile until the rope breaks.                                                                        |
-| MinPullDistance                 | float   | 200               | At which distance the pull forces stop being applied?                                                                                            |
-| MaxAngle                        | float   | 360               | The maximum angle from the source to the target until the rope breaks.                                                                           |
-| SnapOnCollision                 | bool    | true              | Should the rope snap when it collides with a structure/submarine (if not, it will just go through it).                                           |
-| SnapWhenNotAimed                | bool    | true              | Should the rope snap when the character drops the aim?                                                                                           |
-| SnapWhenWeaponFiredAgain        | bool    | true              | Should the rope snap when the weapon it was fired from is fired again? I.e. can there be multiple ropes coming from the weapon at the same time? |
-| BarrelLengthMultiplier          | float   | 0.9               | Multiplier for the length of the barrel when determining where the rope should start from.                                                       |
-| TargetMinMass                   | float   | 30                | How much mass is required for the target to pull the source towards it. Static and kinematic targets are always treated heavy enough.            |
-| LerpForces                      | bool    | false             |                                                                                                                                                  |
-| IncreaseForceForEscapingTargets | bool    | true              | Should the force be dynamically adjusted to make it more difficult for targets to escape the pull?                                               |
-| SpriteWidth                     | int     | 5                 |                                                                                                                                                  |
-| SpriteColor                     | Color   | "255,255,255,255" |                                                                                                                                                  |
-| Tile                            | bool    | false             |                                                                                                                                                  |
-| Origin                          | Vector2 | "0.5,0.5"         |                                                                                                                                                  |
-| BreakFromMiddle                 | bool    | true              |                                                                                                                                                  |
-| ReelSoundPitchSlide             | Vector2 | "1.0, 1.0"        | When reeling in, the pitch slides from X to Y, depending on the length of the rope.                                                              |
+| 属性                            | 类型    | 默认值            | 描述                                                                           |
+| ------------------------------- | ------- | ----------------- | ------------------------------------------------------------------------------ |
+| SnapAnimDuration                | float   | 1                 |                                                                                |
+| ProjectilePullForce             | float   | 0                 | 用于拉动与绳子相连的射弹的力的大小。                                           |
+| TargetPullForce                 | float   | 0                 | 用于拉动与绳子相连的目标的力的大小。                                           |
+| SourcePullForce                 | float   | 0                 | 用于拉动与绳子相连的源的力的大小。                                             |
+| MaxLength                       | float   | 1000              | 源物品可以离射弹多远而不致使绳子断裂。                                         |
+| MinPullDistance                 | float   | 200               | 在多大距离时不再施加拉力？                                                     |
+| MaxAngle                        | float   | 360               | 从源到目标的最大角度，超出则绳子断裂。                                         |
+| SnapOnCollision                 | bool    | true              | 绳子与结构/潜艇碰撞时是否应断裂（否则会直接穿过）。                            |
+| SnapWhenNotAimed                | bool    | true              | 角色放下瞄准时绳子是否应断裂？                                                 |
+| SnapWhenWeaponFiredAgain        | bool    | true              | 发射该绳子的武器再次开火时，绳子是否应断裂？即该武器是否可以同时发出多条绳子？ |
+| BarrelLengthMultiplier          | float   | 0.9               | 确定绳子起点时对枪管长度的乘数。                                               |
+| TargetMinMass                   | float   | 30                | 目标将源拉向自身所需的质量阈值。静态和运动学目标始终被视为足够重。             |
+| LerpForces                      | bool    | false             |                                                                                |
+| IncreaseForceForEscapingTargets | bool    | true              | 是否应动态调整力，使目标更难挣脱拉力？                                         |
+| SpriteWidth                     | int     | 5                 |                                                                                |
+| SpriteColor                     | Color   | "255,255,255,255" |                                                                                |
+| Tile                            | bool    | false             |                                                                                |
+| Origin                          | Vector2 | "0.5,0.5"         |                                                                                |
+| BreakFromMiddle                 | bool    | true              |                                                                                |
+| ReelSoundPitchSlide             | Vector2 | "1.0, 1.0"        | 收绳时，音高（Pitch）根据绳子长度从 X 滑动到 Y。                               |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

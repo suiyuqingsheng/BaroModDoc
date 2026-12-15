@@ -1,0 +1,6 @@
+{
+  "strings": {
+    "Clears the specific tag from the event \\(i.e. untagging all the entities that have been previously given the tag\\).": "清除事件中的特定标签（即为所有先前被赋予该标签的实体取消标签）。",
+    "The tag to clear.": "要清除的标签。"
+  }
+}

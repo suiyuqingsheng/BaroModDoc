@@ -5,16 +5,16 @@ title: "SkillCheckAction"
 
 # SkillCheckAction
 
-Performs a skill check and executes either the Success or Failure child actions depending on whether the check succeeds.
+执行一次技能检定，并根据检定是否成功执行 Success 或 Failure 子动作。
 
 ## 属性 {#attributes}
 
-| 属性             | 类型       | 默认值 | 描述                                                                                                                                                                                                                     |
-| ---------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| RequiredSkill    | Identifier | ""     | The identifier of the skill to check.                                                                                                                                                                                    |
-| RequiredLevel    | float      | 0      | The required skill level for the check to succeed.                                                                                                                                                                       |
-| ProbabilityBased | bool       | true   | Should the skill check be probability-based (i.e. if you have half the required skill level, the chance of success is 50%), or should the check always fail when under the required level and always succeed when above? |
-| TargetTag        | Identifier | ""     | Tag of the character(s) whose skill to check. If there are multiple targets, the action succeeds if any of their skill checks succeeds.                                                                                  |
+| 属性             | 类型       | 默认值 | 描述                                                                                                               |
+| ---------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------------------ |
+| RequiredSkill    | Identifier | ""     | 要检定的技能的标识符。                                                                                             |
+| RequiredLevel    | float      | 0      | 检定成功所需的技能等级。                                                                                           |
+| ProbabilityBased | bool       | true   | 技能检定应基于概率（即如果你拥有所需技能等级的一半，成功率为 50%），还是在低于所需等级时总是失败、高于时总是成功？ |
+| TargetTag        | Identifier | ""     | 要检查其技能的角色的标签。如果有多个目标，只要其中任一目标的技能检定成功，该动作即判定为成功。                     |
 
 
 

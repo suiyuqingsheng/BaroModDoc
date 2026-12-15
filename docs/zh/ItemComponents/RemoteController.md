@@ -8,11 +8,11 @@ title: "RemoteController"
 
 ## 属性 {#attributes}
 
-| 属性         | 类型       | 默认值 | 描述                                                     |
-| ------------ | ---------- | ------ | -------------------------------------------------------- |
-| Target       | Identifier | ""     | Tag or identifier of the item that should be controlled. |
-| OnlyInOwnSub | bool       | false  |                                                          |
-| Range        | float      | 10000  |                                                          |
+| 属性         | 类型       | 默认值 | 描述                           |
+| ------------ | ---------- | ------ | ------------------------------ |
+| Target       | Identifier | ""     | 应被控制的物品的标签或标识符。 |
+| OnlyInOwnSub | bool       | false  |                                |
+| Range        | float      | 10000  |                                |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

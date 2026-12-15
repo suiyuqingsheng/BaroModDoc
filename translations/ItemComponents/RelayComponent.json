@@ -1,0 +1,6 @@
+{
+  "strings": {
+    "The maximum amount of power that can pass through the item.": "可通过此物品的最大电量。",
+    "Can the relay currently pass power and signals through it.": "继电器当前是否可以通过电力和信号。"
+  }
+}

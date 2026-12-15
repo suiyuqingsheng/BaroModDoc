@@ -9,7 +9,7 @@ title: "ISimpleHookService"
 public interface ISimpleHookService : IPluginService
 ```
 
-Allows plugins to register callback functions that get called at specific points in the game.
+允许插件注册在游戏特定节点被调用的回调函数。
 
 ## 备注 {#remarks}
 
@@ -21,10 +21,10 @@ public static readonly ISimpleHookService HookService = PluginServiceProvider.Ge
 
 ## 成员 {#members}
 
-| Member                                   | 描述                                                                                       |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [`RegisterHook<T>()`](#registerhook)     | Registers a hook that gets called at a specific point in the game.                         |
-| [`DeregisterHook<T>()`](#deregisterhook) | Deregister a hook that was previously registered using [`RegisterHook<T>`](#registerhook). |
+| Member                                   | 描述                                                         |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| [`RegisterHook<T>()`](#registerhook)     | 注册一个在游戏特定节点被调用的钩子。                         |
+| [`DeregisterHook<T>()`](#deregisterhook) | 注销之前使用 [`RegisterHook<T>`](#registerhook) 注册的钩子。 |
 
 ## 方法 {#methods}
 
@@ -34,23 +34,23 @@ public static readonly ISimpleHookService HookService = PluginServiceProvider.Ge
 void RegisterHook<T>(T callback) where T : Delegate
 ```
 
-Registers a hook that gets called at a specific point in the game.
+注册一个在游戏特定节点被调用的钩子。
 
-| 类型参数 | 描述                                                |
-| -------- | --------------------------------------------------- |
-| `T`      | The delegate type of the hook you want to register. |
+| 类型参数 | 描述                     |
+| -------- | ------------------------ |
+| `T`      | 要注册的钩子的委托类型。 |
 
-| 参数       | 类型 | 描述                                                                           |
-| ---------- | ---- | ------------------------------------------------------------------------------ |
-| `callback` | `T`  | A method reference, Action, Func or delegate to the hook you want to register. |
+| 参数       | 类型 | 描述                                          |
+| ---------- | ---- | --------------------------------------------- |
+| `callback` | `T`  | 要注册的钩子的方法引用、Action、Func 或委托。 |
 
 **备注**
 
-Make sure to specify the correct delegate type for the hook you want to register. A list of available delegate types can be found in SharedSource\Plugins\Services\HookDelegates.cs.
+请确保为要注册的钩子指定正确的委托类型。可用的委托类型列表见 SharedSource\Plugins\Services\HookDelegates.cs。
 
 **示例**
 
-To register a hook, you need to specify the delegate type and the method you want to call.
+要注册钩子，需要指定委托类型以及要调用的方法。
 
 ```csharp
 HookService.RegisterHook<PluginOnPreUpdateDelegate>(MyOnPreUpdate);
@@ -58,13 +58,13 @@ HookService.RegisterHook<PluginOnPreUpdateDelegate>(MyOnPreUpdate);
 public static void MyOnPreUpdate(float deltaTime) { /* Do something */ }
 ```
 
-You may also use a lambda expression to register a hook:
+也可以使用 lambda 表达式来注册钩子：
 
 ```csharp
 HookService.RegisterHook<PluginOnPreUpdateDelegate>(deltaTime => { /* Do something */ });
 ```
 
-Using a lambda this way doesn't allow you to manually deregister the hook on your own using [`DeregisterHook<T>`](#deregisterhook) unless you store a reference to the lambda in a variable, but at that point you might as well use a method. Regardless the game will still automatically deregister everything when your plugin is unloaded.
+以这种方式使用 lambda 时，除非将 lambda 的引用存储在变量中，否则无法自行使用 [`DeregisterHook<T>`](#deregisterhook) 手动注销该钩子，但到那时不如直接使用方法。无论如何，插件卸载时游戏仍会自动注销所有内容。
 
 ### DeregisterHook
 
@@ -72,26 +72,26 @@ Using a lambda this way doesn't allow you to manually deregister the hook on you
 void DeregisterHook<T>(T callback) where T : Delegate
 ```
 
-Deregister a hook that was previously registered using [`RegisterHook<T>`](#registerhook).
+注销之前使用 [`RegisterHook<T>`](#registerhook) 注册的钩子。
 
-| 类型参数 | 描述                                              |
-| -------- | ------------------------------------------------- |
-| `T`      | Delegate type of the hook you want to deregister. |
+| 类型参数 | 描述                     |
+| -------- | ------------------------ |
+| `T`      | 要注销的钩子的委托类型。 |
 
-| 参数       | 类型 | 描述                                                   |
-| ---------- | ---- | ------------------------------------------------------ |
-| `callback` | `T`  | A method reference to the hook you want to deregister. |
+| 参数       | 类型 | 描述                     |
+| ---------- | ---- | ------------------------ |
+| `callback` | `T`  | 要注销的钩子的方法引用。 |
 
 **备注**
 
-You do not need to manually deregister hooks when your plugin is unloaded, this is done automatically.
+插件卸载时无需手动注销钩子，这会自动完成。
 
 **示例**
 
-To deregister a hook:
+要注销钩子：
 
 ```csharp
 HookService.DeregisterHook(MyOnPreUpdate);
 ```
 
-You may omit the generic type as the reference to the callback is used to find and deregister it.
+可以省略泛型类型，因为会使用回调的引用来查找并注销它。

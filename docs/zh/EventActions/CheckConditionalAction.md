@@ -5,18 +5,18 @@ title: "CheckConditionalAction"
 
 # CheckConditionalAction
 
-Checks whether an arbitrary condition is met. The conditionals work the same way as they do in StatusEffects.
+检查是否满足任意条件。条件的工作方式与 StatusEffects 中的相同。
 
 ## 属性 {#attributes}
 
-| 属性                  | 类型                                    | 默认值 | 描述                                                                                                                        |
-| --------------------- | --------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------- |
-| TargetTag             | Identifier                              | ""     | Tag of the target to check.                                                                                                 |
-| LogicalOperator       | PropertyConditional.LogicalOperatorType | Or     | Do all of the conditions need to be met, or is it enough if at least one is? Only valid if there are multiple conditionals. |
-| ApplyTagToLinkedHulls | Identifier                              | ""     | A tag to apply to the hull the target is currently in when the check succeeds, as well as all the hulls linked to it.       |
-| ApplyTagToHull        | Identifier                              | ""     | A tag to apply to the hull the target is currently in when the check succeeds.                                              |
-| ApplyTagToTarget      | Identifier                              | ""     | Tag to apply to the target (or all targets if there's multiple) when the check succeeds.                                    |
-| FailIfTargetNotFound  | bool                                    | true   | Should the check fail if no targets matching the specified tag are found?                                                   |
+| 属性                  | 类型                                    | 默认值 | 描述                                                                 |
+| --------------------- | --------------------------------------- | ------ | -------------------------------------------------------------------- |
+| TargetTag             | Identifier                              | ""     | 要检查的目标的标签。                                                 |
+| LogicalOperator       | PropertyConditional.LogicalOperatorType | Or     | 是需要满足所有条件，还是只要至少满足一个即可？仅在有多个条件时有效。 |
+| ApplyTagToLinkedHulls | Identifier                              | ""     | 检查成功时，应用于目标当前所在船体以及与其相连的所有船体的标签。     |
+| ApplyTagToHull        | Identifier                              | ""     | 检查成功时，应用于目标当前所在船体的标签。                           |
+| ApplyTagToTarget      | Identifier                              | ""     | 检查成功时，应用于目标（如果有多个目标，则为所有目标）的标签。       |
+| FailIfTargetNotFound  | bool                                    | true   | 如果找不到与指定标签匹配的目标，检查是否应失败？                     |
 
 
 

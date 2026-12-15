@@ -8,15 +8,15 @@ title: "ItemLabel"
 
 ## 属性 {#attributes}
 
-| 属性               | 类型    | 默认值      | 描述                                                                                              |
-| ------------------ | ------- | ----------- | ------------------------------------------------------------------------------------------------- |
-| Padding            | Vector4 | "0,0,0,0"   | The amount of padding around the text in pixels (left,top,right,bottom).                          |
-| Text               | string  | ""          | The text displayed in the label.                                                                  |
-| IgnoreLocalization | bool    | false       | Whether or not to skip localization and always display the raw value.                             |
-| TextColor          | Color   | "0,0,0,255" | The color of the text displayed on the label (R,G,B,A).                                           |
-| TextScale          | float   | 1           | The scale of the text displayed on the label.                                                     |
-| Scrollable         | bool    | false       | Should the text scroll horizontally across the item if it's too long to be displayed all at once. |
-| ScrollSpeed        | float   | 20          | How fast the text scrolls across the item (only valid if Scrollable is set to true).              |
+| 属性               | 类型    | 默认值      | 描述                                                         |
+| ------------------ | ------- | ----------- | ------------------------------------------------------------ |
+| Padding            | Vector4 | "0,0,0,0"   | 文本周围的内边距像素值（左、上、右、下）。                   |
+| Text               | string  | ""          | 标签中显示的文本。                                           |
+| IgnoreLocalization | bool    | false       | 是否跳过本地化并始终显示原始值。                             |
+| TextColor          | Color   | "0,0,0,255" | 标签上显示的文本颜色（R,G,B,A）。                            |
+| TextScale          | float   | 1           | 标签上显示的文本缩放比例。                                   |
+| Scrollable         | bool    | false       | 当文本过长而无法一次全部显示时，是否在物品上水平滚动显示。   |
+| ScrollSpeed        | float   | 20          | 文本在物品上滚动的速度（仅在 Scrollable 设为 true 时有效）。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

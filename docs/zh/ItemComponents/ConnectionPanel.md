@@ -8,9 +8,9 @@ title: "ConnectionPanel"
 
 ## 属性 {#attributes}
 
-| 属性   | 类型 | 默认值 | 描述                                                |
-| ------ | ---- | ------ | --------------------------------------------------- |
-| Locked | bool | false  | Locked connection panels cannot be rewired in-game. |
+| 属性   | 类型 | 默认值 | 描述                                 |
+| ------ | ---- | ------ | ------------------------------------ |
+| Locked | bool | false  | 锁定的连接面板无法在游戏内重新接线。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

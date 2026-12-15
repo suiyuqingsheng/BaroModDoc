@@ -9,20 +9,20 @@ title: "ISettingsService"
 public interface ISettingsService : IPluginService
 ```
 
-Allows plugins to create their own settings that can be saved to disk, edited in game and networked.
+允许插件创建自己的设置，这些设置可以保存到磁盘、在游戏内编辑并通过网络同步。
 
 ## 成员 {#members}
 
-| Member                                      | 描述                                                                                                                                                                                                                    |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`ContentPackage`](#contentpackage)         | The content package that this settings service belongs to.                                                                                                                                                              |
-| [`SaveFolder`](#savefolder)                 | A save folder dedicated to this plugin that can be used to store files.                                                                                                                                                 |
-| [`OverrideUI`](#overrideui)                 | If not null, the default setting UI creation for this plugin is overriden and the specified delegate will be called instead. This is useful if you want to completely take control over the UI of your plugin settings. |
-| [`RegisteredSettings`](#registeredsettings) | Returns all registered settings in this settings service.                                                                                                                                                               |
-| [`RegisterSetting()`](#registersetting)     | Register a new setting that can be retrieved using the identifier.                                                                                                                                                      |
-| [`RetrieveSetting<T>()`](#retrievesetting)  | Retrieve a setting by it's identifier.                                                                                                                                                                                  |
-| [`Load()`](#load)                           | Load all settings.                                                                                                                                                                                                      |
-| [`Save()`](#save)                           | Save all settings.                                                                                                                                                                                                      |
+| Member                                      | 描述                                                                                                                  |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [`ContentPackage`](#contentpackage)         | 此设置服务所属的内容包。                                                                                              |
+| [`SaveFolder`](#savefolder)                 | 专用于此插件的存档文件夹，可用于存储文件。                                                                            |
+| [`OverrideUI`](#overrideui)                 | 如果不为 null，则覆盖此插件的默认设置 UI 创建方式，并改为调用指定的委托。当你想完全掌控插件设置的 UI 时，这会很有用。 |
+| [`RegisteredSettings`](#registeredsettings) | 返回此设置服务中所有已注册的设置。                                                                                    |
+| [`RegisterSetting()`](#registersetting)     | 注册一个新设置，可使用标识符检索它。                                                                                  |
+| [`RetrieveSetting<T>()`](#retrievesetting)  | 根据标识符检索设置。                                                                                                  |
+| [`Load()`](#load)                           | 加载所有设置。                                                                                                        |
+| [`Save()`](#save)                           | 保存所有设置。                                                                                                        |
 
 ## 属性 {#properties}
 
@@ -32,7 +32,7 @@ Allows plugins to create their own settings that can be saved to disk, edited in
 ContentPackage ContentPackage { get; }
 ```
 
-The content package that this settings service belongs to.
+此设置服务所属的内容包。
 
 ### SaveFolder
 
@@ -40,7 +40,7 @@ The content package that this settings service belongs to.
 string SaveFolder { get; }
 ```
 
-A save folder dedicated to this plugin that can be used to store files.
+专用于此插件的存档文件夹，可用于存储文件。
 
 ### OverrideUI
 
@@ -50,11 +50,11 @@ SettingOverrideUIDelegate? OverrideUI { get; set; }
 
 *仅在客户端可用。*
 
-If not null, the default setting UI creation for this plugin is overriden and the specified delegate will be called instead. This is useful if you want to completely take control over the UI of your plugin settings.
+如果不为 null，则覆盖此插件的默认设置 UI 创建方式，并改为调用指定的委托。当你想完全掌控插件设置的 UI 时，这会很有用。
 
 **备注**
 
-Note that this means that [`ISetting.AddUI`](ISettingsService.md#addui) wont get called automatically for all settings.
+请注意，这意味着不会自动为所有设置调用 [`ISetting.AddUI`](ISettingsService.md#addui)。
 
 ### RegisteredSettings
 
@@ -62,7 +62,7 @@ Note that this means that [`ISetting.AddUI`](ISettingsService.md#addui) wont get
 IEnumerable<ISetting> RegisteredSettings { get; }
 ```
 
-Returns all registered settings in this settings service.
+返回此设置服务中所有已注册的设置。
 
 ## 方法 {#methods}
 
@@ -72,7 +72,7 @@ Returns all registered settings in this settings service.
 void RegisterSetting(ISetting setting)
 ```
 
-Register a new setting that can be retrieved using the identifier.
+注册一个新设置，可使用标识符检索它。
 
 **示例**
 
@@ -95,7 +95,7 @@ SettingsService.RegisterSetting(new FloatSetting($"foobar".ToIdentifier(), 5.0f,
 T? RetrieveSetting<T>(Identifier identifier) where T : ISetting
 ```
 
-Retrieve a setting by it's identifier.
+根据标识符检索设置。
 
 **示例**
 
@@ -114,7 +114,7 @@ if (setting != null)
 void Load()
 ```
 
-Load all settings.
+加载所有设置。
 
 ### Save
 
@@ -122,7 +122,7 @@ Load all settings.
 void Save()
 ```
 
-Save all settings.
+保存所有设置。
 
 ## 相关类型 {#related-types}
 
@@ -140,11 +140,11 @@ public delegate void SettingOverrideUIDelegate(GUIFrame content)
 public enum SettingSyncMode
 ```
 
-| 值                       | 描述                                                                                                                                                                                      |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NoSync`                 | Does not sync between the client and server.                                                                                                                                              |
-| `ClientPermissiveDesync` | The client is allowed to make changes BUT will not be synced to the server. Any changes made by the server are synced to clients.                                                         |
-| `ServerAuthority`        | Clients that pass [`ISetting.IsAllowedToSet`](ISettingsService.md#isallowedtoset) are allowed to set this setting server-side. Any changes made by the server are also synced to clients. |
+| 值                       | 描述                                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NoSync`                 | 不在客户端和服务端之间同步。                                                                                                                |
+| `ClientPermissiveDesync` | 允许客户端进行更改，但不会同步到服务端。服务端所做的任何更改都会同步到客户端。                                                              |
+| `ServerAuthority`        | 通过 [`ISetting.IsAllowedToSet`](ISettingsService.md#isallowedtoset) 的客户端允许在服务端设置此设置。服务端所做的任何更改也会同步到客户端。 |
 
 ### SettingIsAllowedToSetDelegate
 
@@ -164,7 +164,7 @@ public interface ISetting
 Identifier Identifier { get; }
 ```
 
-An identifier that needs to be unique per settings service
+一个在每个设置服务中都需要唯一的标识符
 
 #### SyncMode
 
@@ -172,7 +172,7 @@ An identifier that needs to be unique per settings service
 SettingSyncMode SyncMode { get; }
 ```
 
-Determines how this setting should be synced in multiplayer, see [`SettingSyncMode`](ISettingsService.md#settingsyncmode) for more info.
+确定此设置在多人游戏中的同步方式，详情请参阅 [`SettingSyncMode`](ISettingsService.md#settingsyncmode)。
 
 #### IsAllowedToSet
 
@@ -180,7 +180,7 @@ Determines how this setting should be synced in multiplayer, see [`SettingSyncMo
 SettingIsAllowedToSetDelegate IsAllowedToSet { get; }
 ```
 
-Determines if this setting can be set, on the server-side it's used to verify if a client is indeed allowed to change this setting and on the client-side it's used to gray out the UI and prevent user interaction.
+确定此设置是否可以被设置：在服务端用于验证客户端是否确实允许更改此设置，在客户端则用于将 UI 置灰并阻止用户交互。
 
 #### HasPendingChanges
 
@@ -188,7 +188,7 @@ Determines if this setting can be set, on the server-side it's used to verify if
 bool HasPendingChanges { get; }
 ```
 
-Determines if there's any pending changes in this setting.
+确定此设置中是否有任何待处理的更改。
 
 #### ResetToDefault
 
@@ -196,7 +196,7 @@ Determines if there's any pending changes in this setting.
 void ResetToDefault()
 ```
 
-Resets this setting back to it's default state.
+将此设置重置回其默认状态。
 
 #### Apply
 
@@ -204,7 +204,7 @@ Resets this setting back to it's default state.
 void Apply()
 ```
 
-Applies any pending changes in this setting.
+应用此设置中的任何待处理更改。
 
 #### Revert
 
@@ -212,7 +212,7 @@ Applies any pending changes in this setting.
 void Revert()
 ```
 
-Reverts the pending changes back to the previous setting.
+将待处理的更改还原为先前的设置。
 
 #### IsDirty
 
@@ -220,7 +220,7 @@ Reverts the pending changes back to the previous setting.
 bool IsDirty { get; set; }
 ```
 
-Indicates that this setting was changed and must be propagated to all clients or the server.
+指示此设置已更改，并且必须传播到所有客户端或服务端。
 
 #### ShowInUI
 
@@ -228,7 +228,7 @@ Indicates that this setting was changed and must be propagated to all clients or
 bool ShowInUI { get; set; }
 ```
 
-Indicates whether this setting should be added to the settings UI automatically.
+指示是否应自动将此设置添加到设置 UI。
 
 #### ShouldSave
 
@@ -236,7 +236,7 @@ Indicates whether this setting should be added to the settings UI automatically.
 bool ShouldSave()
 ```
 
-Return false to skip saving this setting, used to avoid unnecessarily saving default values.
+返回 false 以跳过保存此设置，用于避免不必要地保存默认值。
 
 #### Load
 
@@ -270,4 +270,4 @@ void AddUI(GUIFrame content)
 
 *仅在客户端可用。*
 
-Called by settings UI to add any UI this setting has to the GUIList content.
+由设置 UI 调用，用于将此设置拥有的任何 UI 添加到 GUIList 内容中。

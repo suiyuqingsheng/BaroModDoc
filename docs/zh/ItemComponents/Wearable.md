@@ -8,9 +8,9 @@ title: "Wearable"
 
 ## 属性 {#attributes}
 
-| 属性             | 类型 | 默认值 | 描述                                                                                     |
-| ---------------- | ---- | ------ | ---------------------------------------------------------------------------------------- |
-| AllowUseWhenWorn | bool | false  | Can the item be used (assuming it has components that are usable in some way) when worn. |
+| 属性             | 类型 | 默认值 | 描述                                                         |
+| ---------------- | ---- | ------ | ------------------------------------------------------------ |
+| AllowUseWhenWorn | bool | false  | 穿戴时该物品是否可以使用（前提是它具有某种方式可用的组件）。 |
 
 此组件还支持以下组件定义的属性：[Pickable](Pickable.md), [ItemComponent](ItemComponent.md)
 

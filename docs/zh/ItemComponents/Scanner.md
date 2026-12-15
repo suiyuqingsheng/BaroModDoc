@@ -8,12 +8,12 @@ title: "Scanner"
 
 ## 属性 {#attributes}
 
-| 属性                     | 类型  | 默认值 | 描述                                                                                      |
-| ------------------------ | ----- | ------ | ----------------------------------------------------------------------------------------- |
-| ScanDuration             | float | 1      | How long it takes for the scan to be completed.                                           |
-| ScanTimer                | float | 0      | How far along the scan is. When the timer goes above ScanDuration, the scan is completed. |
-| ScanRadius               | float | 1      | How far the scanner can be from the target for the scan to be successful.                 |
-| AlwaysDisplayProgressBar | bool  | true   | Should the progress bar always be displayed when the item has been attached.              |
+| 属性                     | 类型  | 默认值 | 描述                                                 |
+| ------------------------ | ----- | ------ | ---------------------------------------------------- |
+| ScanDuration             | float | 1      | 完成扫描所需的时间。                                 |
+| ScanTimer                | float | 0      | 扫描的进度。当计时器超过 ScanDuration 时，扫描完成。 |
+| ScanRadius               | float | 1      | 扫描成功时扫描器与目标之间允许的最大距离。           |
+| AlwaysDisplayProgressBar | bool  | true   | 当物品已被附着时，是否始终显示进度条。               |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

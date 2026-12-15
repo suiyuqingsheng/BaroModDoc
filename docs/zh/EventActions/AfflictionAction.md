@@ -5,17 +5,17 @@ title: "AfflictionAction"
 
 # AfflictionAction
 
-Gives an affliction to a specific character.
+为特定角色施加一种病痛。
 
 ## 属性 {#attributes}
 
-| 属性                  | 类型       | 默认值 | 描述                                                                                           |
-| --------------------- | ---------- | ------ | ---------------------------------------------------------------------------------------------- |
-| Affliction            | Identifier | ""     | Identifier of the affliction.                                                                  |
-| Strength              | float      | 0      | Strength of the affliction.                                                                    |
-| LimbType              | LimbType   | None   | Type of the limb(s) to apply the affliction on. Only valid if the affliction is limb-specific. |
-| TargetTag             | Identifier | ""     | Tag of the character to apply the affliction on.                                               |
-| MultiplyByMaxVitality | bool       | false  | Should the strength be multiplied by the maximum vitality of the target?                       |
+| 属性                  | 类型       | 默认值 | 描述                                             |
+| --------------------- | ---------- | ------ | ------------------------------------------------ |
+| Affliction            | Identifier | ""     | 病痛的标识符。                                   |
+| Strength              | float      | 0      | 病痛的强度。                                     |
+| LimbType              | LimbType   | None   | 施加病痛的肢体类型。仅当病痛是特定于肢体时有效。 |
+| TargetTag             | Identifier | ""     | 施加病痛的角色标签。                             |
+| MultiplyByMaxVitality | bool       | false  | 强度是否应乘以目标的最大生命力？                 |
 
 
 

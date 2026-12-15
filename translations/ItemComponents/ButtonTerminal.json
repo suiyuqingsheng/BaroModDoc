@@ -1,0 +1,6 @@
+{
+  "strings": {
+    "Signals sent when the corresponding buttons are pressed.": "按下对应按钮时发送的信号。",
+    "Identifiers or tags of items that, when contained, allow the terminal buttons to be used. Multiple ones should be separated by commas.": "物品的标识符或标签，当包含这些物品时，允许使用终端按钮。多个应使用逗号分隔。"
+  }
+}

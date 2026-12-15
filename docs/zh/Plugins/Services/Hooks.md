@@ -5,61 +5,61 @@ title: "Hooks"
 
 # Hooks
 
-Hooks are callbacks that get called at specific points in the game. Register one with [ISimpleHookService](ISimpleHookService.md)'s `RegisterHook<T>()`, where `T` is one of the delegate types listed here.
+钩子是在游戏中的特定时机被调用的回调。通过 [ISimpleHookService](ISimpleHookService.md) 的 `RegisterHook<T>()` 注册钩子，其中 `T` 是此处列出的委托类型之一。
 
-| 名称                                                                                                      | 描述                                                                                                                                                                                                                                                                 |
-| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`PluginOnPreUpdateDelegate`](#pluginonpreupdatedelegate)                                                 | Called in the main game loop before the game logic is updated.                                                                                                                                                                                                       |
-| [`PluginOnPostUpdateDelegate`](#pluginonpostupdatedelegate)                                               | Called in the main game loop after the game logic is updated.                                                                                                                                                                                                        |
-| [`PluginRoundStartedDelegate`](#pluginroundstarteddelegate)                                               | Called after a round has finished loading and starts.                                                                                                                                                                                                                |
-| [`PluginRoundEndedDelegate`](#pluginroundendeddelegate)                                                   | Called when a round ends.                                                                                                                                                                                                                                            |
-| [`PluginCampaignLoadDelegate`](#plugincampaignloaddelegate)                                               | Called when a new campaign is started or loaded.                                                                                                                                                                                                                     |
-| [`PluginCampaignSaveDelegate`](#plugincampaignsavedelegate)                                               | Called when the campaign is saved.                                                                                                                                                                                                                                   |
-| [`PluginCampaignEndDelegate`](#plugincampaignenddelegate)                                                 | Called when the end of the campaign is reached, before the campaign map and metadata are reset for the next loop. Called both server-side and client-side in multiplayer.                                                                                            |
-| [`PluginGameModeUpdateDelegate`](#plugingamemodeupdatedelegate)                                           | Called when the game mode is updated. Only called when the game mode is running and not paused.                                                                                                                                                                      |
-| [`PluginShouldDisableJovianRadiation`](#pluginshoulddisablejovianradiation)                               |                                                                                                                                                                                                                                                                      |
-| [`PluginGameModeAddToGUIUpdateListDelegate`](#plugingamemodeaddtoguiupdatelistdelegate)                   | Called when adding game mode specific GUI elements to the update list. Can be used to add custom GUI elements to the list.                                                                                                                                           |
-| [`PluginCampaignMapGenerationFinishedDelegate`](#plugincampaignmapgenerationfinisheddelegate)             |                                                                                                                                                                                                                                                                      |
-| [`PluginLocationSaveDelegate`](#pluginlocationsavedelegate)                                               |                                                                                                                                                                                                                                                                      |
-| [`PluginLocationLoadDelegate`](#pluginlocationloaddelegate)                                               |                                                                                                                                                                                                                                                                      |
-| [`PluginCampaignOnLeaveOutpostDelegate`](#plugincampaignonleaveoutpostdelegate)                           | Called when the player leaves an outpost in the campaign. Not invoked in outpost levels without an actual outpost "submarine".                                                                                                                                       |
-| [`PluginCampaignOnEnterOutpostDelegate`](#plugincampaignonenteroutpostdelegate)                           | Called when the player enters an outpost in the campaign. Not invoked in outpost levels without an actual outpost "submarine".                                                                                                                                       |
-| [`PluginCampaignOnOutpostNPCsChangedDelegate`](#plugincampaignonoutpostnpcschangeddelegate)               | Called when the outpost NPCs change during a round (a new NPC appears or another one disappears)                                                                                                                                                                     |
-| [`PluginMultiplayerRoundStartedDelegate`](#pluginmultiplayerroundstarteddelegate)                         | Called when a multiplayer round has started and fully initialized.                                                                                                                                                                                                   |
-| [`PluginOnProgressWorldDelegate`](#pluginonprogressworlddelegate)                                         | Called when the campaign world is progressed. Affects things such as daily deals, store refreshes and radiation.                                                                                                                                                     |
-| [`PluginOnLocationTypeChangedDelegate`](#pluginonlocationtypechangeddelegate)                             | Called when a location changes its type.                                                                                                                                                                                                                             |
-| [`PluginCampaignMoneySpentAtLocationDelegate`](#plugincampaignmoneyspentatlocationdelegate)               | Called when the player spends money at the current location for any purpose (merchants, submarines and upgrades, clinic, HR) except events.                                                                                                                          |
-| [`PluginCampaignItemBuyPriceMultiplier`](#plugincampaignitembuypricemultiplier)                           | Called when calculating the item buy price in a location, can be used to add a custom multiplier to the price.                                                                                                                                                       |
-| [`PluginCampaignItemSellPriceMultiplier`](#plugincampaignitemsellpricemultiplier)                         | Called when calculating the item sell price in a location, can be used to add a custom multiplier to the price.                                                                                                                                                      |
-| [`PluginCampaignItemModifyAvailability`](#plugincampaignitemmodifyavailability)                           | Called when determining the item availability in a location, can be used to modify the item availability.                                                                                                                                                            |
-| [`PluginLoadStoreDelegate`](#pluginloadstoredelegate)                                                     | Called when loading a store from a save. Can be used to load a store with custom behavior, see `CustomStoreType`. Return null to let the store load normally.                                                                                                        |
-| [`PluginOnItemReplacedDelegate`](#pluginonitemreplaceddelegate)                                           | Called when an item is replaced with a new item.                                                                                                                                                                                                                     |
-| [`PluginCanSwapItemDelegate`](#plugincanswapitemdelegate)                                                 | Called when checking if a submarine item can be swapped to. Return false to disallow the swap. Not called for swaps that have already been purchased, or for swapping back to the item's current prefab.                                                             |
-| [`PluginOnCharacterCreated`](#pluginoncharactercreated)                                                   | Called after the constructor of the character has ran.                                                                                                                                                                                                               |
-| [`PluginModifyRequiredNPCConversationFlags`](#pluginmodifyrequirednpcconversationflags)                   | Can be used to modify the mandatory conversation flags for the given situation. Used to e.g. enforce the EnterOutpost NPC conversations when entering an outpost.                                                                                                    |
-| [`PluginModifyCharacterSpecificNPCConversationFlags`](#pluginmodifycharacterspecificnpcconversationflags) | Can be used to modify the conversation flags assigned to a specific NPC, to add support for custom conversations in specific situations.                                                                                                                             |
-| [`PluginSelectHighestSubmarineTierAvailable`](#pluginselecthighestsubmarinetieravailable)                 | Overrides the maximum submarine tier available for a location type. Return a value between 1 and 3 to set the highest available tier, or return -1 to use the default tier selection logic.                                                                          |
-| [`PluginHumanCPRSuccessDelegate`](#pluginhumancprsuccessdelegate)                                         | Called when a human successfully performs CPR on another character.                                                                                                                                                                                                  |
-| [`PluginHumanCPRFailedDelegate`](#pluginhumancprfaileddelegate)                                           | Called when a human fails to perform CPR on another character.                                                                                                                                                                                                       |
-| [`PluginCrewChangedDelegate`](#plugincrewchangeddelegate)                                                 | Called when a character is added to or removed from the crew on the client side. This is called after the crew change network event is processed.                                                                                                                    |
-| [`PluginHandleEscapeKeyDelegate`](#pluginhandleescapekeydelegate)                                         | Called when the ESC key is pressed, before the default ESC handling logic. Return true to prevent the default ESC handling from running.                                                                                                                             |
-| [`PluginGameModeDrawDelegate`](#plugingamemodedrawdelegate)                                               | Called when the game mode overlays are drawn in `Draw`.                                                                                                                                                                                                              |
-| [`PluginCampaignMapUpdateDelegate`](#plugincampaignmapupdatedelegate)                                     | Called when the campaign map is updated in `Update`.                                                                                                                                                                                                                 |
-| [`PluginCampaignMapBeforeDrawDelegate`](#plugincampaignmapbeforedrawdelegate)                             | Called at the beginning of the campaign draw method `Draw`, right after rendering the map background. Can be used to draw custom content on the map before the locations and other content on the map are drawn.                                                     |
-| [`PluginCampaignMapAfterDrawDelegate`](#plugincampaignmapafterdrawdelegate)                               | Called at the end of the campaign draw method `Draw`, after everything on the map has been drawn.                                                                                                                                                                    |
-| [`PluginCampaignMapDrawLocationDelegate`](#plugincampaignmapdrawlocationdelegate)                         |                                                                                                                                                                                                                                                                      |
-| [`PluginCampaignSelectTabDelegate`](#plugincampaignselecttabdelegate)                                     |                                                                                                                                                                                                                                                                      |
-| [`PluginCampaignDrawUIDelegate`](#plugincampaigndrawuidelegate)                                           |                                                                                                                                                                                                                                                                      |
-| [`PluginCreateLocationInfoOverlayDelegate`](#plugincreatelocationinfooverlaydelegate)                     | Called when a map tooltip is created for a location on the campaign map in `CreateLocationInfoOverlay`.                                                                                                                                                              |
-| [`PluginDrawSlotBackgroundDelegate`](#plugindrawslotbackgrounddelegate)                                   | Called when the background for an item in inventory slot is drawn in `DrawSlot`. Useful for drawing custom backgrounds for items in inventory slots.                                                                                                                 |
-| [`PluginDrawSlotForegroundDelegate`](#plugindrawslotforegrounddelegate)                                   | Called when the foreground for an item in inventory slot is drawn in `DrawSlot`. Useful for drawing custom content on top of the item.                                                                                                                               |
-| [`PluginItemSlotGetTooltipDelegate`](#pluginitemslotgettooltipdelegate)                                   | Called when the tooltip for an item in inventory slot is created in `GetTooltip`.                                                                                                                                                                                    |
-| [`PluginMidRoundSyncReceiveStartedDelegate`](#pluginmidroundsyncreceivestarteddelegate)                   | Called when the client starts receiving midround synchronization data from the server.                                                                                                                                                                               |
-| [`PluginMidRoundSyncReceiveCompletedDelegate`](#pluginmidroundsyncreceivecompleteddelegate)               | Called when the client has completed receiving midround synchronization data from the server.                                                                                                                                                                        |
-| [`PluginClientJoinedRoundDelegate`](#pluginclientjoinedrounddelegate)                                     | Called after a client has joined the round (enters the game screen, either mid-round or at the start of the round), and has been gotten in sync with the server.                                                                                                     |
-| [`PluginClientDisconnectedDelegate`](#pluginclientdisconnecteddelegate)                                   | Called when a client has disconnected from the server.                                                                                                                                                                                                               |
-| [`OutpostFactionCandidate`](#outpostfactioncandidate)                                                     | A candidate for outpost faction assignment.                                                                                                                                                                                                                          |
-| [`PluginNewOutpostFactionCandidateDelegate`](#pluginnewoutpostfactioncandidatedelegate)                   | Called when a location becomes an outpost and faction assignment is needed. Plugins can add candidates to the mix to participate in weighted selection. Note that if a plugin candidate wins, it will always set both primary and secondary factions, even if empty. |
+| 名称                                                                                                      | 描述                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`PluginOnPreUpdateDelegate`](#pluginonpreupdatedelegate)                                                 | 在游戏主循环中、游戏逻辑更新之前调用。                                                                                                         |
+| [`PluginOnPostUpdateDelegate`](#pluginonpostupdatedelegate)                                               | 在游戏主循环中、游戏逻辑更新之后调用。                                                                                                         |
+| [`PluginRoundStartedDelegate`](#pluginroundstarteddelegate)                                               | 在一回合完成加载并开始后调用。                                                                                                                 |
+| [`PluginRoundEndedDelegate`](#pluginroundendeddelegate)                                                   | 在一回合结束时调用。                                                                                                                           |
+| [`PluginCampaignLoadDelegate`](#plugincampaignloaddelegate)                                               | 在开始或加载新战役时调用。                                                                                                                     |
+| [`PluginCampaignSaveDelegate`](#plugincampaignsavedelegate)                                               | 在保存战役时调用。                                                                                                                             |
+| [`PluginCampaignEndDelegate`](#plugincampaignenddelegate)                                                 | 在到达战役终点时、战役地图和元数据为下一轮循环重置之前调用。在多人游戏中服务器端和客户端都会调用。                                             |
+| [`PluginGameModeUpdateDelegate`](#plugingamemodeupdatedelegate)                                           | 在游戏模式更新时调用。仅在游戏模式正在运行且未暂停时调用。                                                                                     |
+| [`PluginShouldDisableJovianRadiation`](#pluginshoulddisablejovianradiation)                               |                                                                                                                                                |
+| [`PluginGameModeAddToGUIUpdateListDelegate`](#plugingamemodeaddtoguiupdatelistdelegate)                   | 在将游戏模式特定的 GUI 元素添加到更新列表时调用。可用于向列表中添加自定义 GUI 元素。                                                           |
+| [`PluginCampaignMapGenerationFinishedDelegate`](#plugincampaignmapgenerationfinisheddelegate)             |                                                                                                                                                |
+| [`PluginLocationSaveDelegate`](#pluginlocationsavedelegate)                                               |                                                                                                                                                |
+| [`PluginLocationLoadDelegate`](#pluginlocationloaddelegate)                                               |                                                                                                                                                |
+| [`PluginCampaignOnLeaveOutpostDelegate`](#plugincampaignonleaveoutpostdelegate)                           | 在战役中玩家离开前哨站时调用。在没有实际前哨站 "submarine" 的前哨站关卡中不会调用。                                                            |
+| [`PluginCampaignOnEnterOutpostDelegate`](#plugincampaignonenteroutpostdelegate)                           | 在战役中玩家进入前哨站时调用。在没有实际前哨站 "submarine" 的前哨站关卡中不会调用。                                                            |
+| [`PluginCampaignOnOutpostNPCsChangedDelegate`](#plugincampaignonoutpostnpcschangeddelegate)               | 在一回合中前哨站 NPC 发生变化（出现新 NPC 或另一个 NPC 消失）时调用。                                                                          |
+| [`PluginMultiplayerRoundStartedDelegate`](#pluginmultiplayerroundstarteddelegate)                         | 在多人游戏回合已开始并完全初始化后调用。                                                                                                       |
+| [`PluginOnProgressWorldDelegate`](#pluginonprogressworlddelegate)                                         | 在战役世界推进时调用。影响每日特价、商店刷新和辐射等内容。                                                                                     |
+| [`PluginOnLocationTypeChangedDelegate`](#pluginonlocationtypechangeddelegate)                             | 在某个地点改变其类型时调用。                                                                                                                   |
+| [`PluginCampaignMoneySpentAtLocationDelegate`](#plugincampaignmoneyspentatlocationdelegate)               | 当玩家在当前地点因任何目的（商人、潜艇及升级、诊所、HR）花钱时调用，事件除外。                                                                 |
+| [`PluginCampaignItemBuyPriceMultiplier`](#plugincampaignitembuypricemultiplier)                           | 在计算某地点物品购买价格时调用，可用于为价格添加自定义乘数。                                                                                   |
+| [`PluginCampaignItemSellPriceMultiplier`](#plugincampaignitemsellpricemultiplier)                         | 在计算某地点物品出售价格时调用，可用于为价格添加自定义乘数。                                                                                   |
+| [`PluginCampaignItemModifyAvailability`](#plugincampaignitemmodifyavailability)                           | 在确定某地点的物品可用性时调用，可用于修改物品可用性。                                                                                         |
+| [`PluginLoadStoreDelegate`](#pluginloadstoredelegate)                                                     | 在从存档加载商店时调用。可用于加载具有自定义行为的商店，参见 `CustomStoreType`。返回 null 则让商店正常加载。                                   |
+| [`PluginOnItemReplacedDelegate`](#pluginonitemreplaceddelegate)                                           | 当物品被新物品替换时调用。                                                                                                                     |
+| [`PluginCanSwapItemDelegate`](#plugincanswapitemdelegate)                                                 | 在检查是否可以切换到某个潜艇物品时调用。返回 false 以禁止切换。对于已经购买的切换，或切换回物品当前预制体的情况不会调用。                      |
+| [`PluginOnCharacterCreated`](#pluginoncharactercreated)                                                   | 在角色的构造函数运行后调用。                                                                                                                   |
+| [`PluginModifyRequiredNPCConversationFlags`](#pluginmodifyrequirednpcconversationflags)                   | 可用于修改给定情况下强制性的对话标记。例如用于在进入前哨站时强制启用 EnterOutpost NPC 对话。                                                   |
+| [`PluginModifyCharacterSpecificNPCConversationFlags`](#pluginmodifycharacterspecificnpcconversationflags) | 可用于修改分配给特定 NPC 的对话标记，以支持特定情况下的自定义对话。                                                                            |
+| [`PluginSelectHighestSubmarineTierAvailable`](#pluginselecthighestsubmarinetieravailable)                 | 覆盖某个地点类型可用的最大潜艇等级。返回 1 到 3 之间的值以设置最高可用等级，或返回 -1 以使用默认等级选择逻辑。                                 |
+| [`PluginHumanCPRSuccessDelegate`](#pluginhumancprsuccessdelegate)                                         | 当人类成功对另一个角色实施心肺复苏时调用。                                                                                                     |
+| [`PluginHumanCPRFailedDelegate`](#pluginhumancprfaileddelegate)                                           | 当人类对另一个角色实施心肺复苏失败时调用。                                                                                                     |
+| [`PluginCrewChangedDelegate`](#plugincrewchangeddelegate)                                                 | 在客户端侧将角色加入船员或从船员中移除时调用。此调用发生在船员变更网络事件处理之后。                                                           |
+| [`PluginHandleEscapeKeyDelegate`](#pluginhandleescapekeydelegate)                                         | 在按下 ESC 键时、默认 ESC 处理逻辑之前调用。返回 true 以阻止默认 ESC 处理逻辑运行。                                                            |
+| [`PluginGameModeDrawDelegate`](#plugingamemodedrawdelegate)                                               | 在 `Draw` 中绘制游戏模式叠加层时调用。                                                                                                         |
+| [`PluginCampaignMapUpdateDelegate`](#plugincampaignmapupdatedelegate)                                     | 在 `Update` 中更新战役地图时调用。                                                                                                             |
+| [`PluginCampaignMapBeforeDrawDelegate`](#plugincampaignmapbeforedrawdelegate)                             | 在战役绘制方法 `Draw` 的开头、渲染地图背景之后立即调用。可用于在地点及地图上的其他内容绘制之前，在地图上绘制自定义内容。                       |
+| [`PluginCampaignMapAfterDrawDelegate`](#plugincampaignmapafterdrawdelegate)                               | 在战役绘制方法 `Draw` 的末尾、地图上所有内容绘制完毕后调用。                                                                                   |
+| [`PluginCampaignMapDrawLocationDelegate`](#plugincampaignmapdrawlocationdelegate)                         |                                                                                                                                                |
+| [`PluginCampaignSelectTabDelegate`](#plugincampaignselecttabdelegate)                                     |                                                                                                                                                |
+| [`PluginCampaignDrawUIDelegate`](#plugincampaigndrawuidelegate)                                           |                                                                                                                                                |
+| [`PluginCreateLocationInfoOverlayDelegate`](#plugincreatelocationinfooverlaydelegate)                     | 在 `CreateLocationInfoOverlay` 中为战役地图上的地点创建地图工具提示时调用。                                                                    |
+| [`PluginDrawSlotBackgroundDelegate`](#plugindrawslotbackgrounddelegate)                                   | 在 `DrawSlot` 中绘制物品栏槽位中物品的背景时调用。适用于为物品栏槽位中的物品绘制自定义背景。                                                   |
+| [`PluginDrawSlotForegroundDelegate`](#plugindrawslotforegrounddelegate)                                   | 在 `DrawSlot` 中绘制物品栏槽位中物品的前景时调用。适用于在物品上方绘制自定义内容。                                                             |
+| [`PluginItemSlotGetTooltipDelegate`](#pluginitemslotgettooltipdelegate)                                   | 在 `GetTooltip` 中为物品栏槽位中的物品创建工具提示时调用。                                                                                     |
+| [`PluginMidRoundSyncReceiveStartedDelegate`](#pluginmidroundsyncreceivestarteddelegate)                   | 当客户端开始从服务器接收回合中同步数据时调用。                                                                                                 |
+| [`PluginMidRoundSyncReceiveCompletedDelegate`](#pluginmidroundsyncreceivecompleteddelegate)               | 当客户端完成从服务器接收回合中同步数据时调用。                                                                                                 |
+| [`PluginClientJoinedRoundDelegate`](#pluginclientjoinedrounddelegate)                                     | 在客户端加入回合（进入游戏画面，无论是在回合中还是回合开始时）并与服务器同步完成后调用。                                                       |
+| [`PluginClientDisconnectedDelegate`](#pluginclientdisconnecteddelegate)                                   | 当客户端与服务器断开连接时调用。                                                                                                               |
+| [`OutpostFactionCandidate`](#outpostfactioncandidate)                                                     | 前哨站阵营分配的候选者。                                                                                                                       |
+| [`PluginNewOutpostFactionCandidateDelegate`](#pluginnewoutpostfactioncandidatedelegate)                   | 当某个地点成为前哨站且需要分配阵营时调用。插件可以添加候选者参与加权选择。注意，如果插件候选者胜出，它将始终同时设置主要和次要阵营，即使为空。 |
 
 ## PluginOnPreUpdateDelegate
 
@@ -67,7 +67,7 @@ Hooks are callbacks that get called at specific points in the game. Register one
 public delegate void PluginOnPreUpdateDelegate(float deltaTime)
 ```
 
-Called in the main game loop before the game logic is updated.
+在游戏主循环中、游戏逻辑更新之前调用。
 
 ## PluginOnPostUpdateDelegate
 
@@ -75,7 +75,7 @@ Called in the main game loop before the game logic is updated.
 public delegate void PluginOnPostUpdateDelegate(float deltaTime)
 ```
 
-Called in the main game loop after the game logic is updated.
+在游戏主循环中、游戏逻辑更新之后调用。
 
 ## PluginRoundStartedDelegate
 
@@ -83,7 +83,7 @@ Called in the main game loop after the game logic is updated.
 public delegate void PluginRoundStartedDelegate(GameSession gameSession)
 ```
 
-Called after a round has finished loading and starts.
+在一回合完成加载并开始后调用。
 
 ## PluginRoundEndedDelegate
 
@@ -91,7 +91,7 @@ Called after a round has finished loading and starts.
 public delegate void PluginRoundEndedDelegate(GameSession gameSession)
 ```
 
-Called when a round ends.
+在一回合结束时调用。
 
 ## PluginCampaignLoadDelegate
 
@@ -102,13 +102,13 @@ public delegate void PluginCampaignLoadDelegate(
     CampaignSettings settings)
 ```
 
-Called when a new campaign is started or loaded.
+在开始或加载新战役时调用。
 
-| 参数          | 类型               | 描述                                                                                      |
-| ------------- | ------------------ | ----------------------------------------------------------------------------------------- |
-| `mode`        | `CampaignMode`     | The campaign mode instance.                                                               |
-| `loadElement` | `Option<XElement>` | The XML element that was loaded from the save file or None if a new campaign was started. |
-| `settings`    | `CampaignSettings` | The campaign settings of the campaign.                                                    |
+| 参数          | 类型               | 描述                                                   |
+| ------------- | ------------------ | ------------------------------------------------------ |
+| `mode`        | `CampaignMode`     | 战役模式实例。                                         |
+| `loadElement` | `Option<XElement>` | 从存档文件加载的 XML 元素，如果开始了新战役则为 None。 |
+| `settings`    | `CampaignSettings` | 该战役的战役设置。                                     |
 
 ## PluginCampaignSaveDelegate
 
@@ -116,12 +116,12 @@ Called when a new campaign is started or loaded.
 public delegate void PluginCampaignSaveDelegate(CampaignMode mode, XElement save)
 ```
 
-Called when the campaign is saved.
+在保存战役时调用。
 
-| 参数   | 类型           | 描述                                                                                                                   |
-| ------ | -------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `mode` | `CampaignMode` | The campaign mode instance.                                                                                            |
-| `save` | `XElement`     | The XML element that gets written to the save file. If you want to save custom data add it as a child to this element. |
+| 参数   | 类型           | 描述                                                                            |
+| ------ | -------------- | ------------------------------------------------------------------------------- |
+| `mode` | `CampaignMode` | 战役模式实例。                                                                  |
+| `save` | `XElement`     | 写入存档文件的 XML 元素。如果想保存自定义数据，请将其作为子元素添加到此元素中。 |
 
 ## PluginCampaignEndDelegate
 
@@ -129,11 +129,11 @@ Called when the campaign is saved.
 public delegate void PluginCampaignEndDelegate(CampaignMode mode)
 ```
 
-Called when the end of the campaign is reached, before the campaign map and metadata are reset for the next loop. Called both server-side and client-side in multiplayer.
+在到达战役终点时、战役地图和元数据为下一轮循环重置之前调用。在多人游戏中服务器端和客户端都会调用。
 
-| 参数   | 类型           | 描述                        |
-| ------ | -------------- | --------------------------- |
-| `mode` | `CampaignMode` | The campaign mode instance. |
+| 参数   | 类型           | 描述           |
+| ------ | -------------- | -------------- |
+| `mode` | `CampaignMode` | 战役模式实例。 |
 
 ## PluginGameModeUpdateDelegate
 
@@ -141,12 +141,12 @@ Called when the end of the campaign is reached, before the campaign map and meta
 public delegate void PluginGameModeUpdateDelegate(GameMode mode, float deltaTime)
 ```
 
-Called when the game mode is updated. Only called when the game mode is running and not paused.
+在游戏模式更新时调用。仅在游戏模式正在运行且未暂停时调用。
 
-| 参数        | 类型       | 描述                        |
-| ----------- | ---------- | --------------------------- |
-| `mode`      | `GameMode` | The campaign mode instance. |
-| `deltaTime` | `float`    |                             |
+| 参数        | 类型       | 描述           |
+| ----------- | ---------- | -------------- |
+| `mode`      | `GameMode` | 战役模式实例。 |
+| `deltaTime` | `float`    |                |
 
 ## PluginShouldDisableJovianRadiation
 
@@ -160,11 +160,11 @@ public delegate bool PluginShouldDisableJovianRadiation(out RichString disabledT
 public delegate void PluginGameModeAddToGUIUpdateListDelegate(GameMode mode)
 ```
 
-Called when adding game mode specific GUI elements to the update list. Can be used to add custom GUI elements to the list.
+在将游戏模式特定的 GUI 元素添加到更新列表时调用。可用于向列表中添加自定义 GUI 元素。
 
-| 参数   | 类型       | 描述                        |
-| ------ | ---------- | --------------------------- |
-| `mode` | `GameMode` | The campaign mode instance. |
+| 参数   | 类型       | 描述           |
+| ------ | ---------- | -------------- |
+| `mode` | `GameMode` | 战役模式实例。 |
 
 ## PluginCampaignMapGenerationFinishedDelegate
 
@@ -196,11 +196,11 @@ public delegate void PluginLocationLoadDelegate(
 public delegate void PluginCampaignOnLeaveOutpostDelegate(CampaignMode mode)
 ```
 
-Called when the player leaves an outpost in the campaign. Not invoked in outpost levels without an actual outpost "submarine".
+在战役中玩家离开前哨站时调用。在没有实际前哨站 "submarine" 的前哨站关卡中不会调用。
 
-| 参数   | 类型           | 描述                        |
-| ------ | -------------- | --------------------------- |
-| `mode` | `CampaignMode` | The campaign mode instance. |
+| 参数   | 类型           | 描述           |
+| ------ | -------------- | -------------- |
+| `mode` | `CampaignMode` | 战役模式实例。 |
 
 ## PluginCampaignOnEnterOutpostDelegate
 
@@ -211,13 +211,13 @@ public delegate void PluginCampaignOnEnterOutpostDelegate(
     Submarine outpost)
 ```
 
-Called when the player enters an outpost in the campaign. Not invoked in outpost levels without an actual outpost "submarine".
+在战役中玩家进入前哨站时调用。在没有实际前哨站 "submarine" 的前哨站关卡中不会调用。
 
-| 参数       | 类型           | 描述                                      |
-| ---------- | -------------- | ----------------------------------------- |
-| `mode`     | `CampaignMode` | The campaign mode instance.               |
-| `location` | `Location`     | The location that the player is entering. |
-| `outpost`  | `Submarine`    | The outpost that the player is entering.  |
+| 参数       | 类型           | 描述                   |
+| ---------- | -------------- | ---------------------- |
+| `mode`     | `CampaignMode` | 战役模式实例。         |
+| `location` | `Location`     | 玩家正在进入的地点。   |
+| `outpost`  | `Submarine`    | 玩家正在进入的前哨站。 |
 
 ## PluginCampaignOnOutpostNPCsChangedDelegate
 
@@ -228,13 +228,13 @@ public delegate void PluginCampaignOnOutpostNPCsChangedDelegate(
     Submarine outpost)
 ```
 
-Called when the outpost NPCs change during a round (a new NPC appears or another one disappears)
+在一回合中前哨站 NPC 发生变化（出现新 NPC 或另一个 NPC 消失）时调用。
 
-| 参数       | 类型           | 描述                                      |
-| ---------- | -------------- | ----------------------------------------- |
-| `mode`     | `CampaignMode` | The campaign mode instance.               |
-| `location` | `Location`     | The location that the player is entering. |
-| `outpost`  | `Submarine`    | The outpost that the player is entering.  |
+| 参数       | 类型           | 描述                   |
+| ---------- | -------------- | ---------------------- |
+| `mode`     | `CampaignMode` | 战役模式实例。         |
+| `location` | `Location`     | 玩家正在进入的地点。   |
+| `outpost`  | `Submarine`    | 玩家正在进入的前哨站。 |
 
 ## PluginMultiplayerRoundStartedDelegate
 
@@ -242,7 +242,7 @@ Called when the outpost NPCs change during a round (a new NPC appears or another
 public delegate void PluginMultiplayerRoundStartedDelegate(GameSession gameSession)
 ```
 
-Called when a multiplayer round has started and fully initialized.
+在多人游戏回合已开始并完全初始化后调用。
 
 ## PluginOnProgressWorldDelegate
 
@@ -250,12 +250,12 @@ Called when a multiplayer round has started and fully initialized.
 public delegate void PluginOnProgressWorldDelegate(Map map, CampaignMode campaign)
 ```
 
-Called when the campaign world is progressed. Affects things such as daily deals, store refreshes and radiation.
+在战役世界推进时调用。影响每日特价、商店刷新和辐射等内容。
 
-| 参数       | 类型           | 描述                        |
-| ---------- | -------------- | --------------------------- |
-| `map`      | `Map`          | The campaign map instance.  |
-| `campaign` | `CampaignMode` | The campaign mode instance. |
+| 参数       | 类型           | 描述           |
+| ---------- | -------------- | -------------- |
+| `map`      | `Map`          | 战役地图实例。 |
+| `campaign` | `CampaignMode` | 战役模式实例。 |
 
 ## PluginOnLocationTypeChangedDelegate
 
@@ -263,12 +263,12 @@ Called when the campaign world is progressed. Affects things such as daily deals
 public delegate void PluginOnLocationTypeChangedDelegate(Location location, LocationType oldType)
 ```
 
-Called when a location changes its type.
+在某个地点改变其类型时调用。
 
-| 参数       | 类型           | 描述                             |
-| ---------- | -------------- | -------------------------------- |
-| `location` | `Location`     | The location whose type changed. |
-| `oldType`  | `LocationType` | The old type of the location.    |
+| 参数       | 类型           | 描述                 |
+| ---------- | -------------- | -------------------- |
+| `location` | `Location`     | 类型发生改变的地点。 |
+| `oldType`  | `LocationType` | 该地点的旧类型。     |
 
 ## PluginCampaignMoneySpentAtLocationDelegate
 
@@ -276,7 +276,7 @@ Called when a location changes its type.
 public delegate void PluginCampaignMoneySpentAtLocationDelegate(int price, Location? location)
 ```
 
-Called when the player spends money at the current location for any purpose (merchants, submarines and upgrades, clinic, HR) except events.
+当玩家在当前地点因任何目的（商人、潜艇及升级、诊所、HR）花钱时调用，事件除外。
 
 ## PluginCampaignItemBuyPriceMultiplier
 
@@ -287,7 +287,7 @@ public delegate float PluginCampaignItemBuyPriceMultiplier(
     PriceInfo? priceInfo = null)
 ```
 
-Called when calculating the item buy price in a location, can be used to add a custom multiplier to the price.
+在计算某地点物品购买价格时调用，可用于为价格添加自定义乘数。
 
 ## PluginCampaignItemSellPriceMultiplier
 
@@ -298,7 +298,7 @@ public delegate float PluginCampaignItemSellPriceMultiplier(
     PriceInfo? priceInfo = null)
 ```
 
-Called when calculating the item sell price in a location, can be used to add a custom multiplier to the price.
+在计算某地点物品出售价格时调用，可用于为价格添加自定义乘数。
 
 ## PluginCampaignItemModifyAvailability
 
@@ -310,7 +310,7 @@ public delegate int PluginCampaignItemModifyAvailability(
     int currentQuantity)
 ```
 
-Called when determining the item availability in a location, can be used to modify the item availability.
+在确定某地点的物品可用性时调用，可用于修改物品可用性。
 
 ## PluginLoadStoreDelegate
 
@@ -318,7 +318,7 @@ Called when determining the item availability in a location, can be used to modi
 public delegate Location.StoreInfo? PluginLoadStoreDelegate(Location location, XElement savedStoreElement)
 ```
 
-Called when loading a store from a save. Can be used to load a store with custom behavior, see `CustomStoreType`. Return null to let the store load normally.
+在从存档加载商店时调用。可用于加载具有自定义行为的商店，参见 `CustomStoreType`。返回 null 则让商店正常加载。
 
 ## PluginOnItemReplacedDelegate
 
@@ -326,16 +326,16 @@ Called when loading a store from a save. Can be used to load a store with custom
 public delegate void PluginOnItemReplacedDelegate(Item oldItem, Item newItem)
 ```
 
-Called when an item is replaced with a new item.
+当物品被新物品替换时调用。
 
 **备注**
 
-Avoid performing any operations that would modify the old item, as it is removed and might cause errors.
+避免执行任何会修改旧物品的操作，因为它已被移除，可能会引发错误。
 
-| 参数      | 类型   | 描述                                    |
-| --------- | ------ | --------------------------------------- |
-| `oldItem` | `Item` | The item that was replaced and removed. |
-| `newItem` | `Item` | The new item that was created.          |
+| 参数      | 类型   | 描述                 |
+| --------- | ------ | -------------------- |
+| `oldItem` | `Item` | 被替换并移除的物品。 |
+| `newItem` | `Item` | 新创建的物品。       |
 
 ## PluginCanSwapItemDelegate
 
@@ -343,13 +343,13 @@ Avoid performing any operations that would modify the old item, as it is removed
 public delegate bool PluginCanSwapItemDelegate(Item item, ItemPrefab replacement, Location? location)
 ```
 
-Called when checking if a submarine item can be swapped to. Return false to disallow the swap. Not called for swaps that have already been purchased, or for swapping back to the item's current prefab.
+在检查是否可以切换到某个潜艇物品时调用。返回 false 以禁止切换。对于已经购买的切换，或切换回物品当前预制体的情况不会调用。
 
-| 参数          | 类型         | 描述                                           |
-| ------------- | ------------ | ---------------------------------------------- |
-| `item`        | `Item`       | The item that would be swapped.                |
-| `replacement` | `ItemPrefab` | The item the swap would replace the item with. |
-| `location`    | `Location?`  | The location where the swap is done.           |
+| 参数          | 类型         | 描述                         |
+| ------------- | ------------ | ---------------------------- |
+| `item`        | `Item`       | 将被切换的物品。             |
+| `replacement` | `ItemPrefab` | 切换后用于替换该物品的物品。 |
+| `location`    | `Location?`  | 执行切换的地点。             |
 
 ## PluginOnCharacterCreated
 
@@ -357,11 +357,11 @@ Called when checking if a submarine item can be swapped to. Return false to disa
 public delegate void PluginOnCharacterCreated(Character character)
 ```
 
-Called after the constructor of the character has ran.
+在角色的构造函数运行后调用。
 
-| 参数        | 类型        | 描述                  |
-| ----------- | ----------- | --------------------- |
-| `character` | `Character` | The created character |
+| 参数        | 类型        | 描述       |
+| ----------- | ----------- | ---------- |
+| `character` | `Character` | 创建的角色 |
 
 ## PluginModifyRequiredNPCConversationFlags
 
@@ -369,7 +369,7 @@ Called after the constructor of the character has ran.
 public delegate void PluginModifyRequiredNPCConversationFlags(List<Identifier> flags)
 ```
 
-Can be used to modify the mandatory conversation flags for the given situation. Used to e.g. enforce the EnterOutpost NPC conversations when entering an outpost.
+可用于修改给定情况下强制性的对话标记。例如用于在进入前哨站时强制启用 EnterOutpost NPC 对话。
 
 ## PluginModifyCharacterSpecificNPCConversationFlags
 
@@ -379,7 +379,7 @@ public delegate void PluginModifyCharacterSpecificNPCConversationFlags(
     List<Identifier> flags)
 ```
 
-Can be used to modify the conversation flags assigned to a specific NPC, to add support for custom conversations in specific situations.
+可用于修改分配给特定 NPC 的对话标记，以支持特定情况下的自定义对话。
 
 ## PluginSelectHighestSubmarineTierAvailable
 
@@ -389,7 +389,7 @@ public delegate int PluginSelectHighestSubmarineTierAvailable(
     Identifier locationType)
 ```
 
-Overrides the maximum submarine tier available for a location type. Return a value between 1 and 3 to set the highest available tier, or return -1 to use the default tier selection logic.
+覆盖某个地点类型可用的最大潜艇等级。返回 1 到 3 之间的值以设置最高可用等级，或返回 -1 以使用默认等级选择逻辑。
 
 ## PluginHumanCPRSuccessDelegate
 
@@ -399,7 +399,7 @@ public delegate void PluginHumanCPRSuccessDelegate(
     Character target)
 ```
 
-Called when a human successfully performs CPR on another character.
+当人类成功对另一个角色实施心肺复苏时调用。
 
 ## PluginHumanCPRFailedDelegate
 
@@ -409,7 +409,7 @@ public delegate void PluginHumanCPRFailedDelegate(
     Character target)
 ```
 
-Called when a human fails to perform CPR on another character.
+当人类对另一个角色实施心肺复苏失败时调用。
 
 ## PluginCrewChangedDelegate
 
@@ -419,12 +419,12 @@ public delegate void PluginCrewChangedDelegate(Character character, bool isAdded
 
 *仅在客户端可用。*
 
-Called when a character is added to or removed from the crew on the client side. This is called after the crew change network event is processed.
+在客户端侧将角色加入船员或从船员中移除时调用。此调用发生在船员变更网络事件处理之后。
 
-| 参数        | 类型        | 描述                                                       |
-| ----------- | ----------- | ---------------------------------------------------------- |
-| `character` | `Character` | The character that was added or removed.                   |
-| `isAdded`   | `bool`      | True if the character was added to crew, false if removed. |
+| 参数        | 类型        | 描述                                                |
+| ----------- | ----------- | --------------------------------------------------- |
+| `character` | `Character` | 被添加或移除的角色。                                |
+| `isAdded`   | `bool`      | 如果角色被加入船员则为 true，如果被移除则为 false。 |
 
 ## PluginHandleEscapeKeyDelegate
 
@@ -434,7 +434,7 @@ public delegate bool PluginHandleEscapeKeyDelegate()
 
 *仅在客户端可用。*
 
-Called when the ESC key is pressed, before the default ESC handling logic. Return true to prevent the default ESC handling from running.
+在按下 ESC 键时、默认 ESC 处理逻辑之前调用。返回 true 以阻止默认 ESC 处理逻辑运行。
 
 ## PluginGameModeDrawDelegate
 
@@ -444,12 +444,12 @@ public delegate void PluginGameModeDrawDelegate(GameMode mode, SpriteBatch sprit
 
 *仅在客户端可用。*
 
-Called when the game mode overlays are drawn in `Draw`.
+在 `Draw` 中绘制游戏模式叠加层时调用。
 
-| 参数          | 类型          | 描述                                                      |
-| ------------- | ------------- | --------------------------------------------------------- |
-| `mode`        | `GameMode`    | The game mode instance.                                   |
-| `spriteBatch` | `SpriteBatch` | The sprite batch that can be used to draw custom content. |
+| 参数          | 类型          | 描述                                  |
+| ------------- | ------------- | ------------------------------------- |
+| `mode`        | `GameMode`    | 游戏模式实例。                        |
+| `spriteBatch` | `SpriteBatch` | 可用于绘制自定义内容的 sprite batch。 |
 
 ## PluginCampaignMapUpdateDelegate
 
@@ -459,17 +459,17 @@ public delegate void PluginCampaignMapUpdateDelegate(CampaignMode mode, Map map,
 
 *仅在客户端可用。*
 
-Called when the campaign map is updated in `Update`.
+在 `Update` 中更新战役地图时调用。
 
 **备注**
 
-This is different from [`PluginGameModeUpdateDelegate`](Hooks.md#plugingamemodeupdatedelegate) as it is only called when the map is visible and in single player the game is paused when the map is open.
+这与 [`PluginGameModeUpdateDelegate`](Hooks.md#plugingamemodeupdatedelegate) 不同，因为它仅在地图可见时调用，并且在单人游戏中打开地图时游戏会暂停。
 
-| 参数        | 类型           | 描述                        |
-| ----------- | -------------- | --------------------------- |
-| `mode`      | `CampaignMode` | The campaign mode instance. |
-| `map`       | `Map`          | The campaign map instance.  |
-| `deltaTime` | `float`        |                             |
+| 参数        | 类型           | 描述           |
+| ----------- | -------------- | -------------- |
+| `mode`      | `CampaignMode` | 战役模式实例。 |
+| `map`       | `Map`          | 战役地图实例。 |
+| `deltaTime` | `float`        |                |
 
 ## PluginCampaignMapBeforeDrawDelegate
 
@@ -485,7 +485,7 @@ public delegate void PluginCampaignMapBeforeDrawDelegate(
 
 *仅在客户端可用。*
 
-Called at the beginning of the campaign draw method `Draw`, right after rendering the map background. Can be used to draw custom content on the map before the locations and other content on the map are drawn.
+在战役绘制方法 `Draw` 的开头、渲染地图背景之后立即调用。可用于在地点及地图上的其他内容绘制之前，在地图上绘制自定义内容。
 
 ## PluginCampaignMapAfterDrawDelegate
 
@@ -501,7 +501,7 @@ public delegate void PluginCampaignMapAfterDrawDelegate(
 
 *仅在客户端可用。*
 
-Called at the end of the campaign draw method `Draw`, after everything on the map has been drawn.
+在战役绘制方法 `Draw` 的末尾、地图上所有内容绘制完毕后调用。
 
 ## PluginCampaignMapDrawLocationDelegate
 
@@ -545,12 +545,12 @@ public delegate void PluginCreateLocationInfoOverlayDelegate(Location location, 
 
 *仅在客户端可用。*
 
-Called when a map tooltip is created for a location on the campaign map in `CreateLocationInfoOverlay`.
+在 `CreateLocationInfoOverlay` 中为战役地图上的地点创建地图工具提示时调用。
 
-| 参数       | 类型           | 描述                                                                                                                                     |
-| ---------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `location` | `Location`     | The location that the tooltip is for.                                                                                                    |
-| `parent`   | `GUIComponent` | The GUI component that the tooltip is created in. If you want to add custom content to the tooltip, add it as a child to this component. |
+| 参数       | 类型           | 描述                                                                                          |
+| ---------- | -------------- | --------------------------------------------------------------------------------------------- |
+| `location` | `Location`     | 工具提示所对应的地点。                                                                        |
+| `parent`   | `GUIComponent` | 创建工具提示所在的 GUI 组件。如果想向工具提示添加自定义内容，请将其作为子元素添加到此组件中。 |
 
 ## PluginDrawSlotBackgroundDelegate
 
@@ -567,17 +567,17 @@ public delegate void PluginDrawSlotBackgroundDelegate(
 
 *仅在客户端可用。*
 
-Called when the background for an item in inventory slot is drawn in `DrawSlot`. Useful for drawing custom backgrounds for items in inventory slots.
+在 `DrawSlot` 中绘制物品栏槽位中物品的背景时调用。适用于为物品栏槽位中的物品绘制自定义背景。
 
-| 参数          | 类型          | 描述                                                      |
-| ------------- | ------------- | --------------------------------------------------------- |
-| `spriteBatch` | `SpriteBatch` | The sprite batch that can be used to draw custom content. |
-| `inventory`   | `Inventory`   | The inventory that the item is in.                        |
-| `slot`        | `VisualSlot`  | The slot that the item is in.                             |
-| `item`        | `Item`        | The item that is in the slot.                             |
-| `slotIndex`   | `int`         | The index of the slot.                                    |
-| `drawItem`    | `bool`        | Whether the item should be drawn.                         |
-| `type`        | `InvSlotType` | The type of the inventory slot.                           |
+| 参数          | 类型          | 描述                                  |
+| ------------- | ------------- | ------------------------------------- |
+| `spriteBatch` | `SpriteBatch` | 可用于绘制自定义内容的 sprite batch。 |
+| `inventory`   | `Inventory`   | 物品所在的物品栏。                    |
+| `slot`        | `VisualSlot`  | 物品所在的槽位。                      |
+| `item`        | `Item`        | 槽位中的物品。                        |
+| `slotIndex`   | `int`         | 槽位的索引。                          |
+| `drawItem`    | `bool`        | 是否应绘制该物品。                    |
+| `type`        | `InvSlotType` | 物品栏槽位的类型。                    |
 
 ## PluginDrawSlotForegroundDelegate
 
@@ -594,17 +594,17 @@ public delegate void PluginDrawSlotForegroundDelegate(
 
 *仅在客户端可用。*
 
-Called when the foreground for an item in inventory slot is drawn in `DrawSlot`. Useful for drawing custom content on top of the item.
+在 `DrawSlot` 中绘制物品栏槽位中物品的前景时调用。适用于在物品上方绘制自定义内容。
 
-| 参数          | 类型          | 描述                                                      |
-| ------------- | ------------- | --------------------------------------------------------- |
-| `spriteBatch` | `SpriteBatch` | The sprite batch that can be used to draw custom content. |
-| `inventory`   | `Inventory`   | The inventory that the item is in.                        |
-| `slot`        | `VisualSlot`  | The slot that the item is in.                             |
-| `item`        | `Item`        | The item that is in the slot.                             |
-| `slotIndex`   | `int`         | The index of the slot.                                    |
-| `drawItem`    | `bool`        | Whether the item should be drawn.                         |
-| `type`        | `InvSlotType` | The type of the inventory slot.                           |
+| 参数          | 类型          | 描述                                  |
+| ------------- | ------------- | ------------------------------------- |
+| `spriteBatch` | `SpriteBatch` | 可用于绘制自定义内容的 sprite batch。 |
+| `inventory`   | `Inventory`   | 物品所在的物品栏。                    |
+| `slot`        | `VisualSlot`  | 物品所在的槽位。                      |
+| `item`        | `Item`        | 槽位中的物品。                        |
+| `slotIndex`   | `int`         | 槽位的索引。                          |
+| `drawItem`    | `bool`        | 是否应绘制该物品。                    |
+| `type`        | `InvSlotType` | 物品栏槽位的类型。                    |
 
 ## PluginItemSlotGetTooltipDelegate
 
@@ -618,14 +618,14 @@ public delegate void PluginItemSlotGetTooltipDelegate(
 
 *仅在客户端可用。*
 
-Called when the tooltip for an item in inventory slot is created in `GetTooltip`.
+在 `GetTooltip` 中为物品栏槽位中的物品创建工具提示时调用。
 
-| 参数              | 类型                | 描述                                                   |
-| ----------------- | ------------------- | ------------------------------------------------------ |
-| `existingTooltip` | `LocalizedString`   | The existing tooltip that was created by vanilla game. |
-| `item`            | `Item`              | The item that the tooltip is for.                      |
-| `itemsInSlot`     | `IEnumerable<Item>` | The items that are in the slot.                        |
-| `character`       | `Character`         | The currently controlled character.                    |
+| 参数              | 类型                | 描述                         |
+| ----------------- | ------------------- | ---------------------------- |
+| `existingTooltip` | `LocalizedString`   | 原版游戏创建的现有工具提示。 |
+| `item`            | `Item`              | 工具提示所对应的物品。       |
+| `itemsInSlot`     | `IEnumerable<Item>` | 槽位中的物品。               |
+| `character`       | `Character`         | 当前控制的角色。             |
 
 ## PluginMidRoundSyncReceiveStartedDelegate
 
@@ -635,7 +635,7 @@ public delegate void PluginMidRoundSyncReceiveStartedDelegate()
 
 *仅在客户端可用。*
 
-Called when the client starts receiving midround synchronization data from the server.
+当客户端开始从服务器接收回合中同步数据时调用。
 
 ## PluginMidRoundSyncReceiveCompletedDelegate
 
@@ -645,7 +645,7 @@ public delegate void PluginMidRoundSyncReceiveCompletedDelegate()
 
 *仅在客户端可用。*
 
-Called when the client has completed receiving midround synchronization data from the server.
+当客户端完成从服务器接收回合中同步数据时调用。
 
 ## PluginClientJoinedRoundDelegate
 
@@ -655,7 +655,7 @@ public delegate void PluginClientJoinedRoundDelegate(Client client)
 
 *仅在服务端可用。*
 
-Called after a client has joined the round (enters the game screen, either mid-round or at the start of the round), and has been gotten in sync with the server.
+在客户端加入回合（进入游戏画面，无论是在回合中还是回合开始时）并与服务器同步完成后调用。
 
 ## PluginClientDisconnectedDelegate
 
@@ -665,7 +665,7 @@ public delegate void PluginClientDisconnectedDelegate(Client client)
 
 *仅在服务端可用。*
 
-Called when a client has disconnected from the server.
+当客户端与服务器断开连接时调用。
 
 ## OutpostFactionCandidate
 
@@ -677,7 +677,7 @@ public readonly record struct OutpostFactionCandidate(
     bool OverrideCompletely = false)
 ```
 
-A candidate for outpost faction assignment.
+前哨站阵营分配的候选者。
 
 ## PluginNewOutpostFactionCandidateDelegate
 
@@ -688,10 +688,10 @@ public delegate void PluginNewOutpostFactionCandidateDelegate(
     ICollection<OutpostFactionCandidate> candidates)
 ```
 
-Called when a location becomes an outpost and faction assignment is needed. Plugins can add candidates to the mix to participate in weighted selection. Note that if a plugin candidate wins, it will always set both primary and secondary factions, even if empty.
+当某个地点成为前哨站且需要分配阵营时调用。插件可以添加候选者参与加权选择。注意，如果插件候选者胜出，它将始终同时设置主要和次要阵营，即使为空。
 
-| 参数         | 类型                                   | 描述                                                                          |
-| ------------ | -------------------------------------- | ----------------------------------------------------------------------------- |
-| `location`   | `Location`                             | The location becoming an outpost.                                             |
-| `campaign`   | `CampaignMode`                         | The campaign mode instance.                                                   |
-| `candidates` | `ICollection<OutpostFactionCandidate>` | Collection to add candidates to. Use null factions to explicitly assign none. |
+| 参数         | 类型                                   | 描述                                                           |
+| ------------ | -------------------------------------- | -------------------------------------------------------------- |
+| `location`   | `Location`                             | 正在成为前哨站的地点。                                         |
+| `campaign`   | `CampaignMode`                         | 战役模式实例。                                                 |
+| `candidates` | `ICollection<OutpostFactionCandidate>` | 用于添加候选者的集合。使用 null 阵营以显式指定不分配任何阵营。 |

@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "The maximum length of the output strings. Warning: Large values can lead to large memory usage or networking issues.": "输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络问题。",
+    "The signal this item outputs when the received signal matches the target signal.": "当接收到的信号与目标信号匹配时，此物品输出的信号。",
+    "The signal this item outputs when the received signal does not match the target signal.": "当接收到的信号与目标信号不匹配时，此物品输出的信号。",
+    "The value to compare the received signals against.": "用于与接收到的信号进行比较的值。"
+  }
+}

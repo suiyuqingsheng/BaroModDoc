@@ -5,15 +5,15 @@ title: "GodModeAction"
 
 # GodModeAction
 
-Makes a specific character invulnerable to damage and unable to die.
+使特定角色免疫伤害且无法死亡。
 
 ## 属性 {#attributes}
 
-| 属性              | 类型       | 默认值 | 描述                                                                                                   |
-| ----------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------ |
-| Enabled           | bool       | true   | Should the godmode be enabled or disabled?                                                             |
-| UpdateAfflictions | bool       | false  | Should the character's active afflictions be updated (e.g. applying visual effects of the afflictions) |
-| TargetTag         | Identifier | ""     | Tag of the character whose godmode to enable/disable.                                                  |
+| 属性              | 类型       | 默认值 | 描述                                               |
+| ----------------- | ---------- | ------ | -------------------------------------------------- |
+| Enabled           | bool       | true   | 是启用还是禁用上帝模式？                           |
+| UpdateAfflictions | bool       | false  | 是否应更新角色的当前病痛（例如应用病痛的视觉效果） |
+| TargetTag         | Identifier | ""     | 要启用/禁用上帝模式的角色的标签。                  |
 
 
 

@@ -1,0 +1,5 @@
+{
+  "strings": {
+    "The impulse applied to the physics body of the item when thrown. Higher values make the item be thrown faster.": "投掷时施加到物品物理体上的冲量。数值越高，物品被投掷得越快。"
+  }
+}

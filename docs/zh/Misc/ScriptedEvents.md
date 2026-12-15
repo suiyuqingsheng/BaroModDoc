@@ -2,13 +2,13 @@
 lang: zh
 ---
 
-Scripted events are a flexible system that make various things happen in outposts or during missions. In vanilla Barotrauma, scripted events are used for the outpost events, traitor events, the faction event chains, tutorials, and to "spice up" some missions such as the jailbreak missions.
+脚本化事件是一个灵活的系统，可以让各种事情在前哨站中或任务期间发生。在原版 Barotrauma 中，脚本化事件用于前哨站事件、叛徒事件、阵营事件链、教程，以及为某些任务（例如越狱任务）"增添趣味"。
 
-There is a visual node-based editor for the scripted events, which can be accessed using the console command "eventeditor". The events can also be edited purely in XML.
+脚本化事件有一个可视化的节点式编辑器，可以通过控制台命令 "eventeditor" 访问。事件也可以完全在 XML 中编辑。
 
 ## Examples
 
-Let's dive right in to an example event and see how it works:
+让我们直接看一个示例事件，了解它是如何工作的：
 
 ```xml
 <ScriptedEvent identifier="firefighting" commonness="100">
@@ -36,17 +36,17 @@ Let's dive right in to an example event and see how it works:
 </ScriptedEvent>
 ```
 
-The first action in this event is [TagAction](../EventActions/TagAction.html). *Tagging* is a crucial part of the event system: it's used to tell the event which entities it should be targeting: in this case, a player character and a trash can in an outpost. Tags be applied to either multiple or single entities: in this case, the event tags all player characters and all trash cans. It's also worth noting here that the tags are local to the event; other events cannot refer to the trash can we tagged with "potentialtrashcan" unless they tag it themselves.
+此事件中的第一个动作是 [TagAction](../EventActions/TagAction.html)。*打标签* 是事件系统的关键部分：它用于告诉事件应该以哪些实体为目标：在本例中，是一个玩家角色和一个前哨站的垃圾桶。标签可以应用于多个或单个实体：在本例中，事件会标记所有玩家角色和所有垃圾桶。这里还值得注意的是，标签是事件局部的；其他事件无法引用我们标记为 "potentialtrashcan" 的垃圾桶，除非它们自己进行标记。
 
-After the tagging, we find a [TriggerAction](../EventActions/TriggerAction.html). This action checks whether any of the trash cans we tagged as "potentialtrashcan" are within 100 pixels of a target tagged as "player". Something to note here is how we apply new tags to the targets: "selectedtrashcan" and "triggerer_player". This is so that we can refer to the specific player who went near the trash can, and that specific trash can. The tags "player" and "potentialtrashcan" still refer to all players and trash cans, and if we used those later in the event, it'd lead to the conversation prompts to be shown to all players and fires starting at every trash can.
+打标签之后，我们看到了一个 [TriggerAction](../EventActions/TriggerAction.html)。此动作检查我们标记为 "potentialtrashcan" 的任何垃圾桶是否在标记为 "player" 的目标 100 像素范围内。这里需要注意我们如何为目标应用新标签："selectedtrashcan" 和 "triggerer_player"。这样我们就能引用靠近垃圾桶的具体玩家，以及那个特定的垃圾桶。标签 "player" 和 "potentialtrashcan" 仍然指代所有玩家和垃圾桶，如果我们在事件后面继续使用它们，就会导致对话提示显示给所有玩家，并且每个垃圾桶都会起火。
 
-Then we get to a [ConversationAction](../EventActions/ConversationAction.html). Until now, the event has executed actions in order from top to bottom, but here we introduce branching to the event in the form of making the player choose what to do with the smoking trash can they run into. There are two Option elements inside the ConversationAction, "Investigate." and "Not my problem.". 
+然后我们来到一个 [ConversationAction](../EventActions/ConversationAction.html)。到目前为止，事件按从上到下的顺序执行动作，但在这里我们通过让玩家选择如何处理他们遇到的冒烟垃圾桶，为事件引入了分支。ConversationAction 内有两个 Option 元素："Investigate." 和 "Not my problem."。
 
-Let's look at the latter option ("Not my problem.") first: under that, we have a [WaitAction](../EventActions/WaitAction.html), which simply makes the event wait for 30 seconds before continuing to the next action. And finally, after that 30 seconds has passed, a [FireAction](../EventActions/FireAction.html) starts a fire at the position of the trash can.
+我们先看后一个选项（"Not my problem."）：其下有一个 [WaitAction](../EventActions/WaitAction.html)，它只是让事件等待 30 秒再继续下一个动作。最后，在这 30 秒过去后，一个 [FireAction](../EventActions/FireAction.html) 会在垃圾桶的位置生火。
 
-The first option ("Investigate.") is a little more complex: here we have another ConversationAction which introduces another branch into the event. The player can choose to "Put it out", which gives them a minor burn affliction using [AfflictionAction](../EventActions/AfflictionAction.html). The second branch is identical to the "Not my problem." one: the event waits for 30 seconds, and then starts a fire.
+第一个选项（"Investigate."）稍微复杂一些：这里我们有另一个 ConversationAction，为事件引入另一个分支。玩家可以选择 "Put it out"，这会使用 [AfflictionAction](../EventActions/AfflictionAction.html) 给他们施加轻微烧伤病痛。第二个分支与 "Not my problem." 相同：事件等待 30 秒，然后生火。
 
-Here's another example that shows a different way of controlling the flow of the event:
+下面是另一个示例，展示了控制事件流程的另一种方式：
 
 ```xml
 <ScriptedEvent identifier="missionevent_optionalkillmonster">
@@ -62,17 +62,17 @@ Here's another example that shows a different way of controlling the flow of the
 </ScriptedEvent>
 ```
 
-Here we have *Label* at the start of the event. This is used to mark a certain point in the event, and is used later in the event by the [GoTo](../EventActions/GoTo.html) action to make the event return back to the start - meaning that if a player declines the mission, they or another player could later return to the outpost manager and be asked again whether they're interested in the mission. GoTo actions can be a powerful tool in implementing thing like looping and making multiple branches eventually lead to the same point of the event, but we recommend using them sparingly: if you make heavy use of GoTo, the flow of the event can easily get very hard to follow.
+这里我们在事件开头使用 *Label*。它用于标记事件中的某个点，并在事件后面由 [GoTo](../EventActions/GoTo.html) 动作使用，让事件返回到开头——这意味着如果玩家拒绝任务，他们或其他玩家之后可以回到前哨站管理员处，再次被询问是否对该任务感兴趣。GoTo 动作可以成为实现循环以及让多个分支最终汇合到事件同一点等功能的强大工具，但我们建议谨慎使用：如果大量使用 GoTo，事件的流程很容易变得非常难以理解。
 
 ## Triggering events
 
-After you've made a scripted event, you need to make it trigger at some point in the game. There are several ways to do this:
+制作好脚本化事件后，你需要让它在游戏的某个时刻触发。有几种方法可以做到：
 
 ### Event sets
 
-The game can choose the events that occur during a round from pre-configured sets of events. This is how the vast majority of the scripted events and events such as monster spawns are configured in the vanilla game.
+游戏可以从预先配置的事件集中选择一轮游戏期间发生的事件。原版游戏中绝大多数脚本化事件以及怪物生成等事件就是这样配置的。
 
-Here's an example of a simple event set. This set would randomly choose 2 of the four events, with the earlier events in the set having higher commonness values, meaning they'll being more likely to get chosen than the later ones. The events can only occur in outpost levels, in research and military outposts, past 15% difficulty.
+下面是一个简单事件集的示例。这个事件集会从四个事件中随机选择 2 个，集合中靠前的事件具有更高的常见度值，意味着它们比靠后的事件更有可能被选中。这些事件只能出现在前哨站关卡中的研究前哨站和军事前哨站，且难度超过 15%。
 
 ```xml
 <EventSet identifier="outpostevents.custom" leveltype="outpost" locationtype="research,military" minleveldifficulty="15" maxleveldifficulty="100" allowatstart="true" chooserandom="true" eventcount="2">
@@ -83,7 +83,7 @@ Here's an example of a simple event set. This set would randomly choose 2 of the
 </EventSet>
 ```
 
-You can also nest event sets. In this example, one event (a or b) is chosen from the first child set, and another (1, 2 or 3) from the second child set.
+你也可以嵌套事件集。在这个示例中，从第一个子事件集中选择一个事件（a 或 b），从第二个子事件集中选择另一个（1、2 或 3）。
 
 ```xml
 <EventSet identifier="outpostevents.custom" leveltype="outpost" locationtype="research,military" minleveldifficulty="15" maxleveldifficulty="100" allowatstart="true">
@@ -99,11 +99,11 @@ You can also nest event sets. In this example, one event (a or b) is chosen from
 </EventSet>
 ```
 
-So, where are you supposed to put the event set? The vanilla scripted events are configured in a file called OutpostEvents.xml, with includes a big multi-level event set that configures the events for all different kinds of outposts. Overriding and modifying this whole vanilla event set, and keeping it up-to-date with the vanilla game would be cumbersome (not to mention keeping it up-to-date and compatible with other mods). That's where additive event sets come in.
+那么，事件集应该放在哪里？原版脚本化事件配置在一个名为 OutpostEvents.xml 的文件中，其中包含一个庞大的多层级事件集，配置了所有不同类型前哨站的事件。覆盖和修改整个原版事件集，并使其与原版游戏保持同步会很麻烦（更不用说还要与其他模组保持兼容）。这就是叠加事件集的用武之地。
 
-Additive event sets simply add more events on top of the existing events, which is often how mods should configure events (unless you're prepared to override all the events in the vanilla game).
+叠加事件集只是在现有事件之上添加更多事件，这通常是模组应该配置事件的方式（除非你准备好覆盖原版游戏中的所有事件）。
 
-Making an event set additive is simply just a matter of setting the attribute "additive" to true. The following set would create one of the custom events on top of the other events:
+让事件集变为叠加的，只需将属性 "additive" 设为 true。下面的事件集会在其他事件之上创建其中一个自定义事件：
 
 ```xml
 <EventSet identifier="outpostevents.custom" additive="true" leveltype="outpost" chooserandom="true" eventcount="1">
@@ -119,9 +119,9 @@ Making an event set additive is simply just a matter of setting the attribute "a
 
 ### Missions
 
-Missions can also trigger events, as soon as the mission starts or when it reaches a certain state. Scripted events are a good way to add some extra flavor and functionality to missions: the vanilla "jailbreak" missions for example use events to make the outpost security react to the player's actions.
+任务也可以在任务开始或达到某个状态时触发事件。脚本化事件是为任务增添额外风味和功能的好方法：例如原版的 "jailbreak" 任务就使用事件让前哨站安保人员对玩家的行为做出反应。
 
-The following, when placed in a mission config, would trigger the event "somecustommissionevent" 10 seconds after the mission has started (the initial state of the mission being 0).
+下面的内容放在任务配置中时，会在任务开始 10 秒后触发事件 "somecustommissionevent"（任务的初始状态为 0）。
 
 ```xml
 <TriggerEvent state="0" delay="10" eventidentifier="somecustommissionevent" campaignonly="true"/>
@@ -129,11 +129,11 @@ The following, when placed in a mission config, would trigger the event "somecus
 
 ## Event editor
 
-Barotrauma also includes a built-in editor for creating and editing scripted events. You can access the editor using the console command "editevents".
+Barotrauma 还内置了一个用于创建和编辑脚本化事件的编辑器。你可以使用控制台命令 "editevents" 访问该编辑器。
 
 ### Event actions
 
-Here's a full list of all the available event actions:
+以下是所有可用事件动作的完整列表：
 
 - [AddScoreAction](../EventActions/AddScoreAction.md)
 - [AfflictionAction](../EventActions/AfflictionAction.md)

@@ -8,9 +8,9 @@ title: "OxygenGenerator"
 
 ## 属性 {#attributes}
 
-| 属性            | 类型  | 默认值 | 描述                                                                |
-| --------------- | ----- | ------ | ------------------------------------------------------------------- |
-| GeneratedAmount | float | 400    | How much oxygen the machine generates when operating at full power. |
+| 属性            | 类型  | 默认值 | 描述                             |
+| --------------- | ----- | ------ | -------------------------------- |
+| GeneratedAmount | float | 400    | 机器以全功率运行时产生的氧气量。 |
 
 此组件还支持以下组件定义的属性：[Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "Minimum number of tunnel branches in the cave.": "洞穴中隧道分支的最小数量。",
+    "Maximum number of tunnel branches in the cave.": "洞穴中隧道分支的最大数量。",
+    "Total amount of level objects in the cave.": "洞穴中关卡对象的总数。",
+    "What portion of the empty cells in the cave should be turned into destructible walls? For example, 0.1 = 10%.": "洞穴中有多大比例的空白格子应转换为可破坏的墙壁？例如，0.1 = 10%。"
+  }
+}

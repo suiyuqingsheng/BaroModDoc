@@ -8,14 +8,14 @@ title: "Powered"
 
 ## 属性 {#attributes}
 
-| 属性                 | 类型  | 默认值 | 描述                                                                                                                                                                                                                                                        |
-| -------------------- | ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MinVoltage           | float | 0.5    | The minimum voltage required for the device to function. The voltage is calculated as power / powerconsumption, meaning that a device with a power consumption of 1000 kW would need at least 500 kW of power to work if the minimum voltage is set to 0.5. |
-| PowerConsumption     | float | 0      | How much power the device draws (or attempts to draw) from the electrical grid when active.                                                                                                                                                                 |
-| IsActive             | bool  | false  | Is the device currently active. Inactive devices don't consume power.                                                                                                                                                                                       |
-| CurrPowerConsumption | float | 0      | The current power consumption of the device. Intended to be used by StatusEffect conditionals (setting the value from XML is not recommended).                                                                                                              |
-| Voltage              | float | 0      | The current voltage of the item (calculated as power consumption / available power). Intended to be used by StatusEffect conditionals (setting the value from XML is not recommended).                                                                      |
-| VulnerableToEMP      | bool  | true   | Can the item be damaged by electomagnetic pulses.                                                                                                                                                                                                           |
+| 属性                 | 类型  | 默认值 | 描述                                                                                                                                           |
+| -------------------- | ----- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| MinVoltage           | float | 0.5    | 设备运作所需的最低电压。电压按 功率 / 功耗 计算，这意味着如果一个设备的功耗为 1000 kW，在最低电压设为 0.5 时，至少需要 500 kW 的功率才能工作。 |
+| PowerConsumption     | float | 0      | 设备激活时从电网汲取（或尝试汲取）的功率。                                                                                                     |
+| IsActive             | bool  | false  | 设备当前是否处于激活状态。未激活的设备不消耗功率。                                                                                             |
+| CurrPowerConsumption | float | 0      | 设备当前的功耗。供状态效果条件使用（不建议在 XML 中设置此值）。                                                                                |
+| Voltage              | float | 0      | 物品当前的电压（按 功耗 / 可用功率 计算）。供状态效果条件使用（不建议在 XML 中设置此值）。                                                     |
+| VulnerableToEMP      | bool  | true   | 物品是否会受到电磁脉冲的损坏。                                                                                                                 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

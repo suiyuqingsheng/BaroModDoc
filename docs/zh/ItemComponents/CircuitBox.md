@@ -8,9 +8,9 @@ title: "CircuitBox"
 
 ## 属性 {#attributes}
 
-| 属性   | 类型 | 默认值 | 描述                                                             |
-| ------ | ---- | ------ | ---------------------------------------------------------------- |
-| Locked | bool | false  | Locked circuit boxes can only be viewed and not interacted with. |
+| 属性   | 类型 | 默认值 | 描述                             |
+| ------ | ---- | ------ | -------------------------------- |
+| Locked | bool | false  | 锁定的电路盒只能查看，无法交互。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

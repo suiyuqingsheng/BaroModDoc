@@ -8,27 +8,27 @@ title: "EntitySpawnerComponent"
 
 ## 属性 {#attributes}
 
-| 属性                              | 类型      | 默认值    | 描述                                                                                                                                          |
-| --------------------------------- | --------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| ItemIdentifier                    | string?   | ""        | Identifier of the item to spawn, does nothing if SpeciesName is set. Separate by comma to have multiple items spawn at random.                |
-| SpeciesName                       | string?   | ""        | Species name of the creature to spawn, takes priority if ItemIdentifier is set. Separate by comma to have multiple creatures spawn at random. |
-| OnlySpawnWhenCrewInRange          | bool      | true      | Only spawn if crew members are within certain area                                                                                            |
-| CrewAreaShape                     | AreaShape | Rectangle | Shape of the area where crew members need to stay                                                                                             |
-| CrewAreaBounds                    | Vector2   | "500,500" | Size of the rectangle where crew members need to stay. Does nothing if CrewAreaShape is set to Circle                                         |
-| CrewAreaRadius                    | float     | 500       | Radius of the circle to spawn stuff in. Does nothing if CrewAreaShape is set to Rectangle                                                     |
-| CrewAreaOffset                    | Vector2   | "0,0"     | Offset of the crew area from the center of the item                                                                                           |
-| SpawnAreaShape                    | AreaShape | Rectangle | Shape of the area where enemies or items are spawned                                                                                          |
-| SpawnAreaBounds                   | Vector2   | "500,500" | Size of the rectangle where items or creatures will be spawned. Does nothing if SpawnAreaShape is set to Circle                               |
-| SpawnAreaRadius                   | float     | 500       | Radius of the circle where items or creatures will be spawned. Does nothing if SpawnAreaShape is set to Rectangle                             |
-| SpawnAreaOffset                   | Vector2   | "0,0"     | Offset of the spawn area from the center of the item                                                                                          |
-| SpawnTimerRange                   | Vector2   | "10,40"   | Time range between spawn attempts in seconds. Set both to a negative value to disable automatic spawning.                                     |
-| SpawnAmountRange                  | Vector2   | "1,3"     | Minumum and maximum amount of items or creatures to spawn in one attempt                                                                      |
-| MaximumAmount                     | int       | 8         | Total maximum amount of items or creatures that can be spawned. 0 = unrestricted.                                                             |
-| MaximumAmountInArea               | int       | 8         | Amount of items or creatures in the spawn area that will prevent further items or creatures from being spawned. 0 = unrestricted.             |
-| MaximumAmountRangePadding         | float     | 500       | Inflate the circle of rectangle by this value to extend the area that counts towards the maximum amount of items or enemies to be spawned     |
-| CanSpawn                          | bool      | true      |                                                                                                                                               |
-| PreloadCharacter                  | bool      | false     |                                                                                                                                               |
-| AffectedByPvPSpawnMonstersSetting | bool      | false     | Should the "spawn monsters" setting affect this item in the PvP mode?                                                                         |
+| 属性                              | 类型      | 默认值    | 描述                                                                                   |
+| --------------------------------- | --------- | --------- | -------------------------------------------------------------------------------------- |
+| ItemIdentifier                    | string?   | ""        | 要生成的物品的标识符，若设置了 SpeciesName 则不起作用。用逗号分隔可随机生成多个物品。  |
+| SpeciesName                       | string?   | ""        | 要生成的生物的种类名称，若设置了 ItemIdentifier 则优先。用逗号分隔可随机生成多个生物。 |
+| OnlySpawnWhenCrewInRange          | bool      | true      | 仅当船员位于特定区域内时才生成                                                         |
+| CrewAreaShape                     | AreaShape | Rectangle | 船员需要停留的区域的形状                                                               |
+| CrewAreaBounds                    | Vector2   | "500,500" | 船员需要停留的矩形的尺寸。若 CrewAreaShape 设为 Circle 则不起作用                      |
+| CrewAreaRadius                    | float     | 500       | 生成物体的圆形半径。若 CrewAreaShape 设为 Rectangle 则不起作用                         |
+| CrewAreaOffset                    | Vector2   | "0,0"     | 船员区域相对于物品中心的偏移量                                                         |
+| SpawnAreaShape                    | AreaShape | Rectangle | 生成敌人或物品的区域的形状                                                             |
+| SpawnAreaBounds                   | Vector2   | "500,500" | 将生成物品或生物的矩形的尺寸。若 SpawnAreaShape 设为 Circle 则不起作用                 |
+| SpawnAreaRadius                   | float     | 500       | 将生成物品或生物的圆形半径。若 SpawnAreaShape 设为 Rectangle 则不起作用                |
+| SpawnAreaOffset                   | Vector2   | "0,0"     | 生成区域相对于物品中心的偏移量                                                         |
+| SpawnTimerRange                   | Vector2   | "10,40"   | 每次生成尝试之间的时间范围（以秒为单位）。将两者都设为负值可禁用自动生成。             |
+| SpawnAmountRange                  | Vector2   | "1,3"     | 单次尝试中生成物品或生物的最小和最大数量                                               |
+| MaximumAmount                     | int       | 8         | 可生成物品或生物的总最大数量。0 = 不受限制。                                           |
+| MaximumAmountInArea               | int       | 8         | 生成区域内的物品或生物数量达到此值后将阻止继续生成物品或生物。0 = 不受限制。           |
+| MaximumAmountRangePadding         | float     | 500       | 用此值膨胀圆形或矩形，以扩大计入可生成物品或敌人最大数量的区域                         |
+| CanSpawn                          | bool      | true      |                                                                                        |
+| PreloadCharacter                  | bool      | false     |                                                                                        |
+| AffectedByPvPSpawnMonstersSetting | bool      | false     | 在 PvP 模式下，“生成怪物”设置是否应影响此物品？                                        |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

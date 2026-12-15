@@ -8,9 +8,9 @@ title: "NotComponent"
 
 ## 属性 {#attributes}
 
-| 属性             | 类型 | 默认值 | 描述                                                                                   |
-| ---------------- | ---- | ------ | -------------------------------------------------------------------------------------- |
-| ContinuousOutput | bool | false  | When enabled, the component continuously outputs "1" when it's not receiving a signal. |
+| 属性             | 类型 | 默认值 | 描述                                         |
+| ---------------- | ---- | ------ | -------------------------------------------- |
+| ContinuousOutput | bool | false  | 启用后，当组件未收到信号时，会持续输出 "1"。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

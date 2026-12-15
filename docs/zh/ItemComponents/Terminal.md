@@ -8,16 +8,16 @@ title: "Terminal"
 
 ## 属性 {#attributes}
 
-| 属性                    | 类型   | 默认值          | 描述                                                                     |
-| ----------------------- | ------ | --------------- | ------------------------------------------------------------------------ |
-| WelcomeMessage          | string | ""              | Message to be displayed on the terminal display when it is first opened. |
-| UseMonospaceFont        | bool   | false           | The terminal will use a monospace font if this box is ticked.            |
-| AutoHideScrollbar       | bool   | false           |                                                                          |
-| WelcomeMessageDisplayed | bool   | false           |                                                                          |
-| TextColor               | Color  | "50,205,50,255" | Color of the terminal text.                                              |
-| LineStartSymbol         | string | "> "            |                                                                          |
-| Readonly                | bool   | false           |                                                                          |
-| AutoScrollToBottom      | bool   | true            |                                                                          |
+| 属性                    | 类型   | 默认值          | 描述                                     |
+| ----------------------- | ------ | --------------- | ---------------------------------------- |
+| WelcomeMessage          | string | ""              | 终端首次打开时在终端显示器上显示的消息。 |
+| UseMonospaceFont        | bool   | false           | 如果勾选此框，终端将使用等宽字体。       |
+| AutoHideScrollbar       | bool   | false           |                                          |
+| WelcomeMessageDisplayed | bool   | false           |                                          |
+| TextColor               | Color  | "50,205,50,255" | 终端文本的颜色。                         |
+| LineStartSymbol         | string | "> "            |                                          |
+| Readonly                | bool   | false           |                                          |
+| AutoScrollToBottom      | bool   | true            |                                          |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

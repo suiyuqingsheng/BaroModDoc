@@ -7,83 +7,83 @@ title: "StatusEffect"
 
 
 ## StatusEffect
-StatusEffects are a feature that can be used to execute various kinds of effects: modifying the state of some entity in some way, spawning things, playing sounds, emitting particles, creating fire and explosions, increasing a characters' skill, and many others. They are a crucial part of modding Barotrauma: all kinds of custom behaviors of an item or a creature for example are generally created using StatusEffects.
+状态效果是一项可用于执行各种效果的功能：以某种方式修改某个实体的状态、生成事物、播放声音、发射粒子、制造火焰与爆炸、提高角色的技能等等。它们是制作 Barotrauma 模组的关键部分：例如，物品或生物的各种自定义行为通常都是通过状态效果创建的。
 
-There are a couple of terms related to the StatusEffects that are important to understand to be able to make the most use of the documentation:
+有几个与状态效果相关的术语对于充分利用本文档非常重要，需要理解：
 
-- **The entity executing the StatusEffect** \- Every effect is always *executed* by some *entity*, for example an item or a character. For example, if you use a gun, it might execute some effect that emits particles.
+- **执行状态效果的实体** \- 每个效果总是由某个*实体*来*执行*，例如一个物品或一个角色。例如，如果你使用一把枪，它可能会执行某个发射粒子的效果。
 
-- **Type** \- The type of the StatusEffect determines *when* the effect is executed. For example, when the item is being worn or used, when a character is underwater or takes damage, or always.
+- **类型** \- 状态效果的类型决定效果在*何时*执行。例如，当物品被穿戴或使用时、当角色在水下或受到伤害时，或始终执行。
 
 ## ActionType
 
-| 值                     | 描述                                                                                                                                                                                                                                                                                                             |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Always                 | Executes every frame regardless of the state of the entity.                                                                                                                                                                                                                                                      |
-| OnPicked               | Executes when the item is picked up. Only valid for items.                                                                                                                                                                                                                                                       |
-| OnUse                  | Executes when the item is used. The meaning of "using" an item depends on the item, but generally it means the action that happens when holding the item and clicking LMB. Only valid for items.                                                                                                                 |
-| OnSecondaryUse         | Executes when an item is held and the aim key is held. Only valid for items.<br/>There are also a handful of special usages on certain ItemComponents: executes when charging a Turret, when throwing a Throwable, and when DockingPort undocks.                                                                 |
-| OnWearing              | Executes continuously while the item is being worn. Only valid for wearable items.                                                                                                                                                                                                                               |
-| OnContaining           | Executes continuously when a specific Containable is inside an ItemContainer. Only valid for Containables defined in an ItemContainer component.                                                                                                                                                                 |
-| OnContained            | Executes continuously when the item is contained in some inventory. Only valid for items.                                                                                                                                                                                                                        |
-| OnNotContained         | Executes continuously when the item is NOT contained in an inventory. Only valid for items.                                                                                                                                                                                                                      |
-| OnActive               | Executes continuously when the item is active. The meaning of "active" depends on the item, but generally means the item is on, powered, and doing the thing it's intended for. Only valid for items.                                                                                                            |
-| OnFailure              | Executes when using the item fails due to a failed skill check. Only valid for items.                                                                                                                                                                                                                            |
-| OnBroken               | Executes when using the item's condition drops to 0. Only valid for items.                                                                                                                                                                                                                                       |
-| OnFire                 | Executes continuously when the entity is within the damage range of fire. Valid for items and characters.                                                                                                                                                                                                        |
-| InWater                | Executes continuously when the entity is submerged. Valid for items and characters.                                                                                                                                                                                                                              |
-| NotInWater             | Executes continuously when the entity is NOT submerged. Valid for items and characters.                                                                                                                                                                                                                          |
-| OnImpact               | Executes when the entity hits something hard enough. For items, the threshold is determined by Item.ImpactTolerance,<br/>for characters by Ragdoll.ImpactTolerance. Valid for items and characters.                                                                                                              |
-| OnEating               | Executes continuously when the character is eating another character or item, and is also called for items while they are being consumed by a character.                                                                                                                                                         |
-| OnDamaged              | Executes when the entity receives damage from an external source (i.e. an affliction that increases in severity, or an item degrading by itself don't count).<br/>Valid for items and characters.                                                                                                                |
-| OnSevered              | Executes when the limb (or a prosthetic) gets severed. Only valid for limbs, prosthetics and gene splicers.                                                                                                                                                                                                      |
-| OnProduceSpawned       | Executes when a Items.Components.Growable produces an item (e.g. when a plant grows a fruit). Only valid for Growable items.                                                                                                                                                                                     |
-| OnOpen                 | Executes when a Items.Components.Door is opened. Only valid for doors.                                                                                                                                                                                                                                           |
-| OnClose                | Executes when a Items.Components.Door is closed. Only valid for doors.                                                                                                                                                                                                                                           |
-| OnSpawn                | Executes when the entity spawns. Valid for items and characters.                                                                                                                                                                                                                                                 |
-| OnSuccess              | Executes when using the item succeeds based on a skill check. Only valid for items.                                                                                                                                                                                                                              |
-| OnAbility              | Executes when an Ability (an effect from a talent) triggers the status effect. Only valid in Abilities, the target can be either a character or an item depending on the type of Ability.                                                                                                                        |
-| OnInserted             | Executes once when a specific Containable is placed inside an ItemContainer. Only valid for Containables defined in an ItemContainer component. Does not execute if the item is placed into the container when loading an existing submarine or a character (i.e. when the item was "already in" the container). |
-| OnRemoved              | Executes once when a specific Containable is removed from an ItemContainer. Only valid for Containables defined in an ItemContainer component.                                                                                                                                                                   |
-| OnDeconstructing       | Executes continuously while the item/character is being deconstructed.                                                                                                                                                                                                                                           |
-| OnDeconstructed        | Executed once when the item/character is deconstructed.                                                                                                                                                                                                                                                          |
-| Undefined              | Meant for status effect overrides that have not yet inherited the type from the target status effect.                                                                                                                                                                                                            |
-| OnDeath                | Executes when the character dies. Only valid for characters.                                                                                                                                                                                                                                                     |
-| OnTreatment            | Executes when an item is applied via the health interface (Item.ApplyTreatment).<br/>Unlike OnSuccess and OnUse, this does not fire when the item is swung as a melee weapon.                                                                                                                                    |
-| OnEquippedAsProsthetic | Executes when a prosthetic is equipped via the health interface. Prosthetic items would probably use this together with OnSevered, which this partly mirrors.                                                                                                                                                    |
-| OnLatched              | Executes continuously while the character is latched onto something (a submarine, a level wall or a character) using LatchOntoAI. Only valid for characters.                                                                                                                                                     |
+| 值                     | 描述                                                                                                                                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Always                 | 无论实体处于什么状态，每一帧都会执行。                                                                                                                                                       |
+| OnPicked               | 当物品被拾起时执行。仅对物品有效。                                                                                                                                                           |
+| OnUse                  | 当物品被使用时执行。“使用”物品的含义取决于物品本身，但通常指手持该物品并点击鼠标左键时发生的动作。仅对物品有效。                                                                             |
+| OnSecondaryUse         | 当物品被手持且按住瞄准键时执行。仅对物品有效。<br/>在某些物品组件上还有少数特殊用法：为 Turret 蓄力时、投掷 Throwable 时，以及 DockingPort 解除对接时执行。                                  |
+| OnWearing              | 在物品被穿戴期间持续执行。仅对可穿戴物品有效。                                                                                                                                               |
+| OnContaining           | 当特定的 Containable 位于 ItemContainer 内时持续执行。仅对在 ItemContainer 组件中定义的 Containable 有效。                                                                                   |
+| OnContained            | 当物品位于某个物品栏中时持续执行。仅对物品有效。                                                                                                                                             |
+| OnNotContained         | 当物品不在任何物品栏中时持续执行。仅对物品有效。                                                                                                                                             |
+| OnActive               | 当物品处于激活状态时持续执行。“激活”的含义取决于物品，但通常意味着物品已开启、已通电，并正在发挥其预期用途。仅对物品有效。                                                                   |
+| OnFailure              | 当使用物品因技能检定失败而失败时执行。仅对物品有效。                                                                                                                                         |
+| OnBroken               | 当使用该物品使其耐久度降至 0 时执行。仅对物品有效。                                                                                                                                          |
+| OnFire                 | 当实体处于火焰的伤害范围内时持续执行。对物品和角色有效。                                                                                                                                     |
+| InWater                | 当实体浸没在水中时持续执行。对物品和角色有效。                                                                                                                                               |
+| NotInWater             | 当实体未浸没在水中时持续执行。对物品和角色有效。                                                                                                                                             |
+| OnImpact               | 当实体以足够大的力度撞击某物时执行。对于物品，阈值由 Item.ImpactTolerance 决定，<br/>对于角色则由 Ragdoll.ImpactTolerance 决定。对物品和角色有效。                                           |
+| OnEating               | 当角色正在进食另一个角色或物品时持续执行；当物品被角色消耗时，也会对物品调用。                                                                                                               |
+| OnDamaged              | 当实体受到来自外部来源的伤害时执行（即病痛严重程度增加或物品自行劣化不计入其中）。<br/>对物品和角色有效。                                                                                    |
+| OnSevered              | 当肢体（或义肢）被切断时执行。仅对肢体、义肢和基因拼接器有效。                                                                                                                               |
+| OnProduceSpawned       | 当 Items.Components.Growable 产出物品时执行（例如植物结出果实时）。仅对带 Growable 的物品有效。                                                                                              |
+| OnOpen                 | 当 Items.Components.Door 被打开时执行。仅对门有效。                                                                                                                                          |
+| OnClose                | 当 Items.Components.Door 被关闭时执行。仅对门有效。                                                                                                                                          |
+| OnSpawn                | 当实体生成时执行。对物品和角色有效。                                                                                                                                                         |
+| OnSuccess              | 当使用物品通过技能检定时执行。仅对物品有效。                                                                                                                                                 |
+| OnAbility              | 当 Ability（来自天赋的效果）触发该状态效果时执行。仅在 Ability 中有效；根据 Ability 的类型，目标可以是角色或物品。                                                                           |
+| OnInserted             | 当特定的 Containable 被放入 ItemContainer 时执行一次。仅对在 ItemContainer 组件中定义的 Containable 有效。如果在加载现有潜艇或角色时物品被放入容器（即物品原本就“已在”容器中），则不会执行。 |
+| OnRemoved              | 当特定的 Containable 从 ItemContainer 中被取出时执行一次。仅对在 ItemContainer 组件中定义的 Containable 有效。                                                                               |
+| OnDeconstructing       | 当物品/角色正在被拆解时持续执行。                                                                                                                                                            |
+| OnDeconstructed        | 当物品/角色被拆解时执行一次。                                                                                                                                                                |
+| Undefined              | 用于尚未从目标状态效果继承类型的状态效果覆盖定义。                                                                                                                                           |
+| OnDeath                | 当角色死亡时执行。仅对角色有效。                                                                                                                                                             |
+| OnTreatment            | 当物品通过健康界面（Item.ApplyTreatment）被施用时执行。<br/>与 OnSuccess 和 OnUse 不同，将物品作为近战武器挥击时不会触发此效果。                                                             |
+| OnEquippedAsProsthetic | 当通过健康界面装备义肢时执行。义肢物品可能会将其与 OnSevered 一起使用，本效果部分对应后者。                                                                                                  |
+| OnLatched              | 当角色使用 LatchOntoAI 吸附到某物（潜艇、关卡墙壁或角色）上时持续执行。仅对角色有效。                                                                                                        |
 
 
 
 
-- **The target of the StatusEffect** \- StatusEffects need to have a *target*. The target determines which entity the effect affects - this is often the same as the entity executing the effect, but it can be something else too: for example, a diving suit might have a StatusEffect that *targets* the oxygen tank inside it, making it deplete when the suit is worn.
+- **状态效果的目标** \- 状态效果需要有一个*目标*。目标决定该效果影响哪个实体——它通常与执行效果的实体相同，但也可以是其他对象：例如，潜水服可能有一个*以*其内部的氧气瓶*为目标*的状态效果，使氧气瓶在穿戴潜水服时逐渐消耗。
 
 ## TargetType
 
-| 值                        | 描述                                                                                                                                                                                                                                                                  |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| This                      | The entity (item, character, limb) the StatusEffect is defined in.                                                                                                                                                                                                    |
-| Parent                    | In the context of items, the container the item is inside (if any). In the context of limbs, the character the limb belongs to.                                                                                                                                       |
-| Character                 | The character the StatusEffect is defined in. In the context of items and attacks, the character using the item/attack.                                                                                                                                               |
-| Contained                 | The item(s) contained in the inventory of the entity the StatusEffect is defined in.                                                                                                                                                                                  |
-| NearbyCharacters          | Characters near the entity the StatusEffect is defined in. The range is defined using Range.                                                                                                                                                                          |
-| NearbyItems               | Items near the entity the StatusEffect is defined in. The range is defined using Range.                                                                                                                                                                               |
-| UseTarget                 | The entity the item/attack is being used on.                                                                                                                                                                                                                          |
-| Hull                      | The hull the entity is inside.                                                                                                                                                                                                                                        |
-| Limb                      | The entity the item/attack is being used on. In the context of characters, the first match of the character's limbs (specify which one using targetLimbs).                                                                                                            |
-| AllLimbs                  | All limbs of the character the effect is being used on.                                                                                                                                                                                                               |
-| LastLimb                  | Last limb of the character the effect is being used on.                                                                                                                                                                                                               |
-| LinkedEntities            | All entities (items, structures) this item is linked to. Only valid on items.                                                                                                                                                                                         |
-| LinkedItemComponent       | The first component of an item linked to this item matching the StatusEffect.TargetItemComponent definition. Only valid on items.                                                                                                                                     |
-| ParentLinkedItemComponent | The first component of an item linked to this item's parent (container) that matches the TargetItemComponent definition. For example, a Turret component in a coilgun linked to the loader this item is inside. Only valid on items when they are inside a container. |
-| Undefined                 | Meant for status effect overrides that have not yet inherited the targets the target status effect they are targeting at.                                                                                                                                             |
+| 值                        | 描述                                                                                                                                                                    |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| This                      | 定义该状态效果的实体（物品、角色、肢体）。                                                                                                                              |
+| Parent                    | 对于物品，指该物品所在的容器（如果有）。对于肢体，指该肢体所属的角色。                                                                                                  |
+| Character                 | 定义该状态效果的角色。对于物品和攻击，指使用该物品/攻击的角色。                                                                                                         |
+| Contained                 | 定义该状态效果的实体的物品栏中所包含的物品。                                                                                                                            |
+| NearbyCharacters          | 定义该状态效果的实体附近的角色。范围通过 Range 定义。                                                                                                                   |
+| NearbyItems               | 定义该状态效果的实体附近的物品。范围通过 Range 定义。                                                                                                                   |
+| UseTarget                 | 物品/攻击所作用的对象实体。                                                                                                                                             |
+| Hull                      | 实体所在的船体。                                                                                                                                                        |
+| Limb                      | 物品/攻击所作用的对象实体。对于角色，指该角色肢体中的第一个匹配项（可使用 targetLimbs 指定具体哪个肢体）。                                                              |
+| AllLimbs                  | 效果所作用角色的所有肢体。                                                                                                                                              |
+| LastLimb                  | 效果所作用角色的最后一个肢体。                                                                                                                                          |
+| LinkedEntities            | 此物品所链接到的所有实体（物品、结构）。仅对物品有效。                                                                                                                  |
+| LinkedItemComponent       | 链接到此物品的物品中，第一个符合 StatusEffect.TargetItemComponent 定义的组件。仅对物品有效。                                                                            |
+| ParentLinkedItemComponent | 链接到此物品的父级（容器）的物品中，第一个符合 TargetItemComponent 定义的组件。例如，与此物品所在的装填器相连的磁轨炮中的 Turret 组件。仅当物品位于容器内时对物品有效。 |
+| Undefined                 | 用于尚未从其目标状态效果继承目标的状态效果覆盖定义。                                                                                                                    |
 
 
 
 
 ### Examples
 
-Here's an exmple of a simple StatusEffect, which makes the item deteriorate by 10 units per second when it's underwater. 
+下面是一个简单状态效果的示例，它使物品在水下时每秒劣化 10 个单位。
 
 ```xml
 <Item identifier="watersensitiveitem" name="Water-sensitive Item">
@@ -93,9 +93,9 @@ Here's an exmple of a simple StatusEffect, which makes the item deteriorate by 1
 </Item>
 ```
 
-Notice the target "This": here it refers to the item itself. 
+注意目标“This”：这里它指物品本身。
 
-Another thing to note is how the condition decrease is defined. Status effects can modify any *property* of the target entity (see the [content type documentation](../Intro/ContentTypes.html) for a full list of properties of different kinds of entities). In this case we are modifying the "Condition" property of the item. By default, the value is treated as "how much the value changes per second", in this case reducing the condition by 1 per second. If we wanted to instead make the item break down immediately when it's submerged, we would use the attribute 'setvalue' as follows:
+另一点需要注意的是耐久度的减少是如何定义的。状态效果可以修改目标实体的任何*属性*（有关不同种类实体的完整属性列表，请参阅[内容类型文档](../Intro/ContentTypes.html)）。这里我们修改的是物品的“Condition”属性。默认情况下，该值被视为“每秒变化多少”，在本例中即每秒减少 1 点耐久度。如果我们希望物品一浸没在水中就立即损坏，则应使用 'setvalue' 属性，如下所示：
 
 ```xml
 <Item identifier="watersensitiveitem" name="Water-sensitive Item">
@@ -105,7 +105,7 @@ Another thing to note is how the condition decrease is defined. Status effects c
 </Item>
 ```
 
-But what if we wanted to create a gun whose condition decreases by 10 whenever it's fired? We can't use setvalue, nor can we make the value decrease by 10 per second: we want an instant decrease of 10. Here's how we could implement it:
+但如果我们想制造一把每次开火时耐久度减少 10 的枪呢？我们不能使用 setvalue，也不能让数值每秒减少 10：我们需要的是瞬间减少 10。可以这样实现：
 
 ```xml
 <Item identifier="fragilegun" name="A Rather Poor Gun">
@@ -115,270 +115,270 @@ But what if we wanted to create a gun whose condition decreases by 10 whenever i
 </Item>
 ```
 
-The difference here is the *disabledeltatime* attribute. Delta time refers to the amount of elapsed time, which we want to ignore altogether in this case, treating "-10" as an instantaneous decrease.
+此处的区别在于 *disabledeltatime* 属性。Delta time 指经过的时间量，在这里我们希望完全忽略它，将“-10”视为瞬时的减少量。
 
-In other words, the values is treated as an increase per frame, as opposed to an increase per second. Note that you most likely would only want to use this attribute in "one-shot", instant effects that don't run over a period of time. For example, adding this attribute to the previous water-sensitive item would lead to odd results: the item would constantly deteriorate at a rate of 10 units per frame when submerged.
+换言之，数值会被视为每帧的增量，而不是每秒的增量。请注意，你很可能只应在不随时间持续运行的“一次性”即时效果中使用此属性。例如，将此属性添加到前面那个对水敏感的物品上会导致奇怪的结果：物品在水下时会以每帧 10 个单位的速度不断劣化。
 
 ### 属性 {#attributes}
 
-| 属性                             | 类型                         | 默认值                               | 描述                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| -------------------------------- | ---------------------------- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identifier                       | Identifier                   | ""                                   | Optional identifier, which can be used for overriding specific status effects. E.g. an ammo box can override some status effects defined for the turret.                                                                                                                                                                                                                                                                                                                           |
-| OnlyInside                       | bool                         | false                                | If enabled, this effect can only execute inside a hull.                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| OnlyOutside                      | bool                         | false                                | If enabled, this effect can only execute outside hulls.                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| OnlySharedhull                   | bool                         | false                                | If enabled, this effect will only affect targets in the same hull. Only works in conjunction with Range.                                                                                                                                                                                                                                                                                                                                                                           |
-| OnlyPlayerTriggered              | bool                         | -                                    | If enabled, the effect only executes when the entity receives damage from a player character<br/>(a character controlled by a human player). Only valid for characters, and effects of the type ActionType.OnDamaged.                                                                                                                                                                                                                                                              |
-| AllowWhenBroken                  | bool                         | false                                | Can the StatusEffect be applied when the item applying it is broken?                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Interval                         | float                        | 0                                    | The interval at which the effect is executed. The difference between delay and interval is that effects with a delay find the targets, check the conditions, etc<br/>immediately when Apply is called, but don't apply the effects until the delay has passed. Effects with an interval check if the interval has passed when Apply is<br/>called and apply the effects if it has, otherwise they do nothing. Using this is preferred for performance reasons.                     |
-| RandomizeInitialInterval         | bool                         | false                                | Only relevant if Interval is set.<br/>If true, the initial interval timer is randomized, meaning it will take 0-Interval seconds for the effect to execute for the first time.                                                                                                                                                                                                                                                                                                     |
-| TargetContainedRecursively       | bool                         | false                                | Makes TargetType.Contained also target all items within their subcontainers recursively.                                                                                                                                                                                                                                                                                                                                                                                           |
-| Duration                         | float                        | 0                                    | How long the effect runs (in seconds). Note that if Stackable is true,<br/>there can be multiple instances of the effect running at a time.<br/>In other words, if the effect has a duration and executes every frame, you probably want<br/>to make it non-stackable or it'll lead to a large number of overlapping effects running at the same time.                                                                                                                             |
-| disableDeltaTime                 | bool                         | false                                | If set to true, the values will not be multiplied by the elapsed time.<br/>In other words, the values are treated as an increase per frame, as opposed to an increase per second.<br/>Useful for effects that are intended to just run for one frame (e.g. firing a gun, an explosion).                                                                                                                                                                                            |
-| setValue                         | bool                         | false                                | If set to true, the effect will set the properties of the target to the given values, instead of incrementing them by the given value.                                                                                                                                                                                                                                                                                                                                             |
-| Stackable                        | bool                         | true                                 | Only valid if the effect has a duration or delay. Can the effect be applied on the same target(s) if the effect is already being applied?                                                                                                                                                                                                                                                                                                                                          |
-| ResetDurationWhenReapplied       | bool                         | true                                 | Only valid if the effect is non-stackable and has a duration. If the effect is reapplied while it's already running, should it reset the duration of the existing effect (i.e. keep the existing effect running)?                                                                                                                                                                                                                                                                  |
-| CheckConditionalAlways           | bool                         | false                                | Only applicable for StatusEffects with a duration or delay. Should the conditional checks only be done when the effect triggers,<br/>or for the whole duration it executes / when the delay runs out and the effect executes? In other words, if false, the conditionals<br/>are only checked once when the effect triggers, but after that it can keep running for the whole duration, or is<br/>guaranteed to execute after the delay.                                           |
-| TargetItemComponent              | Identifier                   | ""                                   | If set to the name of one of the target's ItemComponents, the effect is only applied on that component.<br/>Only works on items.                                                                                                                                                                                                                                                                                                                                                   |
-| TargetParticleEmitter            | Identifier                   | ""                                   | If set, the effect will only modify particle emitters of the target, defined with this id.                                                                                                                                                                                                                                                                                                                                                                                         |
-| TargetSlot                       | int                          | -1                                   | Index of the slot the target must be in. Only valid when targeting a Contained item.                                                                                                                                                                                                                                                                                                                                                                                               |
-| Range                            | float                        | 0                                    | How close to the entity executing the effect the targets must be. Only applicable if targeting NearbyCharacters or NearbyItems.                                                                                                                                                                                                                                                                                                                                                    |
-| Offset                           | Vector2                      | Zero                                 | An offset added to the position of the effect is executed at. Only relevant if the effect does something where position matters,<br/>for example emitting particles or explosions, spawning something or playing sounds.                                                                                                                                                                                                                                                           |
-| OffsetCopiesEntityTransform      | bool                         | false                                | Should Offset be rotated, flipped and scaled based on the entity that this effect is executed by?<br/>Currently only supports status effects in items.                                                                                                                                                                                                                                                                                                                             |
-| RandomOffset                     | float                        | 0                                    | An random offset (in a random direction) added to the position of the effect is executed at. Only relevant if the effect does something where position matters,<br/>for example emitting particles or explosions, spawning something or playing sounds.                                                                                                                                                                                                                            |
-| CanGiveMedicalSkill              | bool                         | true                                 | Normally using a StatusEffect to heal someone's afflictions gives an amount of medical skill relative to the amount of health the target regained.<br/>This can be used to disable that behavior, in case there are items that "heal" someone without being considered medical items or something that should give medical skill.                                                                                                                                                  |
-| randomCondition                  | Vector2                      | Zero                                 |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| EventTargetTag                   | Identifier                   | Same as triggeredEventTargetTag      | If the effect triggers a scripted event, the target of this effect is added as a target for the event using the specified tag.<br/>For example, an item could have an effect that executes when used on some character, and triggers an event that makes said character say something.                                                                                                                                                                                             |
-| EventEntityTag                   | Identifier                   | Same as triggeredEventEntityTag      | If the effect triggers a scripted event, the entity executing this effect is added as a target for the event using the specified tag.<br/>For example, a character could have an effect that executes when the character takes damage, and triggers an event that makes said character say something.                                                                                                                                                                              |
-| EventUserTag                     | Identifier                   | Same as triggeredEventUserTag        | If the effect triggers a scripted event, the user of the StatusEffect (= the character who caused it to happen, e.g. a character who used an item) is added as a target for the event using the specified tag.<br/>For example, a gun could have an effect that executes when a character uses it, and triggers an event that makes said character say something.                                                                                                                  |
-| spawnItemRandomly                | bool                         | false                                | If enabled, one of the items this effect is configured to spawn is selected randomly, as opposed to spawning all of them.                                                                                                                                                                                                                                                                                                                                                          |
-| spawnCharacterRandomly           | bool                         | false                                | If enabled, one of the characters this effect is configured to spawn is selected randomly, as opposed to spawning all of them.                                                                                                                                                                                                                                                                                                                                                     |
-| multiplyAfflictionsByMaxVitality | bool                         | false                                | Should the affliction strength be directly proportional to the maximum vitality of the character?<br/>In other words, when enabled, the strength of the affliction(s) caused by this effect is higher on higher-vitality characters.<br/>Can be used to make characters take the same relative amount of damage regardless of their maximum vitality.                                                                                                                              |
-| UnlockRecipes                    | ImmutableHashSet<Identifier> | -                                    | Can be used to make the effect unlock a fabrication recipe (or multiple recipes separated by a comma) globally for the entire crew.                                                                                                                                                                                                                                                                                                                                                |
-| SeverLimbs,severlimbsprobability | float                        | Same as defaultSeverLimbsProbability | The probability of severing a limb damaged by this status effect. If the effect targets multiple limbs, each limb is severed with this probability until SeverLimbsCount is reached.<br/>The effect must either apply afflictions on a limb or use a SeverLimb child element for this property to work. Only valid when targeting characters or limbs.                                                                                                                             |
-| delay                            | float                        | 0.0                                  | Can be used to delay the execution of the effect. For example, you could have an effect that triggers when a character receives damage,<br/>but takes 5 seconds before it starts to do anything.                                                                                                                                                                                                                                                                                   |
-| tags                             | string[]                     |                                      | An arbitrary tag (or a list of tags) that describe the status effect and can be used by Conditionals to check whether some StatusEffect is running.<br/>For example, an item could execute a StatusEffect with the tag "poisoned" on some character, and the character could have an effect that makes<br/>the character do something when an effect with that tag is active.                                                                                                      |
-| conditionalComparison            | Comparison                   | Or                                   | And/Or. Do all of the Conditionals defined in the effect be true for the effect to execute, or should the effect execute when any of them is true?                                                                                                                                                                                                                                                                                                                                 |
-| Any property of the target       | Any                          |                                      | These are the meat of the StatusEffects. You can set, increment or decrement any value of the target, be it an item, character, limb or hull.<br/>By default, the value is added to the existing value. If you want to instead set the value, use the setValue attribute.<br/>For example, Condition="-5" would decrease the condition of the item the effect is targeting by 5 per second. If the target has no property<br/>with the specified name, the attribute does nothing. |
+| 属性                             | 类型                         | 默认值                               | 描述                                                                                                                                                                                                                                                                                                           |
+| -------------------------------- | ---------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identifier                       | Identifier                   | ""                                   | 可选标识符，可用于覆盖特定的状态效果。例如，弹药箱可以覆盖为炮塔定义的某些状态效果。                                                                                                                                                                                                                           |
+| OnlyInside                       | bool                         | false                                | 若启用，此效果只能在船体内部执行。                                                                                                                                                                                                                                                                             |
+| OnlyOutside                      | bool                         | false                                | 若启用，此效果只能在船体外部执行。                                                                                                                                                                                                                                                                             |
+| OnlySharedhull                   | bool                         | false                                | 若启用，此效果只会影响同一船体内的目标。仅与 Range 配合使用。                                                                                                                                                                                                                                                  |
+| OnlyPlayerTriggered              | bool                         | -                                    | 若启用，仅当实体受到来自玩家角色<br/>（由人类玩家控制的角色）的伤害时效果才会执行。仅对角色以及类型为 ActionType.OnDamaged 的效果有效。                                                                                                                                                                        |
+| AllowWhenBroken                  | bool                         | false                                | 当施加该状态效果的物品已损坏时，该状态效果是否仍可生效？                                                                                                                                                                                                                                                       |
+| Interval                         | float                        | 0                                    | 效果的执行间隔。delay 与 interval 的区别在于：带有 delay 的效果在调用 Apply 时会立即<br/>查找目标、检查条件等，但直到延迟时间过去后才会施加效果。带有 interval 的效果在<br/>调用 Apply 时检查间隔是否已经过去，如果是则施加效果，否则什么也不做。出于性能考虑，建议使用此项。                                  |
+| RandomizeInitialInterval         | bool                         | false                                | 仅在设置了 Interval 时相关。<br/>若为 true，初始间隔计时器会随机化，这意味着效果首次执行需要 0-Interval 秒。                                                                                                                                                                                                   |
+| TargetContainedRecursively       | bool                         | false                                | 使 TargetType.Contained 同时递归地以子容器内的所有物品为目标。                                                                                                                                                                                                                                                 |
+| Duration                         | float                        | 0                                    | 效果的持续时间（秒）。请注意，若 Stackable 为 true，<br/>同一时间可能有多个效果实例在运行。<br/>换言之，如果效果有持续时间并且每帧都会执行，你大概希望<br/>将其设为不可叠加，否则会导致大量重叠的效果同时运行。                                                                                                |
+| disableDeltaTime                 | bool                         | false                                | 若设为 true，数值不会乘以经过的时间。<br/>换言之，数值会被视为每帧的增量，而不是每秒的增量。<br/>适用于只打算运行一帧的效果（例如开火、爆炸）。                                                                                                                                                                |
+| setValue                         | bool                         | false                                | 若设为 true，效果会将目标的属性设为给定的值，而不是在现有值上增加给定的值。                                                                                                                                                                                                                                    |
+| Stackable                        | bool                         | true                                 | 仅当效果具有持续时间或延迟时有效。如果效果已经在施加中，它是否可以再次施加到相同的目标上？                                                                                                                                                                                                                     |
+| ResetDurationWhenReapplied       | bool                         | true                                 | 仅当效果不可叠加且具有持续时间时有效。如果效果在已运行期间被重新施加，是否应重置现有效果的持续时间（即让现有效果继续运行）？                                                                                                                                                                                   |
+| CheckConditionalAlways           | bool                         | false                                | 仅适用于具有持续时间或延迟的状态效果。条件检查是只在效果触发时进行，<br/>还是在整个持续时间内 / 在延迟结束且效果执行时进行？换言之，若为 false，条件<br/>只在效果触发时检查一次，但此后效果可以在整个持续时间内继续运行，或者在<br/>延迟结束后必然执行。                                                       |
+| TargetItemComponent              | Identifier                   | ""                                   | 若设置为目标的某个 ItemComponent 的名称，效果只作用于该组件。<br/>仅对物品有效。                                                                                                                                                                                                                               |
+| TargetParticleEmitter            | Identifier                   | ""                                   | 若设置，效果只会修改目标中以该 id 定义的粒子发射器。                                                                                                                                                                                                                                                           |
+| TargetSlot                       | int                          | -1                                   | 目标必须位于的槽位索引。仅当以 Contained 物品为目标时有效。                                                                                                                                                                                                                                                    |
+| Range                            | float                        | 0                                    | 目标与执行效果的实体之间的距离上限。仅当以 NearbyCharacters 或 NearbyItems 为目标时适用。                                                                                                                                                                                                                      |
+| Offset                           | Vector2                      | Zero                                 | 添加到效果执行位置的偏移量。仅当效果执行的内容与位置相关时才有意义，<br/>例如发射粒子或爆炸、生成物体或播放声音。                                                                                                                                                                                              |
+| OffsetCopiesEntityTransform      | bool                         | false                                | Offset 是否应根据执行此效果的实体进行旋转、翻转和缩放？<br/>目前仅支持物品中的状态效果。                                                                                                                                                                                                                       |
+| RandomOffset                     | float                        | 0                                    | 添加到效果执行位置的随机偏移量（随机方向）。仅当效果执行的内容与位置相关时才有意义，<br/>例如发射粒子或爆炸、生成物体或播放声音。                                                                                                                                                                              |
+| CanGiveMedicalSkill              | bool                         | true                                 | 通常，使用状态效果治疗某人的病痛会根据目标恢复的生命值给予一定量的医疗技能。<br/>此项可用于禁用该行为，以防存在某些物品“治疗”了某人，却不被视为医疗物品，或不应给予医疗技能的情况。                                                                                                                            |
+| randomCondition                  | Vector2                      | Zero                                 |                                                                                                                                                                                                                                                                                                                |
+| EventTargetTag                   | Identifier                   | Same as triggeredEventTargetTag      | 如果该效果触发了一个脚本化事件，则此效果的目标会使用指定的标签被添加为该事件的目标。<br/>例如，物品可以有一个在用于某个角色时执行的效果，并触发一个让该角色说点什么事的事件。                                                                                                                                  |
+| EventEntityTag                   | Identifier                   | Same as triggeredEventEntityTag      | 如果该效果触发了一个脚本化事件，则执行此效果的实体会使用指定的标签被添加为该事件的目标。<br/>例如，角色可以有一个在角色受到伤害时执行的效果，并触发一个让该角色说点什么事的事件。                                                                                                                              |
+| EventUserTag                     | Identifier                   | Same as triggeredEventUserTag        | 如果该效果触发了一个脚本化事件，则状态效果的使用者（即导致其发生的角色，例如使用了物品的角色）会使用指定的标签被添加为该事件的目标。<br/>例如，枪可以有一个在角色使用它时执行的效果，并触发一个让该角色说点什么事的事件。                                                                                      |
+| spawnItemRandomly                | bool                         | false                                | 若启用，此效果配置生成的物品中会随机选择一个，而不是全部生成。                                                                                                                                                                                                                                                 |
+| spawnCharacterRandomly           | bool                         | false                                | 若启用，此效果配置生成的角色中会随机选择一个，而不是全部生成。                                                                                                                                                                                                                                                 |
+| multiplyAfflictionsByMaxVitality | bool                         | false                                | 病痛强度是否应与角色的最大生命值成正比？<br/>换言之，启用后，此效果造成的病痛强度在最大生命值更高的角色身上会更高。<br/>可用于让角色无论最大生命值多少，都承受相同比例程度的伤害。                                                                                                                             |
+| UnlockRecipes                    | ImmutableHashSet<Identifier> | -                                    | 可用于让效果为全体船员全局解锁一个制造配方（或多个用逗号分隔的配方）。                                                                                                                                                                                                                                         |
+| SeverLimbs,severlimbsprobability | float                        | Same as defaultSeverLimbsProbability | 切断被此状态效果伤害的肢体的概率。如果效果以多个肢体为目标，则每个肢体都会以该概率被切断，直到达到 SeverLimbsCount。<br/>效果必须在肢体上施加病痛或使用 SeverLimb 子元素，此属性才会生效。仅当以角色或肢体为目标时有效。                                                                                       |
+| delay                            | float                        | 0.0                                  | 可用于延迟效果的执行。例如，你可以有一个在角色受到伤害时触发的效果，<br/>但要过 5 秒后才开始产生任何作用。                                                                                                                                                                                                     |
+| tags                             | string[]                     |                                      | 描述该状态效果的任意标签（或标签列表），可供条件（Conditionals）用来检查某个状态效果是否正在运行。<br/>例如，物品可以对某个角色执行一个标签为“poisoned”的状态效果，而该角色可以有一个效果，在带有该标签的效果处于激活状态时<br/>让该角色执行某些动作。                                                         |
+| conditionalComparison            | Comparison                   | Or                                   | And/Or。是效果中定义的所有条件（Conditionals）都为真时效果才执行，还是其中任意一个为真时效果就执行？                                                                                                                                                                                                           |
+| Any property of the target       | Any                          |                                      | 这些是状态效果的核心内容。你可以设置、增加或减少目标的任何数值，无论目标是物品、角色、肢体还是船体。<br/>默认情况下，该值会加到现有值上。如果你想直接设置该值，请使用 setValue 属性。<br/>例如，Condition="-5" 会使效果所针对的物品的耐久度每秒减少 5。如果目标没有<br/>指定名称的属性，则该属性不起任何作用。 |
 
 
 
 ### 元素 {#elements}
 
 
-| 元素               | 类型                            | 描述                                                                                                                                                                                                                                                                           |
-| ------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| explosion          | [Explosion](Explosion.html)     | Creates an explosion when the effect triggers.                                                                                                                                                                                                                                 |
-| fire               | -                               | Starts a fire of the specified size when the effect triggers.                                                                                                                                                                                                                  |
-| removeitem         | -                               | Removes all of the items the effect is targeting.                                                                                                                                                                                                                              |
-| dropcontaineditems | -                               | Drops all the items from the inventories of the items or characters the effect is targeting.                                                                                                                                                                                   |
-| dropitem           | -                               | Makes all the items the effect is targeting drop from the inventories they are in.                                                                                                                                                                                             |
-| removecharacter    | -                               | Removes all of the characters the effect is targeting, or if the effect is targeting limbs, the characters those limbs belong to.                                                                                                                                              |
-| breaklimb          | -                               | Severs all the limbs the effect is targeting.                                                                                                                                                                                                                                  |
-| hidelimb           | -                               | Hides all the limbs the effect is targeting.                                                                                                                                                                                                                                   |
-| requireditem       | [RelatedItem](RelatedItem.html) | Defines item(s) the entity executing the effect must have. Can be used in a variety of ways: e.g. to check if a character has something in their inventory or hands, if an item is inside a specific kind of container, or if there's a specific kind of item inside the item. |
-| requireditems      | [RelatedItem](RelatedItem.html) | Alias of "requireditem". Functionally identical.                                                                                                                                                                                                                               |
-| requiredaffliction | -                               | Which type of afflictions the target must receive for the StatusEffect to be applied. Only valid when the type of the effect is OnDamaged.                                                                                                                                     |
-| affliction         | -                               | An affliction to give to the character or limb the effect is targeting.                                                                                                                                                                                                        |
-| aitrigger          | -                               | Can be used to trigger a behavior change of some kind on an AI character. Only applicable for enemy characters, not humans.                                                                                                                                                    |
-| triggeranimation   | -                               | Used for temporarily triggering custom animations.                                                                                                                                                                                                                             |
-| talenttrigger      | -                               | Can be used by AbilityConditionStatusEffectIdentifier to react to a specific kind of status effect triggering.                                                                                                                                                                 |
-| giveexperience     | -                               | Can be used to give experience points to the character(s) the effect is targeting.                                                                                                                                                                                             |
-| giveskill          | GiveSkill                       | Can be used to give skill points to the character(s) the effect is targeting.                                                                                                                                                                                                  |
-| conditional        | [Conditional](Conditional.html) | Some type of condition that needs to be met for the effect to execute. See the [Conditional](Conditional.html) page for more info.                                                                                                                                             |
+| 元素               | 类型                            | 描述                                                                                                                                                             |
+| ------------------ | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| explosion          | [Explosion](Explosion.html)     | 效果触发时产生爆炸。                                                                                                                                             |
+| fire               | -                               | 效果触发时引发指定大小的火灾。                                                                                                                                   |
+| removeitem         | -                               | 移除效果所针对的所有物品。                                                                                                                                       |
+| dropcontaineditems | -                               | 将效果所针对的物品或角色的物品栏中的所有物品掉落出来。                                                                                                           |
+| dropitem           | -                               | 使效果所针对的所有物品从它们所在的物品栏中掉落。                                                                                                                 |
+| removecharacter    | -                               | 移除效果所针对的所有角色；如果效果针对的是肢体，则移除这些肢体所属的角色。                                                                                       |
+| breaklimb          | -                               | 切断效果所针对的所有肢体。                                                                                                                                       |
+| hidelimb           | -                               | 隐藏效果所针对的所有肢体。                                                                                                                                       |
+| requireditem       | [RelatedItem](RelatedItem.html) | 定义执行效果的实体必须拥有的物品。可以有多种用法：例如检查角色的物品栏或手中是否有某物、物品是否位于某种特定类型的容器内，或该物品内部是否有某种特定类型的物品。 |
+| requireditems      | [RelatedItem](RelatedItem.html) | “requireditem”的别名。功能完全相同。                                                                                                                             |
+| requiredaffliction | -                               | 目标必须受到哪种类型的病痛，该状态效果才会生效。仅当效果的类型为 OnDamaged 时有效。                                                                              |
+| affliction         | -                               | 施加给效果所针对的角色或肢体的病痛。                                                                                                                             |
+| aitrigger          | -                               | 可用于在 AI 角色身上触发某种行为变化。仅适用于敌方角色，不适用于人类。                                                                                           |
+| triggeranimation   | -                               | 用于临时触发自定义动画。                                                                                                                                         |
+| talenttrigger      | -                               | 可供 AbilityConditionStatusEffectIdentifier 用于对某种特定类型的状态效果触发作出反应。                                                                           |
+| giveexperience     | -                               | 可用于向效果所针对的角色给予经验值。                                                                                                                             |
+| giveskill          | GiveSkill                       | 可用于向效果所针对的角色给予技能点数。                                                                                                                           |
+| conditional        | [Conditional](Conditional.html) | 效果执行所需满足的某种条件。更多信息请参阅 [Conditional](Conditional.html) 页面。                                                                                |
 
 ### Fire
-Starts a fire of the specified size when the effect triggers.  
+效果触发时引发指定大小的火灾。
 
 #### 属性 {#attributes-1}
 
-| 属性 | 类型  | 默认值 | 描述                                 |
-| ---- | ----- | ------ | ------------------------------------ |
-| size | float | 10.0f  | Initial width of the fire in pixels. |
+| 属性 | 类型  | 默认值 | 描述                     |
+| ---- | ----- | ------ | ------------------------ |
+| size | float | 10.0f  | 火焰的初始宽度（像素）。 |
 
 ### RequiredAffliction
-Which type of afflictions the target must receive for the StatusEffect to be applied. Only valid when the type of the effect is OnDamaged.
+目标必须受到哪种类型的病痛，该状态效果才会生效。仅当效果的类型为 OnDamaged 时有效。
 
 #### 属性 {#attributes-2}
 
-| 属性             | 类型         | 默认值 | 描述                                                                      |
-| ---------------- | ------------ | ------ | ------------------------------------------------------------------------- |
-| identifier, type | Identifier[] |        | Identifier or type, or a list of identifiers or types of the afflictions. |
-| minstrength      | float        | 0.0f   | Minimum strength of the affliction the target must receive.               |
+| 属性             | 类型         | 默认值 | 描述                                           |
+| ---------------- | ------------ | ------ | ---------------------------------------------- |
+| identifier, type | Identifier[] |        | 病痛的标识符或类型，或病痛标识符或类型的列表。 |
+| minstrength      | float        | 0.0f   | 目标必须受到的最低病痛强度。                   |
 
 ### Affliction
-An affliction to give to the character or limb the effect is targeting. 
+施加给效果所针对的角色或肢体的病痛。
 
 #### 属性 {#attributes-3}
 
-| 属性        | 类型       | 默认值 | 描述                                                                                           |
-| ----------- | ---------- | ------ | ---------------------------------------------------------------------------------------------- |
-| identifier  | Identifier |        | Identifier of the affliction to give to the target.                                            |
-| strength    | float      | 0.0f   | Strength of the affliction to give to the target.                                              |
-| probability | float      | 1.0f   | Probability of giving the affliction to the target (0 = never, 0.5 = 50% change, 1.0 = always) |
+| 属性        | 类型       | 默认值 | 描述                                                           |
+| ----------- | ---------- | ------ | -------------------------------------------------------------- |
+| identifier  | Identifier |        | 要施加给目标的病痛的标识符。                                   |
+| strength    | float      | 0.0f   | 要施加给目标的病痛的强度。                                     |
+| probability | float      | 1.0f   | 对目标施加该病痛的概率（0 = 从不，0.5 = 50% 几率，1.0 = 总是） |
 
 
 ### TalentTrigger
-Can be used by AbilityConditionStatusEffectIdentifier to react to a specific kind of status effect triggering.
+可供 AbilityConditionStatusEffectIdentifier 用于对某种特定类型的状态效果触发作出反应。
 
 #### 属性 {#attributes-4}
 
-| 属性             | 类型       | 默认值 | 描述                                                                                         |
-| ---------------- | ---------- | ------ | -------------------------------------------------------------------------------------------- |
-| effectidentifier | Identifier |        | An arbitrary identifier that talents can check using AbilityConditionStatusEffectIdentifier. |
+| 属性             | 类型       | 默认值 | 描述                                                                 |
+| ---------------- | ---------- | ------ | -------------------------------------------------------------------- |
+| effectidentifier | Identifier |        | 供天赋使用 AbilityConditionStatusEffectIdentifier 检查的任意标识符。 |
 
 ### TriggerAnimation
-Custom animations can be temporarily triggered via status effects. The animation is automatically switched back to the default, unless continuously kept alive by a status effect.
-Can be used for example on items or afflictions.
+可以通过状态效果临时触发自定义动画。除非由状态效果持续维持，否则动画会自动切回默认动画。
+例如可用于物品或病痛。
 
 #### 属性 {#attributes-5}
 
-| 属性            | 类型          | 默认值 | 描述                                                                                                                             |
-| --------------- | ------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| type            | AnimationType |        | Has to be defined. Available options: Walk, Run, SwimSlow, SwimFast, Crouch.                                                     |
-| filename        | string        |        | File name of the animation file without the extension (.xml). The file has to be in the character's Animations folder.           |
-| path            | ContentPath   |        | Path to the file E.g. "%ModDir%/CustomRun.xml". Can be in any folder and also in a different content package than the character. |
-| priority        | float         | 0.0f   | Use for dodging cases where multiple status effects would "fight" equally over triggering the animations.                        |
-| expectedspecies | Identifier    |        | Use for defining the species name(s) that should have the animations. Throws errors when the animations aren't found.            |
+| 属性            | 类型          | 默认值 | 描述                                                                                             |
+| --------------- | ------------- | ------ | ------------------------------------------------------------------------------------------------ |
+| type            | AnimationType |        | 必须定义。可用选项：Walk、Run、SwimSlow、SwimFast、Crouch。                                      |
+| filename        | string        |        | 动画文件的文件名，不带扩展名（.xml）。该文件必须位于角色的 Animations 文件夹中。                 |
+| path            | ContentPath   |        | 文件的路径，例如“%ModDir%/CustomRun.xml”。可以位于任何文件夹中，也可以位于与角色不同的内容包中。 |
+| priority        | float         | 0.0f   | 用于避免多个状态效果在触发动画时势均力敌地“争抢”的情况。                                         |
+| expectedspecies | Identifier    |        | 用于定义应拥有这些动画的物种名称。找不到动画时会抛出错误。                                       |
 
 
 ### GiveExperience
-Can be used to give experience points to the character(s) the effect is targeting.
+可用于向效果所针对的角色给予经验值。
 
 #### 属性 {#attributes-6}
 
-| 属性   | 类型 | 默认值 | 描述                                 |
-| ------ | ---- | ------ | ------------------------------------ |
-| amount | int  |        | Amount of experience points to give. |
+| 属性   | 类型 | 默认值 | 描述                 |
+| ------ | ---- | ------ | -------------------- |
+| amount | int  |        | 要给予的经验值数量。 |
 
 
 ## ItemSpawnInfo
-Defines items spawned by the effect, and where and how they're spawned.
+定义由效果生成的物品，以及它们的生成位置和方式。
 
 ### 属性 {#attributes-7}
 
-| 属性                   | 类型              | 默认值             | 描述                                                                                                                                                         |
-| ---------------------- | ----------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SpawnIfInventoryFull   | bool              | false              | Should the item spawn even if the container is already full?                                                                                                 |
-| SpawnIfNotInInventory  | bool              | false              | Should the item spawn even if this item isn't in an inventory? Only valid if the SpawnPosition is set to SpawnPositionType.SameInventory. Defaults to false. |
-| SpawnIfCantBeContained | bool              | true               | Should the item spawn even if the container can't contain items of this type or if it's already full?                                                        |
-| Impulse                | float             | -                  | Impulse applied to the item when it spawns (i.e. how fast the item launched off).                                                                            |
-| 条件                   | float             | 1                  | Condition of the item when it spawns (1.0 = max).                                                                                                            |
-| InheritCondition       | bool              | false              | If enabled, the item will inherit the condition of the item spawning it.                                                                                     |
-| Rotation               | float             | 0                  |                                                                                                                                                              |
-| MinCount               | int               | Same as fixedCount | Minimum number of items to spawn. Use "Count" to spawn a fixed number of items.                                                                              |
-| MaxCount               | int               | Same as fixedCount | Maximum number of items to spawn. Use "Count" to spawn a fixed number of items.                                                                              |
-| Probability            | float             | 1                  | Probability of spawning the item(s). 0-1.                                                                                                                    |
-| Spread                 | float             | 0                  | Random offset added to the spawn position in pixels.                                                                                                         |
-| AimSpread              | float             | 0                  | Amount of random variance in the initial rotation of the item (in degrees).                                                                                  |
-| Equip                  | bool              | false              | Should the item be automatically equipped when it spawns? Only valid if the item spawns in a character's inventory.                                          |
-| SpawnPosition          | SpawnPositionType | This               | Where should the item spawn?                                                                                                                                 |
-| InheritEventTags       | bool              | false              |                                                                                                                                                              |
+| 属性                   | 类型              | 默认值             | 描述                                                                                                                       |
+| ---------------------- | ----------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| SpawnIfInventoryFull   | bool              | false              | 即使容器已经满了，是否仍然生成该物品？                                                                                     |
+| SpawnIfNotInInventory  | bool              | false              | 即使此物品不在物品栏中，是否仍然生成该物品？仅当 SpawnPosition 设为 SpawnPositionType.SameInventory 时有效。默认为 false。 |
+| SpawnIfCantBeContained | bool              | true               | 即使容器无法容纳该类型的物品或已经满了，是否仍然生成该物品？                                                               |
+| Impulse                | float             | -                  | 物品生成时施加给它的冲量（即物品被推出的速度）。                                                                           |
+| 条件                   | float             | 1                  | 物品生成时的耐久度（1.0 = 最大）。                                                                                         |
+| InheritCondition       | bool              | false              | 若启用，该物品将继承生成它的物品的耐久度。                                                                                 |
+| Rotation               | float             | 0                  |                                                                                                                            |
+| MinCount               | int               | Same as fixedCount | 要生成的物品的最小数量。使用“Count”可生成固定数量的物品。                                                                  |
+| MaxCount               | int               | Same as fixedCount | 要生成的物品的最大数量。使用“Count”可生成固定数量的物品。                                                                  |
+| Probability            | float             | 1                  | 生成物品的概率。0-1。                                                                                                      |
+| Spread                 | float             | 0                  | 添加到生成位置的随机偏移量（像素）。                                                                                       |
+| AimSpread              | float             | 0                  | 物品初始旋转的随机变化量（度）。                                                                                           |
+| Equip                  | bool              | false              | 物品生成时是否自动装备？仅当物品生成在角色的物品栏中时有效。                                                               |
+| SpawnPosition          | SpawnPositionType | This               | 物品应在何处生成？                                                                                                         |
+| InheritEventTags       | bool              | false              |                                                                                                                            |
 
 
 
 ### SpawnPositionType
 
-| 值                 | 描述                                                                                                                          |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| This               | The position of the entity (item, character, limb) the StatusEffect is defined in.                                            |
-| ThisInventory      | The inventory of the entity (item, character, limb) the StatusEffect is defined in.                                           |
-| SameInventory      | The same inventory the StatusEffect's target entity is in. Only valid if the target is an Item.                               |
-| ContainedInventory | The inventory of an item in the inventory of the StatusEffect's target entity (e.g. a container in the character's inventory) |
-| Target             | The position of the entity the StatusEffect is targeting. If there are multiple targets, an item is spawned at all of them.   |
+| 值                 | 描述                                                                       |
+| ------------------ | -------------------------------------------------------------------------- |
+| This               | 定义该状态效果的实体（物品、角色、肢体）的位置。                           |
+| ThisInventory      | 定义该状态效果的实体（物品、角色、肢体）的物品栏。                         |
+| SameInventory      | 状态效果的目标实体所在的同一物品栏。仅当目标是物品时有效。                 |
+| ContainedInventory | 状态效果的目标实体的物品栏中某个物品的物品栏（例如角色物品栏中的容器）     |
+| Target             | 状态效果所针对的实体的位置。如果有多个目标，则会在每个目标处生成一个物品。 |
 
 
 
 ### SpawnRotationType
 
-| 值       | 描述                                                                                           |
-| -------- | ---------------------------------------------------------------------------------------------- |
-| None     | Neutral (0) rotation. Can be rotated further using the Rotation attribute.                     |
-| This     | The rotation of the entity executing the StatusEffect                                          |
-| Target   | The rotation from the position of the spawned entity to the target of the StatusEffect         |
-| Limb     | The rotation of the limb executing the StatusEffect, or the limb the StatusEffect is targeting |
-| MainLimb | The rotation of the main limb (usually torso) of the character executing the StatusEffect      |
-| Collider | The rotation of the collider of the character executing the StatusEffect                       |
-| Random   | Random rotation between 0 and 360 degrees.                                                     |
+| 值       | 描述                                                       |
+| -------- | ---------------------------------------------------------- |
+| None     | 中立（0）旋转。可以使用 Rotation 属性进一步旋转。          |
+| This     | 执行该状态效果的实体的旋转                                 |
+| Target   | 从被生成实体位置指向状态效果目标的旋转                     |
+| Limb     | 执行该状态效果的肢体的旋转，或该状态效果所针对的肢体的旋转 |
+| MainLimb | 执行该状态效果的角色主肢体（通常为躯干）的旋转             |
+| Collider | 执行该状态效果的角色的碰撞体的旋转                         |
+| Random   | 0 到 360 度之间的随机旋转。                                |
 
 
 
 ## AbilityStatusEffectIdentifier
-Can be used by AbilityConditionStatusEffectIdentifier to check whether some specific StatusEffect is running.
+可供 AbilityConditionStatusEffectIdentifier 用于检查某个特定的状态效果是否正在运行。
 
 ### 属性 {#attributes-8}
 
-| 属性             | 类型       | 默认值 | 描述                                               |
-| ---------------- | ---------- | ------ | -------------------------------------------------- |
-| EffectIdentifier | identifier |        | An arbitrary identifier the Ability can check for. |
+| 属性             | 类型       | 默认值 | 描述                             |
+| ---------------- | ---------- | ------ | -------------------------------- |
+| EffectIdentifier | identifier |        | Ability 可用于检查的任意标识符。 |
 
 
 
 ## GiveTalentInfo
-Unlocks a talent, or multiple talents when the effect executes. Only valid if the target is a character or a limb.
+效果执行时解锁一个或多个天赋。仅当目标是角色或肢体时有效。
 
 ### 属性 {#attributes-9}
 
-| 属性              | 类型         | 默认值 | 描述                                                                                                            |
-| ----------------- | ------------ | ------ | --------------------------------------------------------------------------------------------------------------- |
-| TalentIdentifiers | Identifier[] | []     | The identifier(s) of the talents that should be unlocked.                                                       |
-| GiveRandom        | bool         | false  | If true and there's multiple identifiers defined, a random one will be chosen instead of unlocking all of them. |
+| 属性              | 类型         | 默认值 | 描述                                                             |
+| ----------------- | ------------ | ------ | ---------------------------------------------------------------- |
+| TalentIdentifiers | Identifier[] | []     | 应解锁的天赋的标识符。                                           |
+| GiveRandom        | bool         | false  | 若为 true 且定义了多个标识符，则会随机选择一个，而不是解锁全部。 |
 
 
 
 ## GiveSkill
-Increases a character's skills when the effect executes. Only valid if the target is a character or a limb.
+效果执行时提高角色的技能。仅当目标是角色或肢体时有效。
 
 ### 属性 {#attributes-10}
 
-| 属性                  | 类型       | 默认值 | 描述                                                                                                                                                                    |
-| --------------------- | ---------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SkillIdentifier       | Identifier | ""     | The identifier of the skill to increase.                                                                                                                                |
-| Amount                | float      | 0      | How much to increase the skill.                                                                                                                                         |
-| TriggerTalents        | bool       | true   | Should the talents that trigger when the character gains skills be triggered by the effect?                                                                             |
-| UseDeltaTime          | bool       | false  | Should the amount be multiplied by delta time? Useful if you want to give a skill increase per frame.                                                                   |
-| Proportional          | bool       | false  | Should the amount be inversely proportional to the current skill level?<br/>Meaning, the higher the skill level, the less the skill is increased.                       |
-| AlwayShowNotification | bool       | false  | Should the skill increase popup be always shown regardless of how much the skill increases?<br/>Normally it's only shown when the skill reaches the next integer value. |
+| 属性                  | 类型       | 默认值 | 描述                                                                                        |
+| --------------------- | ---------- | ------ | ------------------------------------------------------------------------------------------- |
+| SkillIdentifier       | Identifier | ""     | 要提升的技能标识符。                                                                        |
+| Amount                | float      | 0      | 技能提升的幅度。                                                                            |
+| TriggerTalents        | bool       | true   | 角色获得技能时触发的天赋是否应由该效果触发？                                                |
+| UseDeltaTime          | bool       | false  | 数值是否应乘以 delta time？如果你想每帧给予技能增长，这会很有用。                           |
+| Proportional          | bool       | false  | 数值是否应与当前技能等级成反比？<br/>即技能等级越高，技能增长越少。                         |
+| AlwayShowNotification | bool       | false  | 无论技能提升多少，是否总是显示技能提升弹窗？<br/>通常只有当技能达到下一个整数值时才会显示。 |
 
 
 
 ## CharacterSpawnInfo
-Defines characters spawned by the effect, and where and how they're spawned.
+定义由效果生成的角色，以及它们的生成位置和方式。
 
 ### 属性 {#attributes-11}
 
-| 属性                    | 类型       | 默认值 | 描述                                                                                                                                                                                                                                         |
-| ----------------------- | ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| SpeciesName             | Identifier | ""     | The species name (identifier) of the character to spawn.                                                                                                                                                                                     |
-| Count                   | int        | 1      | How many characters to spawn.                                                                                                                                                                                                                |
-| TransferBuffs           | bool       | false  | Should the buffs of the character executing the effect be transferred to the spawned character? Useful for effects that "transform" a character to something else by deleting the character and spawning a new one on its place.             |
-| TransferAfflictions     | bool       | false  | Should the afflictions of the character executing the effect be transferred to the spawned character? Useful for effects that "transform" a character to something else by deleting the character and spawning a new one on its place.       |
-| TransferInventory       | bool       | false  | Should the the items from the character executing the effect be transferred to the spawned character? Useful for effects that "transform" a character to something else by deleting the character and spawning a new one on its place.       |
-| TotalMaxCount           | int        | 0      | The maximum number of creatures of the given species and team that can exist per team in the current level before this status effect stops spawning any more.                                                                                |
-| Stun                    | int        | 0      | Amount of stun to apply on the spawned character.                                                                                                                                                                                            |
-| AfflictionOnSpawn       | Identifier | ""     | An affliction to apply on the spawned character.                                                                                                                                                                                             |
-| AfflictionStrength      | int        | 1      | The strength of the affliction applied on the spawned character. Only relevant if AfflictionOnSpawn is defined.                                                                                                                              |
-| TransferControl         | bool       | false  | Should the player controlling the character that executes the effect gain control of the spawned character? Useful for effects that "transform" a character to something else by deleting the character and spawning a new one on its place. |
-| RemovePreviousCharacter | bool       | false  | Should the character that executes the effect be removed when the effect executes? Useful for effects that "transform" a character to something else by deleting the character and spawning a new one on its place.                          |
-| Spread                  | float      | 0      | Amount of random spread to add to the spawn position. Can be used to prevent all the characters from spawning at the exact same position if the effect spawns multiple ones.                                                                 |
-| Offset                  | Vector2    | "0,0"  | Offset added to the spawn position. Can be used to for example spawn a character a bit up from the center of an item executing the effect.                                                                                                   |
-| InheritEventTags        | bool       | false  |                                                                                                                                                                                                                                              |
-| InheritTeam             | bool       | false  | Should the character team be inherited from the entity that owns the status effect?                                                                                                                                                          |
-| ForceFriendlyWithGroup  | Identifier | ""     | Forces the spawned character to be friendly towards the specified group. Note: normal team-friendliness logic still applies.                                                                                                                 |
+| 属性                    | 类型       | 默认值 | 描述                                                                                                                       |
+| ----------------------- | ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------- |
+| SpeciesName             | Identifier | ""     | 要生成的角色的物种名称（标识符）。                                                                                         |
+| Count                   | int        | 1      | 要生成的角色数量。                                                                                                         |
+| TransferBuffs           | bool       | false  | 执行效果的角色的增益是否应转移给生成的角色？适用于通过删除角色并在其位置生成新角色来将角色“转化”为其他事物的效果。         |
+| TransferAfflictions     | bool       | false  | 执行效果的角色的病痛是否应转移给生成的角色？适用于通过删除角色并在其位置生成新角色来将角色“转化”为其他事物的效果。         |
+| TransferInventory       | bool       | false  | 执行效果的角色的物品是否应转移给生成的角色？适用于通过删除角色并在其位置生成新角色来将角色“转化”为其他事物的效果。         |
+| TotalMaxCount           | int        | 0      | 在当前关卡中，每个队伍中允许存在的给定物种、给定队伍的此类生物的最大数量；达到该数量后，此状态效果将停止继续生成。         |
+| Stun                    | int        | 0      | 施加给生成角色的眩晕量。                                                                                                   |
+| AfflictionOnSpawn       | Identifier | ""     | 施加给生成角色的病痛。                                                                                                     |
+| AfflictionStrength      | int        | 1      | 施加给生成角色的病痛的强度。仅当定义了 AfflictionOnSpawn 时相关。                                                          |
+| TransferControl         | bool       | false  | 控制执行效果的角色的玩家是否应获得生成角色的控制权？适用于通过删除角色并在其位置生成新角色来将角色“转化”为其他事物的效果。 |
+| RemovePreviousCharacter | bool       | false  | 效果执行时是否应移除执行该效果的角色？适用于通过删除角色并在其位置生成新角色来将角色“转化”为其他事物的效果。               |
+| Spread                  | float      | 0      | 添加到生成位置的随机散布量。如果效果会生成多个角色，可用于防止所有角色都在完全相同的位置生成。                             |
+| Offset                  | Vector2    | "0,0"  | 添加到生成位置的偏移量。例如可用于使生成的角色位于执行效果的物品中心稍上方。                                               |
+| InheritEventTags        | bool       | false  |                                                                                                                            |
+| InheritTeam             | bool       | false  | 角色的队伍是否应继承自拥有该状态效果的实体？                                                                               |
+| ForceFriendlyWithGroup  | Identifier | ""     | 强制生成的角色对指定群体友好。注意：正常的队伍友好逻辑仍然适用。                                                           |
 
 
 
 ## AITrigger
-Can be used to trigger a behavior change of some kind on an AI character. Only applicable for enemy characters, not humans.
+可用于在 AI 角色身上触发某种行为变化。仅适用于敌方角色，不适用于人类。
 
 ### 属性 {#attributes-12}
 
-| 属性                | 类型    | 默认值 | 描述                                                                                                                                                |
-| ------------------- | ------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| State               | AIState | Idle   | The AI state the character should switch to.                                                                                                        |
-| Duration            | float   | 0      | How long should the character stay in the specified state? If 0, the effect is permanent (unless overridden by another AITrigger).                  |
-| Probability         | float   | 1      | How likely is the AI to change the state when this effect executes? 1 = always, 0.5 = 50% chance, 0 = never.                                        |
-| MinDamage           | float   | 0      | How much damage the character must receive for this AITrigger to become active? Checks the amount of damage the latest attack did to the character. |
-| AllowToOverride     | bool    | true   | Can this AITrigger override other active AITriggers?                                                                                                |
-| AllowToBeOverridden | bool    | true   | Can this AITrigger be overridden by other AITriggers?                                                                                               |
+| 属性                | 类型    | 默认值 | 描述                                                                                  |
+| ------------------- | ------- | ------ | ------------------------------------------------------------------------------------- |
+| State               | AIState | Idle   | 角色应切换到的 AI 状态。                                                              |
+| Duration            | float   | 0      | 角色应在指定状态中停留多久？若为 0，则该效果是永久的（除非被另一个 AITrigger 覆盖）。 |
+| Probability         | float   | 1      | 此效果执行时 AI 切换状态的几率是多少？1 = 总是，0.5 = 50% 几率，0 = 从不。            |
+| MinDamage           | float   | 0      | 角色必须受到多少伤害，此 AITrigger 才会激活？检查最近一次攻击对角色造成的伤害量。     |
+| AllowToOverride     | bool    | true   | 此 AITrigger 能否覆盖其他处于激活状态的 AITrigger？                                   |
+| AllowToBeOverridden | bool    | true   | 此 AITrigger 能否被其他 AITrigger 覆盖？                                              |
 
 

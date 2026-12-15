@@ -5,17 +5,17 @@ title: "CheckLocationAction"
 
 # CheckLocationAction
 
-Check whether the reputation of the crew for a specific faction meets some criteria \(e.g. equal to, larger than or less than some value\).
+检查船员对特定派系的声望是否满足某些条件（例如等于、大于或小于某个值）。
 
 ## 属性 {#attributes}
 
-| 属性                    | 类型       | 默认值  | 描述                                                                                                              |
-| ----------------------- | ---------- | ------- | ----------------------------------------------------------------------------------------------------------------- |
-| TargetLocation          | Target     | Default |                                                                                                                   |
-| RequiredFaction         | Identifier | ""      | If set, the faction of the current location needs to match this value.                                            |
-| RequiredLocationType    | Identifier | ""      | If set, the type of the location needs to match this value.                                                       |
-| MinPopulationPercentage | float      | -1.0    | If set, the population of the current location needs to be above this value for the check to succeed.             |
-| MaxPopulationPercentage | float      | 1       | If set, the population of the current location needs to be below or equal to this value for the check to succeed. |
+| 属性                    | 类型       | 默认值  | 描述                                                     |
+| ----------------------- | ---------- | ------- | -------------------------------------------------------- |
+| TargetLocation          | Target     | Default |                                                          |
+| RequiredFaction         | Identifier | ""      | 若设置，当前地点的派系需要与此值匹配。                   |
+| RequiredLocationType    | Identifier | ""      | 若设置，地点的类型需要与此值匹配。                       |
+| MinPopulationPercentage | float      | -1.0    | 若设置，当前地点的人口需要高于此值，检查才会成功。       |
+| MaxPopulationPercentage | float      | 1       | 若设置，当前地点的人口需要低于或等于此值，检查才会成功。 |
 
 
 

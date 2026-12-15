@@ -5,13 +5,13 @@ title: "CheckReputationAction"
 
 # CheckReputationAction
 
-Check whether the reputation of the crew for a specific faction meets some criteria \(e.g. equal to, larger than or less than some value\).
+检查船员对特定阵营的声望是否满足某些条件（例如等于、大于或小于某个值）。
 
 ## 属性 {#attributes}
 
-| 属性       | 类型                            | 默认值 | 描述                                                                                                        |
-| ---------- | ------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------- |
-| TargetType | ReputationAction.ReputationType | None   | Should the action check the reputation for a given faction, or whichever faction owns the current location. |
+| 属性       | 类型                            | 默认值 | 描述                                                     |
+| ---------- | ------------------------------- | ------ | -------------------------------------------------------- |
+| TargetType | ReputationAction.ReputationType | None   | 该动作应检查给定阵营的声望，还是当前地点所属阵营的声望。 |
 
 此事件动作还支持以下定义的属性：[CheckDataAction](CheckDataAction.md),
 

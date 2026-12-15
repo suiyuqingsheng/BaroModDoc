@@ -8,13 +8,13 @@ title: "Propulsion"
 
 ## 属性 {#attributes}
 
-| 属性         | 类型           | 默认值 | 描述                                                                                                                |
-| ------------ | -------------- | ------ | ------------------------------------------------------------------------------------------------------------------- |
-| UsableIn     | UseEnvironment | Both   | Can the item be used in air, underwater or both.                                                                    |
-| Force        | float          | 0      | The force to apply to the user's body, in the direction the item is pointing towards.                               |
-| FixedForce   | Vector2        | "0,0"  | The force to apply to the user's body, in a fixed direction (e.g. "0,10" would always apply an upwards force).      |
-| MaxVelocity  | float          | 64     | Maximum velocity that can be applied to the user (if the user is already going this fast, no more force is applied) |
-| ApplyToHands | bool           | true   | If the item is held in RightHand or LeftHand, apply extra force there                                               |
+| 属性         | 类型           | 默认值 | 描述                                                                 |
+| ------------ | -------------- | ------ | -------------------------------------------------------------------- |
+| UsableIn     | UseEnvironment | Both   | 该物品可在空气中、水下或两者皆可使用。                               |
+| Force        | float          | 0      | 沿物品指向的方向施加到使用者身体上的力。                             |
+| FixedForce   | Vector2        | "0,0"  | 沿固定方向施加到使用者身体上的力（例如 "0,10" 将始终施加向上的力）。 |
+| MaxVelocity  | float          | 64     | 可施加给用户的最大速度（若用户已经达到此速度，则不再施加力）         |
+| ApplyToHands | bool           | true   | 若物品被握在 RightHand 或 LeftHand 中，则在该处施加额外力            |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

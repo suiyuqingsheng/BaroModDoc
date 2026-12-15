@@ -1,0 +1,11 @@
+{
+  "strings": {
+    "WiFi components can only communicate with components that have the same Team ID.": "WiFi 组件只能与具有相同 Team ID 的组件通信。",
+    "How close the recipient has to be to receive a signal from this WiFi component.": "接收者必须离此 WiFi 组件多近才能接收到信号。",
+    "WiFi components can only communicate with components that use the same channel.": "WiFi 组件只能与使用相同频道的组件通信。",
+    "Can the component communicate with wifi components in another team's submarine (e.g. enemy sub in Combat missions, respawn shuttle). Needs to be enabled on both the component transmitting the signal and the component receiving it.": "该组件能否与另一队伍潜艇中的 WiFi 组件通信（例如战斗任务中的敌方潜艇、重生穿梭艇）。需要在发送信号的组件和接收信号的组件上都启用。",
+    "If enabled, any signals received from another chat-linked wifi component are displayed as chat messages in the chatbox of the player holding the item.": "如果启用，从另一个已链接聊天的 WiFi 组件接收到的任何信号都会以聊天消息的形式显示在持有该物品的玩家的聊天框中。",
+    "How many seconds have to pass between signals for a message to be displayed in the chatbox. Setting this to a very low value is not recommended, because it may cause an excessive amount of chat messages to be created if there are chat-linked wifi components that transmit a continuous signal.": "信号之间需经过多少秒才会在聊天框中显示一条消息。不建议将其设为非常低的值，因为如果存在持续发送信号的已链接聊天的 WiFi 组件，可能会产生过多的聊天消息。",
+    "If set to true, the component will only create chat messages when the received signal changes.": "若设为 true，组件仅在接收到的信号发生变化时才创建聊天消息。"
+  }
+}

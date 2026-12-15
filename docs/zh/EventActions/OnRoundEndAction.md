@@ -5,7 +5,7 @@ title: "OnRoundEndAction"
 
 # OnRoundEndAction
 
-Executes all the child actions when the round ends.
+在回合结束时执行所有子动作。
 
 ## 属性 {#attributes}
 

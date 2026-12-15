@@ -8,15 +8,15 @@ title: "RegExFindComponent"
 
 ## 属性 {#attributes}
 
-| 属性                    | 类型   | 默认值 | 描述                                                                                                                                   |
-| ----------------------- | ------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| MaxOutputLength         | int    | 200    | The maximum length of the output string. Warning: Large values can lead to large memory usage or networking issues.                    |
-| Output                  | string | "1"    | The signal this item outputs when the received signal matches the regular expression.                                                  |
-| UseCaptureGroup         | bool   | false  | Should the component output a value of a capture group instead of a constant signal.                                                   |
-| OutputEmptyCaptureGroup | bool   | false  | Should the component output the value of a capture group even if it's empty?                                                           |
-| FalseOutput             | string | "0"    | The signal this item outputs when the received signal does not match the regular expression.                                           |
-| ContinuousOutput        | bool   | true   | Should the component keep sending the output even after it stops receiving a signal, or only send an output when it receives a signal. |
-| Expression              | string | ""     | The regular expression used to check the incoming signals.                                                                             |
+| 属性                    | 类型   | 默认值 | 描述                                                                   |
+| ----------------------- | ------ | ------ | ---------------------------------------------------------------------- |
+| MaxOutputLength         | int    | 200    | 输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络问题。   |
+| Output                  | string | "1"    | 收到的信号与正则表达式匹配时此物品输出的信号。                         |
+| UseCaptureGroup         | bool   | false  | 组件是否输出捕获组的值而不是固定信号。                                 |
+| OutputEmptyCaptureGroup | bool   | false  | 即使捕获组为空，组件是否也输出其值？                                   |
+| FalseOutput             | string | "0"    | 收到的信号与正则表达式不匹配时此物品输出的信号。                       |
+| ContinuousOutput        | bool   | true   | 组件在停止接收信号后是否仍继续发送输出，还是仅在收到信号时才发送输出。 |
+| Expression              | string | ""     | 用于检查输入信号的正则表达式。                                         |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

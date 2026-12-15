@@ -8,11 +8,11 @@ title: "MemoryComponent"
 
 ## 属性 {#attributes}
 
-| 属性           | 类型   | 默认值 | 描述                                                                                                               |
-| -------------- | ------ | ------ | ------------------------------------------------------------------------------------------------------------------ |
-| MaxValueLength | int    | 200    | The maximum length of the stored value. Warning: Large values can lead to large memory usage or networking issues. |
-| 值             | string | ""     | The currently stored signal the item outputs.                                                                      |
-| Writeable      | bool   | true   | Can the value stored in the memory component be changed via signals.                                               |
+| 属性           | 类型   | 默认值 | 描述                                                             |
+| -------------- | ------ | ------ | ---------------------------------------------------------------- |
+| MaxValueLength | int    | 200    | 存储值的最大长度。警告：较大的值可能导致内存占用过高或网络问题。 |
+| 值             | string | ""     | 物品当前存储并输出的信号。                                       |
+| Writeable      | bool   | true   | 记忆组件中存储的值能否通过信号更改。                             |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

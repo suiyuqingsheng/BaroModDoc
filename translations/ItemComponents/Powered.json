@@ -1,0 +1,10 @@
+{
+  "strings": {
+    "The minimum voltage required for the device to function. The voltage is calculated as power / powerconsumption, meaning that a device with a power consumption of 1000 kW would need at least 500 kW of power to work if the minimum voltage is set to 0.5.": "设备运作所需的最低电压。电压按 功率 / 功耗 计算，这意味着如果一个设备的功耗为 1000 kW，在最低电压设为 0.5 时，至少需要 500 kW 的功率才能工作。",
+    "How much power the device draws (or attempts to draw) from the electrical grid when active.": "设备激活时从电网汲取（或尝试汲取）的功率。",
+    "Is the device currently active. Inactive devices don't consume power.": "设备当前是否处于激活状态。未激活的设备不消耗功率。",
+    "The current power consumption of the device. Intended to be used by StatusEffect conditionals (setting the value from XML is not recommended).": "设备当前的功耗。供状态效果条件使用（不建议在 XML 中设置此值）。",
+    "The current voltage of the item (calculated as power consumption / available power). Intended to be used by StatusEffect conditionals (setting the value from XML is not recommended).": "物品当前的电压（按 功耗 / 可用功率 计算）。供状态效果条件使用（不建议在 XML 中设置此值）。",
+    "Can the item be damaged by electomagnetic pulses.": "物品是否会受到电磁脉冲的损坏。"
+  }
+}

@@ -5,15 +5,15 @@ title: "CheckDifficultyAction"
 
 # CheckDifficultyAction
 
-Check whether the difficulty of the current level \(or the start/end location of the mission executing the action\) is within some specific range.
+检查当前关卡的难度（或执行该动作的任务的起点/终点地点的难度）是否在某个特定范围内。
 
 ## 属性 {#attributes}
 
-| 属性           | 类型                       | 默认值  | 描述                                                                                                                                                                                                                                                                               |
-| -------------- | -------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TargetLocation | CheckLocationAction.Target | Default | Whose difficulty to check. By default, the difficulty of the currently loaded level. MissionStartLocation and MissionEndLocation can only be used in actions executed by a mission, and check the difficulty of the level at the start location or the destination of the mission. |
-| MinDifficulty  | float                      | 0       | Minimum difficulty for the check to succeed.                                                                                                                                                                                                                                       |
-| MaxDifficulty  | float                      | 100     | Maximum difficulty for the check to succeed.                                                                                                                                                                                                                                       |
+| 属性           | 类型                       | 默认值  | 描述                                                                                                                                                            |
+| -------------- | -------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TargetLocation | CheckLocationAction.Target | Default | 要检查谁的难度。默认检查当前加载关卡的难度。MissionStartLocation 和 MissionEndLocation 只能用于由任务执行的动作中，分别检查任务起点地点或目的地地点的关卡难度。 |
+| MinDifficulty  | float                      | 0       | 检查成功所需的最低难度。                                                                                                                                        |
+| MaxDifficulty  | float                      | 100     | 检查成功所需的最高难度。                                                                                                                                        |
 
 
 

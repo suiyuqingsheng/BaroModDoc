@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "The maximum length of the output strings. Warning: Large values can lead to large memory usage or networking issues.": "输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络问题。",
+    "The signal the item outputs when it has detected a fire.": "物品检测到火灾时输出的信号。",
+    "The signal the item outputs when it has not detected a fire.": "物品未检测到火灾时输出的信号。"
+  }
+}

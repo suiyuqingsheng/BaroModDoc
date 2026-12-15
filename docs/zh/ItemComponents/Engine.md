@@ -8,14 +8,14 @@ title: "Engine"
 
 ## 属性 {#attributes}
 
-| 属性                           | 类型    | 默认值    | 描述                                                                                                                                                                                                                          |
-| ------------------------------ | ------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MaxForce                       | float   | 500       | The amount of force exerted on the submarine when the engine is operating at full power.                                                                                                                                      |
-| PropellerPos                   | Vector2 | "0.0,0.0" | The position of the propeller as an offset from the item's center (in pixels). Determines where the particles spawn and the position that causes characters to take damage from the engine if the PropellerDamage is defined. |
-| DisablePropellerDamage         | bool    | false     |                                                                                                                                                                                                                               |
-| DisablePropellerParticles      | bool    | false     |                                                                                                                                                                                                                               |
-| RotationAffectsThrustDirection | bool    | true      |                                                                                                                                                                                                                               |
-| AllowBackwardsThrust           | bool    | true      |                                                                                                                                                                                                                               |
+| 属性                           | 类型    | 默认值    | 描述                                                                                                                              |
+| ------------------------------ | ------- | --------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| MaxForce                       | float   | 500       | 发动机以全功率运行时施加在潜艇上的力的大小。                                                                                      |
+| PropellerPos                   | Vector2 | "0.0,0.0" | 螺旋桨相对于物品中心的偏移位置（以像素为单位）。决定粒子的生成位置，以及在定义了 PropellerDamage 时导致角色受到发动机伤害的位置。 |
+| DisablePropellerDamage         | bool    | false     |                                                                                                                                   |
+| DisablePropellerParticles      | bool    | false     |                                                                                                                                   |
+| RotationAffectsThrustDirection | bool    | true      |                                                                                                                                   |
+| AllowBackwardsThrust           | bool    | true      |                                                                                                                                   |
 
 此组件还支持以下组件定义的属性：[Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

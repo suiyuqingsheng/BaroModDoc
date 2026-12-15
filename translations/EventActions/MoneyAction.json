@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "Give or remove money from the crew or a specific character.": "给予船员或特定角色金钱，或从中移除金钱。",
+    "Amount of money to give or remove.": "要给予或移除的金钱数量。",
+    "If set, the money is removed from character(s) with this tag.": "若设置，金钱从带有此标签的角色处移除。"
+  }
+}

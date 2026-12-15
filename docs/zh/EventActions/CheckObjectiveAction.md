@@ -5,7 +5,7 @@ title: "CheckObjectiveAction"
 
 # CheckObjectiveAction
 
-Checks the state of an Objective created using EventObjectiveAction.
+检查使用 EventObjectiveAction 创建的目标的状态。
 
 ## 属性 {#attributes}
 

@@ -5,13 +5,13 @@ title: "ClearTagAction"
 
 # ClearTagAction
 
-Clears the specific tag from the event \(i.e. untagging all the entities that have been previously given the tag\).
+清除事件中的特定标签（即为所有先前被赋予该标签的实体取消标签）。
 
 ## 属性 {#attributes}
 
-| 属性 | 类型       | 默认值 | 描述              |
-| ---- | ---------- | ------ | ----------------- |
-| Tag  | Identifier | ""     | The tag to clear. |
+| 属性 | 类型       | 默认值 | 描述           |
+| ---- | ---------- | ------ | -------------- |
+| Tag  | Identifier | ""     | 要清除的标签。 |
 
 
 

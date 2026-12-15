@@ -9,11 +9,11 @@ title: "IContentPackageRetrievalService"
 public interface IContentPackageRetrievalService : IPluginService
 ```
 
-Provides a way for plugins to get their own Content Package and check for dependencies.
+为插件提供一种获取其自身内容包（Content Package）并检查依赖项的方式。
 
 ## 备注 {#remarks}
 
-The members are instance members. The examples assume an instance has been retrieved and stored, e.g.:
+这些成员都是实例成员。示例假设已获取并保存了一个实例，例如：
 
 ```csharp
 public static readonly IContentPackageRetrievalService ContentPackageRetrieval = PluginServiceProvider.GetService<IContentPackageRetrievalService>();
@@ -40,10 +40,10 @@ if (ContentPackageRetrieval.IsDependencyPresent("examplemod"))
 
 ## 成员 {#members}
 
-| Member                                          | 描述                                                                               |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------- |
-| [`ContentPackage`](#contentpackage)             | Content Package that loaded your Plugin Assembly.                                  |
-| [`IsDependencyPresent()`](#isdependencypresent) | Checks if a content package dependency is present using the dependency identifier. |
+| Member                                          | 描述                                         |
+| ----------------------------------------------- | -------------------------------------------- |
+| [`ContentPackage`](#contentpackage)             | 加载了你的插件程序集的内容包。               |
+| [`IsDependencyPresent()`](#isdependencypresent) | 使用依赖标识符检查某个内容包依赖项是否存在。 |
 
 ## 属性 {#properties}
 
@@ -53,7 +53,7 @@ if (ContentPackageRetrieval.IsDependencyPresent("examplemod"))
 ContentPackage ContentPackage { get; }
 ```
 
-Content Package that loaded your Plugin Assembly.
+加载了你的插件程序集的内容包。
 
 ## 方法 {#methods}
 
@@ -63,4 +63,4 @@ Content Package that loaded your Plugin Assembly.
 bool IsDependencyPresent(Identifier dependencyIdentifier)
 ```
 
-Checks if a content package dependency is present using the dependency identifier.
+使用依赖标识符检查某个内容包依赖项是否存在。

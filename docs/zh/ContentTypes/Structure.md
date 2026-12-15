@@ -20,37 +20,37 @@ title: "Structure"
 
 ## 属性 {#attributes}
 
-| 属性                     | 类型            | 默认值            | 描述                                                                                                                                                                                            |
-| ------------------------ | --------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Body                     | bool            | false             | Does the structure have a physics body?                                                                                                                                                         |
-| BodyRotation             | float           | 0                 | Rotation of the physics body in degrees.                                                                                                                                                        |
-| BodyWidth                | float           | 0                 | Width of the physics body in pixels.                                                                                                                                                            |
-| BodyHeight               | float           | 0                 | Height of the physics body in pixels.                                                                                                                                                           |
-| BodyOffset               | Vector2         | "0.0,0.0"         | Offset of the physics body from the center of the structure in pixels.                                                                                                                          |
-| Platform                 | bool            | false             | Is the structure a platform (i.e. a "floor" the players can pass through)? Only relevant if the structure has a physics body.                                                                   |
-| AllowAttachItems         | bool            | false             | Can items like signal components be attached on this structure? Should be enabled on structures like decorative background walls.                                                               |
-| AllowRotatingInEditor    | bool            | true              | Can the structure be rotated in the submarine editor?                                                                                                                                           |
-| MinHealth                | float           | 0                 |                                                                                                                                                                                                 |
-| Health                   | float           | 100               |                                                                                                                                                                                                 |
-| IndestructibleInOutposts | bool            | true              | Should the structure be indestructible when used in an outpost?                                                                                                                                 |
-| CastShadow               | bool            | false             | Should the structure cast shadows and obstruct visibility when LOS is enabled?                                                                                                                  |
-| StairDirection           | Direction       | None              | Makes the structure function as a staircase.                                                                                                                                                    |
-| StairAngle               | float           | 45                | Angle of the stairs in degrees. Only relevant if StairDirection is something else than None.                                                                                                    |
-| NoAITarget               | bool            | false             | If enabled, monsters will not be able to target this structure.                                                                                                                                 |
-| Size                     | Vector2         | "0,0"             | Size of the structure in pixels. If not set, the size is determined, based on the attributes width and height, and if those aren't defined either, based on the size of the structure's sprite. |
-| DamageSound              | string          | ""                | Tag of the sound that plays when something damages the wall.                                                                                                                                    |
-| DamageParticle           | string          | "shrapnel"        | Identifier of the particles emitted when something damages the wall.                                                                                                                            |
-| TextureScale             | Vector2         | "1.0, 1.0"        |                                                                                                                                                                                                 |
-| ResizeHorizontal         | bool            | false             |                                                                                                                                                                                                 |
-| ResizeVertical           | bool            | false             |                                                                                                                                                                                                 |
-| 描述                     | LocalizedString | ""                |                                                                                                                                                                                                 |
-| AllowedUpgrades          | string          | ""                |                                                                                                                                                                                                 |
-| HideInMenus              | bool            | false             |                                                                                                                                                                                                 |
-| HideInEditors            | bool            | false             |                                                                                                                                                                                                 |
-| Subcategory              | string          | ""                |                                                                                                                                                                                                 |
-| Linkable                 | bool            | false             |                                                                                                                                                                                                 |
-| SpriteColor              | Color           | "1.0,1.0,1.0,1.0" |                                                                                                                                                                                                 |
-| Scale                    | float           | 1                 |                                                                                                                                                                                                 |
+| 属性                     | 类型            | 默认值            | 描述                                                                                                                      |
+| ------------------------ | --------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Body                     | bool            | false             | 结构是否拥有物理体？                                                                                                      |
+| BodyRotation             | float           | 0                 | 物理体的旋转角度（以度为单位）。                                                                                          |
+| BodyWidth                | float           | 0                 | 物理体的宽度（以像素为单位）。                                                                                            |
+| BodyHeight               | float           | 0                 | 物理体的高度（以像素为单位）。                                                                                            |
+| BodyOffset               | Vector2         | "0.0,0.0"         | 物理体相对结构中心的偏移（以像素为单位）。                                                                                |
+| Platform                 | bool            | false             | 结构是否为平台（即玩家可以穿过的“地板”）？仅在结构拥有物理体时相关。                                                      |
+| AllowAttachItems         | bool            | false             | 是否可以将信号组件之类的物品附着在此结构上？在装饰性背景墙之类的结构上应启用。                                            |
+| AllowRotatingInEditor    | bool            | true              | 结构是否可以在潜艇编辑器中旋转？                                                                                          |
+| MinHealth                | float           | 0                 |                                                                                                                           |
+| Health                   | float           | 100               |                                                                                                                           |
+| IndestructibleInOutposts | bool            | true              | 结构用于前哨站时是否应不可摧毁？                                                                                          |
+| CastShadow               | bool            | false             | 当启用 LOS 时，结构是否应投射阴影并阻挡视野？                                                                             |
+| StairDirection           | Direction       | None              | 使结构作为楼梯使用。                                                                                                      |
+| StairAngle               | float           | 45                | 楼梯的角度（以度为单位）。仅在 StairDirection 不为 None 时相关。                                                          |
+| NoAITarget               | bool            | false             | 如果启用，怪物将无法以该结构为目标。                                                                                      |
+| Size                     | Vector2         | "0,0"             | 结构的大小（以像素为单位）。如果未设置，则根据属性 width 和 height 确定大小；如果这些也未定义，则根据结构精灵的大小确定。 |
+| DamageSound              | string          | ""                | 当有东西损伤墙面时播放的声音的标签。                                                                                      |
+| DamageParticle           | string          | "shrapnel"        | 当有东西损伤墙面时发射的粒子的标识符。                                                                                    |
+| TextureScale             | Vector2         | "1.0, 1.0"        |                                                                                                                           |
+| ResizeHorizontal         | bool            | false             |                                                                                                                           |
+| ResizeVertical           | bool            | false             |                                                                                                                           |
+| 描述                     | LocalizedString | ""                |                                                                                                                           |
+| AllowedUpgrades          | string          | ""                |                                                                                                                           |
+| HideInMenus              | bool            | false             |                                                                                                                           |
+| HideInEditors            | bool            | false             |                                                                                                                           |
+| Subcategory              | string          | ""                |                                                                                                                           |
+| Linkable                 | bool            | false             |                                                                                                                           |
+| SpriteColor              | Color           | "1.0,1.0,1.0,1.0" |                                                                                                                           |
+| Scale                    | float           | 1                 |                                                                                                                           |
 
 
 

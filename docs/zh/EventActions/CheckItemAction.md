@@ -5,26 +5,26 @@ title: "CheckItemAction"
 
 # CheckItemAction
 
-Can be used to do various kinds of checks on items: whether a specific kind of item exists,
-if it's in a specific character's inventory or in a container, or whether some conditions are met on the item.
+可用于对物品进行各种检查：是否存在某种类型的物品，
+它是否位于特定角色的物品栏或容器中，或者物品上是否满足某些条件。
 
 ## 属性 {#attributes}
 
-| 属性                               | 类型       | 默认值 | 描述                                                                                                                                                                                                     |
-| ---------------------------------- | ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TargetTag                          | Identifier | ""     | Either the tag of the item(s) we want to check, or a character/container the items are inside.                                                                                                           |
-| ItemIdentifiers                    | string     | ""     | The target item must have one of these identifiers.                                                                                                                                                      |
-| ItemTags                           | string     | ""     | The target item must have at least one of these tags.                                                                                                                                                    |
-| Amount                             | int        | 1      | The minimum number of matching items for the check to succeed.                                                                                                                                           |
-| HullTag                            | Identifier | ""     | Optional tag of a hull the target must be inside.                                                                                                                                                        |
-| ApplyTagToTarget                   | Identifier | ""     | Tag to apply to the first target when the check succeeds.                                                                                                                                                |
-| ApplyTagToItem                     | Identifier | ""     | Tag to apply to the found item(s) when the check succeeds.                                                                                                                                               |
-| RequireEquipped                    | bool       | false  | Does the item need to be equipped for the check to succeed?                                                                                                                                              |
-| RequireWorn                        | bool       | false  | Does the item need to be worn for the check to succeed?                                                                                                                                                  |
-| Recursive                          | bool       | true   | If enabled, the doesn't need to be directly inside the container/character we're checking, but can be nested inside multiple containers (e.g. in a toolbelt in a character's inventory).                 |
-| ItemContainerIndex                 | int        | -1     | Can be used to require the item to be in a specific ItemContainer of the target container. For example, the input slots of a fabricator (the first ItemContainer of the fabricator, with an index of 0). |
-| RequiredConditionalMatchPercentage | float      | 100    | What percentage of targets do the conditionals need to match for the check to succeed?                                                                                                                   |
-| CompareToInitialAmount             | bool       | false  | When enabled, the number of matching items is compared to the number of matching items there were at the start of the round. Only valid if RequiredConditionalMatchPercentage is set.                    |
+| 属性                               | 类型       | 默认值 | 描述                                                                                                                  |
+| ---------------------------------- | ---------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
+| TargetTag                          | Identifier | ""     | 既可以是我们要检查的物品的标签，也可以是包含这些物品的角色/容器。                                                     |
+| ItemIdentifiers                    | string     | ""     | 目标物品必须具有这些标识符之一。                                                                                      |
+| ItemTags                           | string     | ""     | 目标物品必须至少具有这些标签之一。                                                                                    |
+| Amount                             | int        | 1      | 检查成功所需的匹配物品的最小数量。                                                                                    |
+| HullTag                            | Identifier | ""     | 可选，目标必须位于其中的船体的标签。                                                                                  |
+| ApplyTagToTarget                   | Identifier | ""     | 检查成功时应用于第一个目标的标签。                                                                                    |
+| ApplyTagToItem                     | Identifier | ""     | 检查成功时应用于所找到物品的标签。                                                                                    |
+| RequireEquipped                    | bool       | false  | 检查成功是否要求物品已装备？                                                                                          |
+| RequireWorn                        | bool       | false  | 检查成功是否要求物品已被穿戴？                                                                                        |
+| Recursive                          | bool       | true   | 如果启用，物品无需直接位于我们正在检查的容器/角色中，而是可以嵌套在多个容器内（例如角色物品栏中的工具腰带里）。       |
+| ItemContainerIndex                 | int        | -1     | 可用于要求物品位于目标容器的特定 ItemContainer 中。例如，制造机的输入槽位（制造机的第一个 ItemContainer，索引为 0）。 |
+| RequiredConditionalMatchPercentage | float      | 100    | 条件需要匹配多少百分比的目标，检查才能成功？                                                                          |
+| CompareToInitialAmount             | bool       | false  | 启用后，匹配物品的数量会与回合开始时匹配物品的数量进行比较。仅当设置了 RequiredConditionalMatchPercentage 时有效。    |
 
 
 

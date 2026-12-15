@@ -8,19 +8,19 @@ title: "Planter"
 
 ## 属性 {#attributes}
 
-| 属性                 | 类型  | 默认值 | 描述                                                                                                                                                                                                                                                        |
-| -------------------- | ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CurrentWater         | float | 0      | Current water amount in the planter.                                                                                                                                                                                                                        |
-| MaxWater             | float | 100    | Maximum water the planter can hold.                                                                                                                                                                                                                         |
-| WateringWhenFlooded  | float | 33     | How much water per second seeps into the planter when it's immersed in seawater, in the same units as the planter's water capacity is defined. If this is the same as MaxWater, it takes one second of immersion to completely fill the planter with water. |
-| ShowTargetWaterLevel | bool  | false  | When true, the planter's UI panel shows a slider for TargetWaterLevel. Note that it's up to XML to act on that. Defaults to false.                                                                                                                          |
-| TargetWaterLevel     | float | 50     | Target water level for the planter, as a percentage of MaxWater (0-100). Note that it's up to XML to act on this, this property only makes sure the value gets stored and synced.                                                                           |
-| WaterAboveTarget     | bool  | false  | True while the planter is over its TargetWaterLevel. Can be used in XML to trigger water level regulation.                                                                                                                                                  |
-| HasLivingPlant       | bool  | false  | True while the planter contains at least one plant that is not dead. Can be used in XML, e.g. in IsActiveConditionals.                                                                                                                                      |
-| SaltAbsorptionRate   | float | 0.025  | How much salt seeps into the planter per second when it's immersed in seawater.                                                                                                                                                                             |
-| Salinity             | float | 0      | Salinity percentage in the planter.                                                                                                                                                                                                                         |
-| Fertilizer           | float | 0      | How much fertilizer the planter has.                                                                                                                                                                                                                        |
-| FertilizerCapacity   | float | 100    | How much fertilizer can the planter hold.                                                                                                                                                                                                                   |
+| 属性                 | 类型  | 默认值 | 描述                                                                                                                           |
+| -------------------- | ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| CurrentWater         | float | 0      | 种植箱中的当前水量。                                                                                                           |
+| MaxWater             | float | 100    | 种植箱可容纳的最大水量。                                                                                                       |
+| WateringWhenFlooded  | float | 33     | 种植箱浸入海水时每秒渗入的水量，其单位与种植箱水容量定义的单位相同。若此值与 MaxWater 相同，则浸入一秒即可将种植箱完全装满水。 |
+| ShowTargetWaterLevel | bool  | false  | 为 true 时，种植箱的 UI 面板会显示 TargetWaterLevel 的滑块。注意需要由 XML 来根据该值执行操作。默认为 false。                  |
+| TargetWaterLevel     | float | 50     | 种植箱的目标水位，以 MaxWater 的百分比表示（0-100）。注意需要由 XML 来根据该值执行操作，此属性仅确保该值被存储和同步。         |
+| WaterAboveTarget     | bool  | false  | 当种植箱水位超过其 TargetWaterLevel 时为 true。可在 XML 中用于触发水位调节。                                                   |
+| HasLivingPlant       | bool  | false  | 当种植箱中至少有一株未死亡的植物时为 true。可在 XML 中使用，例如在 IsActiveConditionals 中。                                   |
+| SaltAbsorptionRate   | float | 0.025  | 种植箱浸入海水时每秒渗入的盐量。                                                                                               |
+| Salinity             | float | 0      | 种植箱中的盐度百分比。                                                                                                         |
+| Fertilizer           | float | 0      | 种植箱中的肥料量。                                                                                                             |
+| FertilizerCapacity   | float | 100    | 种植箱可容纳的最大肥料量。                                                                                                     |
 
 此组件还支持以下组件定义的属性：[Pickable](Pickable.md), [ItemComponent](ItemComponent.md)
 

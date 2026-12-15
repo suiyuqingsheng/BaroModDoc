@@ -8,9 +8,9 @@ title: "Throwable"
 
 ## 属性 {#attributes}
 
-| 属性       | 类型  | 默认值 | 描述                                                                                                           |
-| ---------- | ----- | ------ | -------------------------------------------------------------------------------------------------------------- |
-| ThrowForce | float | 1      | The impulse applied to the physics body of the item when thrown. Higher values make the item be thrown faster. |
+| 属性       | 类型  | 默认值 | 描述                                                         |
+| ---------- | ----- | ------ | ------------------------------------------------------------ |
+| ThrowForce | float | 1      | 投掷时施加到物品物理体上的冲量。数值越高，物品被投掷得越快。 |
 
 此组件还支持以下组件定义的属性：[Holdable](Holdable.md), [Pickable](Pickable.md), [ItemComponent](ItemComponent.md)
 

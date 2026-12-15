@@ -8,15 +8,15 @@ title: "MiniMap"
 
 ## 属性 {#attributes}
 
-| 属性                     | 类型 | 默认值 | 描述                                                                                                   |
-| ------------------------ | ---- | ------ | ------------------------------------------------------------------------------------------------------ |
-| RequireWaterDetectors    | bool | false  | Does the machine require inputs from water detectors in order to show the water levels inside rooms.   |
-| RequireOxygenDetectors   | bool | true   | Does the machine require inputs from oxygen detectors in order to show the oxygen levels inside rooms. |
-| ShowHullIntegrity        | bool | true   | Should damaged walls be displayed by the machine.                                                      |
-| EnableHullStatus         | bool | true   | Enable hull status mode.                                                                               |
-| EnableElectricalView     | bool | true   | Enable electrical view mode.                                                                           |
-| EnableItemFinder         | bool | true   | Enable item finder mode.                                                                               |
-| IsUsableOutsidePlayerSub | bool | false  | If this item is portable, should it be usable outside the player submarine?                            |
+| 属性                     | 类型 | 默认值 | 描述                                                         |
+| ------------------------ | ---- | ------ | ------------------------------------------------------------ |
+| RequireWaterDetectors    | bool | false  | 该机器是否需要来自水探测器的输入才能显示房间内的水位。       |
+| RequireOxygenDetectors   | bool | true   | 该机器是否需要来自氧气探测器的输入才能显示房间内的氧气水平。 |
+| ShowHullIntegrity        | bool | true   | 该机器是否应显示受损的墙壁。                                 |
+| EnableHullStatus         | bool | true   | 启用船体状态模式。                                           |
+| EnableElectricalView     | bool | true   | 启用电力视图模式。                                           |
+| EnableItemFinder         | bool | true   | 启用物品查找器模式。                                         |
+| IsUsableOutsidePlayerSub | bool | false  | 如果此物品是便携式的，它是否应在玩家潜艇之外也可使用？       |
 
 此组件还支持以下组件定义的属性：[Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

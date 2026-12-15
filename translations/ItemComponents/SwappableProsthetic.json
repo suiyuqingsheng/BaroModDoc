@@ -1,0 +1,6 @@
+{
+  "strings": {
+    "Can be used to force the prosthetic to stay in a specific mode. -1 = not used.": "可用于强制假肢保持在特定模式。-1 = 未使用。",
+    "Should the currently active/equipped item be drawn? May be useful to disable if the equipped item is already visible in the wearable sprite.": "是否绘制当前激活/装备的物品？若装备的物品已显示在可穿戴物品的精灵图中，则禁用此项可能有用。"
+  }
+}

@@ -5,20 +5,20 @@ title: "EventLogAction"
 
 # EventLogAction
 
-Adds an entry to the "event log" displayed in the mission tab of the tab menu. Can also be used to remove
-all the entries associated with a given EventIdentifier \(see the Remove property\).
+向标签菜单的任务选项卡中显示的“事件日志”添加条目。也可用于移除
+与给定 EventIdentifier 关联的所有条目（请参阅 Remove 属性）。
 
 ## 属性 {#attributes}
 
-| 属性            | 类型       | 默认值 | 描述                                                                                                                                                                                                                                                                             |
-| --------------- | ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| EventIdentifier | Identifier | ""     | Identifier used to group this log entry with others in the event log, and to determine which icon/name is shown for the group. If empty, defaults to the identifier of the event this action is placed in. Also determines which entries get removed when Remove is set to true. |
-| Id              | Identifier | ""     | Identifier of the entry. If there's already an entry with the same id, it gets overwritten. Can contain the same variables as the text (e.g. [location2]), which can be used to keep the entries of different instances of the same mission separate.                            |
-| Text            | string     | ""     | Text to add to the event log. Can be the text as-is, or a tag referring to a line in a text file.                                                                                                                                                                                |
-| TargetTag       | Identifier | ""     | Tag of the character(s) who should see the entry. If empty, the entry is shown to everyone.                                                                                                                                                                                      |
-| SendMessage     | bool       | false  | Should a message popup appear with the text of this log entry?                                                                                                                                                                                                                   |
-| Persistent      | bool       | false  | If enabled, this log entry is saved persistently: it's stored in the campaign save file and remains visible in the event log for the rest of the campaign, instead of getting cleared when the round ends.                                                                       |
-| Remove          | bool       | false  | If set to true, all the log entries associated with EventIdentifier are removed instead of adding a new entry. Useful for getting rid of outdated persistent entries, e.g. when a quest chain progresses past the point where they're relevant.                                  |
+| 属性            | 类型       | 默认值 | 描述                                                                                                                                                                |
+| --------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EventIdentifier | Identifier | ""     | 用于在事件日志中将此日志条目与其他条目分组，并决定该组显示的图标/名称的标识符。如果为空，则默认为放置此动作的事件标识符。还决定当 Remove 设为 true 时移除哪些条目。 |
+| Id              | Identifier | ""     | 条目的标识符。如果已存在具有相同 id 的条目，它将被覆盖。可以包含与文本相同的变量（例如 [location2]），可用于将同一任务不同实例的条目区分开。                        |
+| Text            | string     | ""     | 要添加到事件日志的文本。可以是原样文本，也可以是指向文本文件中某一行文本的标签。                                                                                    |
+| TargetTag       | Identifier | ""     | 应看到该条目的角色的标签。如果为空，则该条目显示给所有人。                                                                                                          |
+| SendMessage     | bool       | false  | 是否应显示一个带有此日志条目文本的消息弹窗？                                                                                                                        |
+| Persistent      | bool       | false  | 如果启用，此日志条目会被持久保存：它存储在战役存档文件中，并在战役剩余时间内一直显示在事件日志中，而不是在回合结束时被清除。                                        |
+| Remove          | bool       | false  | 如果设为 true，则移除与 EventIdentifier 关联的所有日志条目，而不是添加新条目。可用于清除过时的持久条目，例如当任务链推进到这些条目不再相关的阶段时。                |
 
 
 

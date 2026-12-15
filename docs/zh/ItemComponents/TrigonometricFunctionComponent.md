@@ -8,10 +8,10 @@ title: "TrigonometricFunctionComponent"
 
 ## 属性 {#attributes}
 
-| 属性       | 类型         | 默认值 | 描述                                                                        |
-| ---------- | ------------ | ------ | --------------------------------------------------------------------------- |
-| Function   | FunctionType | Sin    | Which kind of function to run the input through.                            |
-| UseRadians | bool         | false  | If set to true, the trigonometric function uses radians instead of degrees. |
+| 属性       | 类型         | 默认值 | 描述                                      |
+| ---------- | ------------ | ------ | ----------------------------------------- |
+| Function   | FunctionType | Sin    | 对输入执行哪种函数运算。                  |
+| UseRadians | bool         | false  | 若设为 true，则三角函数使用弧度而非角度。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

@@ -8,25 +8,25 @@ title: "TriggerComponent"
 
 ## 属性 {#attributes}
 
-| 属性                              | 类型    | 默认值                 | 描述                                                                                                                                                                                             |
-| --------------------------------- | ------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Force                             | float   | 0                      | The maximum amount of force applied to the triggering entitites.                                                                                                                                 |
-| DirectionalForce                  | Vector2 | "0,0"                  | The maximum amount of directional force applied to the triggering entitites.                                                                                                                     |
-| RelativeDirectionalForce          | bool    | false                  | If true, DirectionalForce is relative to the angle between the target and the item, Similar to Force.<br/>If false, it always pushes in the same direction, with respect to the item's rotation. |
-| VerticalForce                     | bool    | true                   | If false, no vertical force will be applied.                                                                                                                                                     |
-| HorizontalForce                   | bool    | true                   | If false, no horizontal force will be applied.                                                                                                                                                   |
-| DistanceBasedForce                | bool    | false                  | Determines if the force gets higher the closer the triggerer is to the center of the trigger.                                                                                                    |
-| ForceFluctuation                  | bool    | false                  | Determines if the force fluctuates over time or if it stays constant.                                                                                                                            |
-| MaxVelocity                       | float   | MaxPhysicsBodyVelocity | Maximum velocity the forces can accelerate the target to.                                                                                                                                        |
-| ForceFluctuationStrength          | float   | 1                      | How much the fluctuation affects the force. 1 is the maximum fluctuation, 0 is no fluctuation.                                                                                                   |
-| ForceFluctuationFrequency         | float   | 1                      | How fast (cycles per second) the force fluctuates.                                                                                                                                               |
-| ForceFluctuationInterval          | float   | 0.01                   | How often (in seconds) the force fluctuation is calculated.                                                                                                                                      |
-| Radius                            | float   | 0                      |                                                                                                                                                                                                  |
-| Width                             | float   | 0                      |                                                                                                                                                                                                  |
-| Height                            | float   | 0                      |                                                                                                                                                                                                  |
-| BodyOffset                        | Vector2 | "0,0"                  |                                                                                                                                                                                                  |
-| ApplyEffectsToCharactersInsideSub | bool    | false                  |                                                                                                                                                                                                  |
-| MoveOutsideSub                    | bool    | false                  |                                                                                                                                                                                                  |
+| 属性                              | 类型    | 默认值                 | 描述                                                                                                                          |
+| --------------------------------- | ------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Force                             | float   | 0                      | 施加到触发实体的最大力。                                                                                                      |
+| DirectionalForce                  | Vector2 | "0,0"                  | 施加到触发实体的最大方向力。                                                                                                  |
+| RelativeDirectionalForce          | bool    | false                  | 若为 true，DirectionalForce 相对于目标与物品之间的角度，类似于 Force。<br/>若为 false，则始终相对于物品的旋转朝同一方向推动。 |
+| VerticalForce                     | bool    | true                   | 若为 false，则不会施加垂直方向的力。                                                                                          |
+| HorizontalForce                   | bool    | true                   | 若为 false，则不会施加水平方向的力。                                                                                          |
+| DistanceBasedForce                | bool    | false                  | 决定触发者离触发器中心越近时力是否越大。                                                                                      |
+| ForceFluctuation                  | bool    | false                  | 决定力是随时间波动还是保持恒定。                                                                                              |
+| MaxVelocity                       | float   | MaxPhysicsBodyVelocity | 这些力能将目标加速到的最大速度。                                                                                              |
+| ForceFluctuationStrength          | float   | 1                      | 波动对力的影响程度。1 为最大波动，0 为无波动。                                                                                |
+| ForceFluctuationFrequency         | float   | 1                      | 力波动的速度（每秒周期数）。                                                                                                  |
+| ForceFluctuationInterval          | float   | 0.01                   | 计算力波动的间隔时间（秒）。                                                                                                  |
+| Radius                            | float   | 0                      |                                                                                                                               |
+| Width                             | float   | 0                      |                                                                                                                               |
+| Height                            | float   | 0                      |                                                                                                                               |
+| BodyOffset                        | Vector2 | "0,0"                  |                                                                                                                               |
+| ApplyEffectsToCharactersInsideSub | bool    | false                  |                                                                                                                               |
+| MoveOutsideSub                    | bool    | false                  |                                                                                                                               |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

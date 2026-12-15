@@ -5,17 +5,17 @@ title: "RemoveItemAction"
 
 # RemoveItemAction
 
-Removes \(deletes\) a specific item or items.
+移除（删除）特定物品。
 
 ## 属性 {#attributes}
 
-| 属性                 | 类型       | 默认值 | 描述                                                                                                                                                                     |
-| -------------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| TargetTag            | Identifier | ""     | Tag of the item(s) to remove, or characters whose inventory the item(s) should be removed from.                                                                          |
-| ItemIdentifiers      | string     | ""     | Optional list of identifiers the item(s) must have. You might for example want to go through all tagged items inside a cabinet, but only remove specific types of items. |
-| ItemTags             | string     | ""     | Optional list of tags the item(s) must have.                                                                                                                             |
-| Amount               | int        | 1      | Maximum number of items to remove.                                                                                                                                       |
-| RemoveContainedItems | bool       | false  | If set, the action removes the items contained inside the target item, instead of the target item itself.                                                                |
+| 属性                 | 类型       | 默认值 | 描述                                                                                                         |
+| -------------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------------ |
+| TargetTag            | Identifier | ""     | 要移除的物品的标签，或应从其物品栏中移除物品的角色的标签。                                                   |
+| ItemIdentifiers      | string     | ""     | 可选的标识符列表，物品必须具有这些标识符。例如，你可能想遍历柜子中所有带标签的物品，但只移除特定类型的物品。 |
+| ItemTags             | string     | ""     | 可选的标签列表，物品必须具有这些标签。                                                                       |
+| Amount               | int        | 1      | 要移除的物品的最大数量。                                                                                     |
+| RemoveContainedItems | bool       | false  | 若设置，该动作移除目标物品内部包含的物品，而不是目标物品本身。                                               |
 
 
 

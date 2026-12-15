@@ -8,21 +8,21 @@ title: "PowerContainer"
 
 ## 属性 {#attributes}
 
-| 属性                         | 类型    | 默认值 | 描述                                                                                                                                                                           |
-| ---------------------------- | ------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| IndicatorPosition            | Vector2 | "0,0"  | The position of the progress bar indicating the charge of the item. In pixels as an offset from the upper left corner of the sprite.                                           |
-| IndicatorSize                | Vector2 | "0,0"  | The size of the progress bar indicating the charge of the item (in pixels).                                                                                                    |
-| IsHorizontal                 | bool    | false  | Should the progress bar indicating the charge of the item fill up horizontally or vertically.                                                                                  |
-| MaxOutPut                    | float   | 10     | Maximum output of the device when fully charged (kW).                                                                                                                          |
-| Capacity                     | float   | 10     | The maximum capacity of the device (kW * min). For example, a value of 1000 means the device can output 100 kilowatts of power for 10 minutes, or 1000 kilowatts for 1 minute. |
-| Charge                       | float   | 0      | The current charge of the device.                                                                                                                                              |
-| MaxRechargeSpeed             | float   | 10     | How fast the device can be recharged. For example, a recharge speed of 100 kW and a capacity of 1000 kW*min would mean it takes 10 minutes to fully charge the device.         |
-| RechargeSpeed                | float   | 0      | The current recharge speed of the device.                                                                                                                                      |
-| ExponentialRechargeSpeed     | bool    | false  | If true, the recharge speed (and power consumption) of the device goes up exponentially as the recharge rate is increased.                                                     |
-| Efficiency                   | float   | 0.95   | The amount of power you can get out of a item relative to the amount of power that's put into it.                                                                              |
-| FlipIndicator                | bool    | false  | Should the progress bar indicating the charge be flipped to fill from the other side.                                                                                          |
-| RechargeWarningIndicatorLow  | float   | 0      |                                                                                                                                                                                |
-| RechargeWarningIndicatorHigh | float   | 0      |                                                                                                                                                                                |
+| 属性                         | 类型    | 默认值 | 描述                                                                                                             |
+| ---------------------------- | ------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
+| IndicatorPosition            | Vector2 | "0,0"  | 指示物品电量的进度条的位置。以像素为单位，相对于精灵左上角的偏移量。                                             |
+| IndicatorSize                | Vector2 | "0,0"  | 指示物品电量的进度条的尺寸（以像素为单位）。                                                                     |
+| IsHorizontal                 | bool    | false  | 指示物品电量的进度条是水平填充还是垂直填充。                                                                     |
+| MaxOutPut                    | float   | 10     | 设备充满电时的最大输出（kW）。                                                                                   |
+| Capacity                     | float   | 10     | 设备的最大容量（kW * min）。例如，值为 1000 表示设备可以输出 100 kW 的电力持续 10 分钟，或 1000 kW 持续 1 分钟。 |
+| Charge                       | float   | 0      | 设备的当前电量。                                                                                                 |
+| MaxRechargeSpeed             | float   | 10     | 设备的充电速度。例如，充电速度为 100 kW、容量为 1000 kW*min 时，充满设备需要 10 分钟。                           |
+| RechargeSpeed                | float   | 0      | 设备的当前充电速度。                                                                                             |
+| ExponentialRechargeSpeed     | bool    | false  | 若为 true，设备的充电速度（及功耗）会随着充电速率提高而指数级增长。                                              |
+| Efficiency                   | float   | 0.95   | 从物品中获得的电量相对于输入其中的电量的比率。                                                                   |
+| FlipIndicator                | bool    | false  | 指示电量的进度条是否翻转，从另一侧开始填充。                                                                     |
+| RechargeWarningIndicatorLow  | float   | 0      |                                                                                                                  |
+| RechargeWarningIndicatorHigh | float   | 0      |                                                                                                                  |
 
 此组件还支持以下组件定义的属性：[Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

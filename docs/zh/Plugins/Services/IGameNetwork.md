@@ -9,7 +9,7 @@ title: "IGameNetwork"
 public interface IGameNetwork : IPluginService
 ```
 
-Provides a service to allow client and server side network communication in multiplayer.
+提供服务，用于在多人游戏中进行客户端与服务端之间的网络通信。
 
 ## 备注 {#remarks}
 
@@ -21,23 +21,23 @@ public static readonly IGameNetwork GameNetwork = PluginServiceProvider.GetServi
 
 ## 成员 {#members}
 
-| Member                                                                             | 描述                                                                                                                                                                                                                            |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`RegisterNetworkHeaders<TEnum>()`](#registernetworkheaders)                       | Registers the header enum to be used for network communication.                                                                                                                                                                 |
-| [`RegisterAllStaticHandlers()`](#registerallstatichandlers)                        | Will scan the entire assembly for static methods with the `NetworkHandlerAttribute<T>` attribute and register them as network handlers.                                                                                         |
-| [`RegisterHandlers<T>()`](#registerhandlers)                                       | Will scan the object instance for methods with the `NetworkHandlerAttribute<T>` attribute and register them as network handlers.                                                                                                |
-| [`CreateEntityEvent<TSerializable>()`](#createentityevent)                         | Creates a network event for an entity. Write and read methods for the entity event must be registered via the respective EntityClientWrite, EntityClientRead, EntityServerWrite and EntityServerRead methods in this interface. |
-| [`CreateVanillaEntityEvent<TSerializable>()`](#createvanillaentityevent)           | Creates a network event using the vanilla entity write and read methods. Useful for example if you are editing a state of a vanilla entity that doesn't automatically create entity events.                                     |
-| [`RegisterCustomEntityEventHandler<TEntity>()`](#registercustomentityeventhandler) | Registers ClientWrite, ClientRead, ServerWrite and ServerRead entity event handlers for a specific entity.                                                                                                                      |
-| [`RegisterEntityClientWrite<TSerializable>()`](#registerentityclientwrite)         | Registers a client side event write handler for an entity.                                                                                                                                                                      |
-| [`RegisterEntityClientRead<TSerializable>()`](#registerentityclientread)           | Registers a client side event read handler for an entity.                                                                                                                                                                       |
-| [`RegisterHandler<TEnum, TData>()`](#registerhandler)                              | Manually register a client side handler for a specific network header.                                                                                                                                                          |
-| [`Send<TEnum, TData>()`](#send)                                                    | Sends data to the server.                                                                                                                                                                                                       |
-| [`RegisterEntityServerWrite<TSerializable>()`](#registerentityserverwrite)         | Registers a server side event write handler for an entity.                                                                                                                                                                      |
-| [`RegisterEntityServerRead<TSerializable>()`](#registerentityserverread)           | Registers a server side event read handler for an entity.                                                                                                                                                                       |
-| [`RegisterHandler<TEnum, TData>()`](#registerhandler-1)                            | Manually register a server side handler for a specific network header.                                                                                                                                                          |
-| [`Broadcast<TEnum, TData>()`](#broadcast)                                          | Sends data to all connected clients.                                                                                                                                                                                            |
-| [`SendToClient<TEnum, TData>()`](#sendtoclient)                                    | Sends data to a specific client.                                                                                                                                                                                                |
+| Member                                                                             | 描述                                                                                                                                                         |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`RegisterNetworkHeaders<TEnum>()`](#registernetworkheaders)                       | 注册用于网络通信的标头枚举。                                                                                                                                 |
+| [`RegisterAllStaticHandlers()`](#registerallstatichandlers)                        | 将扫描整个程序集，查找带有 `NetworkHandlerAttribute<T>` 特性的静态方法，并将其注册为网络处理程序。                                                           |
+| [`RegisterHandlers<T>()`](#registerhandlers)                                       | 将扫描该对象实例，查找带有 `NetworkHandlerAttribute<T>` 特性的方法，并将其注册为网络处理程序。                                                               |
+| [`CreateEntityEvent<TSerializable>()`](#createentityevent)                         | 为实体创建网络事件。实体事件的写入和读取方法必须通过此接口中对应的 EntityClientWrite、EntityClientRead、EntityServerWrite 和 EntityServerRead 方法进行注册。 |
+| [`CreateVanillaEntityEvent<TSerializable>()`](#createvanillaentityevent)           | 使用原版实体的写入和读取方法创建网络事件。例如，当你修改原版实体的某个不会自动创建实体事件的状态时，这会很有用。                                             |
+| [`RegisterCustomEntityEventHandler<TEntity>()`](#registercustomentityeventhandler) | 为特定实体注册 ClientWrite、ClientRead、ServerWrite 和 ServerRead 实体事件处理程序。                                                                         |
+| [`RegisterEntityClientWrite<TSerializable>()`](#registerentityclientwrite)         | 为实体注册客户端侧的事件写入处理程序。                                                                                                                       |
+| [`RegisterEntityClientRead<TSerializable>()`](#registerentityclientread)           | 为实体注册客户端侧的事件读取处理程序。                                                                                                                       |
+| [`RegisterHandler<TEnum, TData>()`](#registerhandler)                              | 手动为特定网络标头注册客户端侧处理程序。                                                                                                                     |
+| [`Send<TEnum, TData>()`](#send)                                                    | 向服务端发送数据。                                                                                                                                           |
+| [`RegisterEntityServerWrite<TSerializable>()`](#registerentityserverwrite)         | 为实体注册服务端侧的事件写入处理程序。                                                                                                                       |
+| [`RegisterEntityServerRead<TSerializable>()`](#registerentityserverread)           | 为实体注册服务端侧的事件读取处理程序。                                                                                                                       |
+| [`RegisterHandler<TEnum, TData>()`](#registerhandler-1)                            | 手动为特定网络标头注册服务端侧处理程序。                                                                                                                     |
+| [`Broadcast<TEnum, TData>()`](#broadcast)                                          | 向所有已连接的客户端发送数据。                                                                                                                               |
+| [`SendToClient<TEnum, TData>()`](#sendtoclient)                                    | 向特定客户端发送数据。                                                                                                                                       |
 
 ## 方法 {#methods}
 
@@ -47,15 +47,15 @@ public static readonly IGameNetwork GameNetwork = PluginServiceProvider.GetServi
 void RegisterNetworkHeaders<TEnum>() where TEnum : Enum
 ```
 
-Registers the header enum to be used for network communication.
+注册用于网络通信的标头枚举。
 
-| 类型参数 | 描述                   |
-| -------- | ---------------------- |
-| `TEnum`  | Enum type to register. |
+| 类型参数 | 描述               |
+| -------- | ------------------ |
+| `TEnum`  | 要注册的枚举类型。 |
 
-| 异常                        | 条件                                             |
-| --------------------------- | ------------------------------------------------ |
-| `InvalidOperationException` | If an enum is already registered for the plugin. |
+| 异常                        | 条件                     |
+| --------------------------- | ------------------------ |
+| `InvalidOperationException` | 如果该插件已注册了枚举。 |
 
 **示例**
 
@@ -77,7 +77,7 @@ GameNetwork.RegisterNetworkHeaders<MyNetworkHeaders>();
 void RegisterAllStaticHandlers()
 ```
 
-Will scan the entire assembly for static methods with the `NetworkHandlerAttribute<T>` attribute and register them as network handlers.
+将扫描整个程序集，查找带有 `NetworkHandlerAttribute<T>` 特性的静态方法，并将其注册为网络处理程序。
 
 ### RegisterHandlers
 
@@ -85,15 +85,15 @@ Will scan the entire assembly for static methods with the `NetworkHandlerAttribu
 void RegisterHandlers<T>(T module)
 ```
 
-Will scan the object instance for methods with the `NetworkHandlerAttribute<T>` attribute and register them as network handlers.
+将扫描该对象实例，查找带有 `NetworkHandlerAttribute<T>` 特性的方法，并将其注册为网络处理程序。
 
-| 参数     | 类型 | 描述                                       |
-| -------- | ---- | ------------------------------------------ |
-| `module` | `T`  | Object instance to register handlers from. |
+| 参数     | 类型 | 描述                         |
+| -------- | ---- | ---------------------------- |
+| `module` | `T`  | 从中注册处理程序的对象实例。 |
 
 **示例**
 
-Create a class that contains network handlers:
+创建一个包含网络处理程序的类：
 
 ```csharp
 public class MyNetworkHandlers
@@ -106,7 +106,7 @@ public class MyNetworkHandlers
 }
 ```
 
-Static field:
+静态字段：
 
 ```csharp
 public static readonly MyNetworkHandlers MyHandlers = new();
@@ -126,16 +126,16 @@ void CreateEntityEvent<TSerializable>(
     NetEntityEvent.IData? data) where TSerializable : INetSerializable
 ```
 
-Creates a network event for an entity. Write and read methods for the entity event must be registered via the respective EntityClientWrite, EntityClientRead, EntityServerWrite and EntityServerRead methods in this interface.
+为实体创建网络事件。实体事件的写入和读取方法必须通过此接口中对应的 EntityClientWrite、EntityClientRead、EntityServerWrite 和 EntityServerRead 方法进行注册。
 
-| 类型参数        | 描述                                         |
-| --------------- | -------------------------------------------- |
-| `TSerializable` | Entity type implementing `INetSerializable`. |
+| 类型参数        | 描述                                 |
+| --------------- | ------------------------------------ |
+| `TSerializable` | 实现 `INetSerializable` 的实体类型。 |
 
-| 参数           | 类型                    | 描述                                                               |
-| -------------- | ----------------------- | ------------------------------------------------------------------ |
-| `serializable` | `TSerializable`         | Entity to create the event for.                                    |
-| `data`         | `NetEntityEvent.IData?` | Extra data to pass to the entity event. Can be null if not needed. |
+| 参数           | 类型                    | 描述                                              |
+| -------------- | ----------------------- | ------------------------------------------------- |
+| `serializable` | `TSerializable`         | 要为其创建事件的实体。                            |
+| `data`         | `NetEntityEvent.IData?` | 传递给实体事件的额外数据。如果不需要可以为 null。 |
 
 **示例**
 
@@ -152,16 +152,16 @@ void CreateVanillaEntityEvent<TSerializable>(
     NetEntityEvent.IData? data) where TSerializable : INetSerializable
 ```
 
-Creates a network event using the vanilla entity write and read methods. Useful for example if you are editing a state of a vanilla entity that doesn't automatically create entity events.
+使用原版实体的写入和读取方法创建网络事件。例如，当你修改原版实体的某个不会自动创建实体事件的状态时，这会很有用。
 
-| 类型参数        | 描述                                         |
-| --------------- | -------------------------------------------- |
-| `TSerializable` | Entity type implementing `INetSerializable`. |
+| 类型参数        | 描述                                 |
+| --------------- | ------------------------------------ |
+| `TSerializable` | 实现 `INetSerializable` 的实体类型。 |
 
-| 参数           | 类型                    | 描述                                                               |
-| -------------- | ----------------------- | ------------------------------------------------------------------ |
-| `serializable` | `TSerializable`         | Entity to create the event for.                                    |
-| `data`         | `NetEntityEvent.IData?` | Extra data to pass to the entity event. Can be null if not needed. |
+| 参数           | 类型                    | 描述                                              |
+| -------------- | ----------------------- | ------------------------------------------------- |
+| `serializable` | `TSerializable`         | 要为其创建事件的实体。                            |
+| `data`         | `NetEntityEvent.IData?` | 传递给实体事件的额外数据。如果不需要可以为 null。 |
 
 ### RegisterCustomEntityEventHandler
 
@@ -170,19 +170,19 @@ void RegisterCustomEntityEventHandler<TEntity>(
     ICustomSerializable<TEntity> handler) where TEntity : IClientSerializable, IServerSerializable
 ```
 
-Registers ClientWrite, ClientRead, ServerWrite and ServerRead entity event handlers for a specific entity.
+为特定实体注册 ClientWrite、ClientRead、ServerWrite 和 ServerRead 实体事件处理程序。
 
-| 类型参数  | 描述                                                                        |
-| --------- | --------------------------------------------------------------------------- |
-| `TEntity` | Entity that registers both `IClientSerializable` and `IServerSerializable`. |
+| 类型参数  | 描述                                                             |
+| --------- | ---------------------------------------------------------------- |
+| `TEntity` | 同时注册 `IClientSerializable` 和 `IServerSerializable` 的实体。 |
 
-| 参数      | 类型                           | 描述                                                                             |
-| --------- | ------------------------------ | -------------------------------------------------------------------------------- |
-| `handler` | `ICustomSerializable<TEntity>` | Instance of a custom entity event handler implementing `ICustomSerializable<T>`. |
+| 参数      | 类型                           | 描述                                                         |
+| --------- | ------------------------------ | ------------------------------------------------------------ |
+| `handler` | `ICustomSerializable<TEntity>` | 实现 `ICustomSerializable<T>` 的自定义实体事件处理程序实例。 |
 
 **示例**
 
-Client project:
+客户端项目：
 
 ```csharp
 public class CustomItemHandler : ICustomSerializable<Item>
@@ -201,7 +201,7 @@ public class CustomItemHandler : ICustomSerializable<Item>
 }
 ```
 
-Server project:
+服务端项目：
 
 ```csharp
 public class CustomItemHandler : ICustomSerializable<Item>
@@ -220,7 +220,7 @@ public class CustomItemHandler : ICustomSerializable<Item>
 }
 ```
 
-Register the handler in shared project:
+在共享项目中注册该处理程序：
 
 ```csharp
 GameNetwork.RegisterCustomEntityEventHandler<Item>(new CustomItemHandler());
@@ -235,19 +235,19 @@ void RegisterEntityClientWrite<TSerializable>(
 
 *仅在客户端可用。*
 
-Registers a client side event write handler for an entity.
+为实体注册客户端侧的事件写入处理程序。
 
-| 类型参数        | 描述                                                                               |
-| --------------- | ---------------------------------------------------------------------------------- |
-| `TSerializable` | Entity type implementing `IClientSerializable` we are registering the handler for. |
+| 类型参数        | 描述                                                                |
+| --------------- | ------------------------------------------------------------------- |
+| `TSerializable` | 我们正在为其注册处理程序的、实现 `IClientSerializable` 的实体类型。 |
 
-| 参数      | 类型                                            | 描述                                                        |
-| --------- | ----------------------------------------------- | ----------------------------------------------------------- |
-| `handler` | `EntityEventClientWriteDelegate<TSerializable>` | Method or delegate to call when an entity event is created. |
+| 参数      | 类型                                            | 描述                             |
+| --------- | ----------------------------------------------- | -------------------------------- |
+| `handler` | `EntityEventClientWriteDelegate<TSerializable>` | 创建实体事件时调用的方法或委托。 |
 
 **备注**
 
-The server must have corresponding ServerRead handler registered for the entity.
+服务端必须为该实体注册对应的 ServerRead 处理程序。
 
 **示例**
 
@@ -282,19 +282,19 @@ void RegisterEntityClientRead<TSerializable>(
 
 *仅在客户端可用。*
 
-Registers a client side event read handler for an entity.
+为实体注册客户端侧的事件读取处理程序。
 
-| 类型参数        | 描述                                                                               |
-| --------------- | ---------------------------------------------------------------------------------- |
-| `TSerializable` | Entity type implementing `IServerSerializable` we are registering the handler for. |
+| 类型参数        | 描述                                                                |
+| --------------- | ------------------------------------------------------------------- |
+| `TSerializable` | 我们正在为其注册处理程序的、实现 `IServerSerializable` 的实体类型。 |
 
-| 参数      | 类型                                           | 描述                                                         |
-| --------- | ---------------------------------------------- | ------------------------------------------------------------ |
-| `handler` | `EntityEventClientReadDelegate<TSerializable>` | Method or delegate to call when an entity event is received. |
+| 参数      | 类型                                           | 描述                             |
+| --------- | ---------------------------------------------- | -------------------------------- |
+| `handler` | `EntityEventClientReadDelegate<TSerializable>` | 收到实体事件时调用的方法或委托。 |
 
 **备注**
 
-The server should have corresponding ServerWrite handler registered for the entity.
+服务端应为该实体注册对应的 ServerWrite 处理程序。
 
 **示例**
 
@@ -330,21 +330,21 @@ void RegisterHandler<TEnum, TData>(
 
 *仅在客户端可用。*
 
-Manually register a client side handler for a specific network header.
+手动为特定网络标头注册客户端侧处理程序。
 
-| 类型参数 | 描述                                                                                    |
-| -------- | --------------------------------------------------------------------------------------- |
-| `TData`  | Struct implementing `INetSerializableStruct` to be deserialized from the received data. |
-| `TEnum`  | Enum type registered via [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders).    |
+| 类型参数 | 描述                                                                             |
+| -------- | -------------------------------------------------------------------------------- |
+| `TData`  | 从接收到的数据中反序列化的、实现 `INetSerializableStruct` 的结构。               |
+| `TEnum`  | 通过 [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders) 注册的枚举类型。 |
 
-| 参数      | 类型                                  | 描述                                                    |
-| --------- | ------------------------------------- | ------------------------------------------------------- |
-| `header`  | `TEnum`                               | Header to register the handler for.                     |
-| `handler` | `ClientNetworkHandlerDelegate<TData>` | Method or delegate to call when the header is received. |
+| 参数      | 类型                                  | 描述                           |
+| --------- | ------------------------------------- | ------------------------------ |
+| `header`  | `TEnum`                               | 要为其注册处理程序的标头。     |
+| `handler` | `ClientNetworkHandlerDelegate<TData>` | 收到该标头时调用的方法或委托。 |
 
-| 异常                        | 条件                                                                                 |
-| --------------------------- | ------------------------------------------------------------------------------------ |
-| `InvalidOperationException` | A handler for the header is already registered or the enum header is not registered. |
+| 异常                        | 条件                                           |
+| --------------------------- | ---------------------------------------------- |
+| `InvalidOperationException` | 该标头的处理程序已注册，或者该枚举标头未注册。 |
 
 **示例**
 
@@ -376,25 +376,25 @@ void Send<TEnum, TData>(TEnum header, TData data) where TEnum : Enum where TData
 
 *仅在客户端可用。*
 
-Sends data to the server.
+向服务端发送数据。
 
-| 类型参数 | 描述                                                                                 |
-| -------- | ------------------------------------------------------------------------------------ |
-| `TData`  | Struct implementing `INetSerializableStruct` to be serialized and sent.              |
-| `TEnum`  | Enum type registered via [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders). |
+| 类型参数 | 描述                                                                             |
+| -------- | -------------------------------------------------------------------------------- |
+| `TData`  | 要序列化并发送的、实现 `INetSerializableStruct` 的结构。                         |
+| `TEnum`  | 通过 [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders) 注册的枚举类型。 |
 
-| 参数     | 类型    | 描述                                 |
-| -------- | ------- | ------------------------------------ |
-| `header` | `TEnum` | Network header to identify the data. |
-| `data`   | `TData` | Data to send.                        |
+| 参数     | 类型    | 描述                     |
+| -------- | ------- | ------------------------ |
+| `header` | `TEnum` | 用于标识数据的网络标头。 |
+| `data`   | `TData` | 要发送的数据。           |
 
-| 异常                        | 条件                                                                                                |
-| --------------------------- | --------------------------------------------------------------------------------------------------- |
-| `InvalidOperationException` | Given enum header is not registered via [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders). |
+| 异常                        | 条件                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `InvalidOperationException` | 给定的枚举标头未通过 [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders) 注册。 |
 
 **备注**
 
-The server needs to have a handler registered for the enum header to receive the data.
+服务端需要为该枚举标头注册处理程序才能接收数据。
 
 **示例**
 
@@ -416,19 +416,19 @@ void RegisterEntityServerWrite<TSerializable>(
 
 *仅在服务端可用。*
 
-Registers a server side event write handler for an entity.
+为实体注册服务端侧的事件写入处理程序。
 
-| 类型参数        | 描述                                                                               |
-| --------------- | ---------------------------------------------------------------------------------- |
-| `TSerializable` | Entity type implementing `IServerSerializable` we are registering the handler for. |
+| 类型参数        | 描述                                                                |
+| --------------- | ------------------------------------------------------------------- |
+| `TSerializable` | 我们正在为其注册处理程序的、实现 `IServerSerializable` 的实体类型。 |
 
-| 参数      | 类型                                            | 描述                                                        |
-| --------- | ----------------------------------------------- | ----------------------------------------------------------- |
-| `handler` | `EntityEventServerWriteDelegate<TSerializable>` | Method or delegate to call when an entity event is created. |
+| 参数      | 类型                                            | 描述                             |
+| --------- | ----------------------------------------------- | -------------------------------- |
+| `handler` | `EntityEventServerWriteDelegate<TSerializable>` | 创建实体事件时调用的方法或委托。 |
 
 **备注**
 
-The client must have corresponding ClientRead handler registered for the entity.
+客户端必须为该实体注册对应的 ClientRead 处理程序。
 
 **示例**
 
@@ -463,19 +463,19 @@ void RegisterEntityServerRead<TSerializable>(
 
 *仅在服务端可用。*
 
-Registers a server side event read handler for an entity.
+为实体注册服务端侧的事件读取处理程序。
 
-| 类型参数        | 描述                                                                               |
-| --------------- | ---------------------------------------------------------------------------------- |
-| `TSerializable` | Entity type implementing `IClientSerializable` we are registering the handler for. |
+| 类型参数        | 描述                                                                |
+| --------------- | ------------------------------------------------------------------- |
+| `TSerializable` | 我们正在为其注册处理程序的、实现 `IClientSerializable` 的实体类型。 |
 
-| 参数      | 类型                                           | 描述                                                         |
-| --------- | ---------------------------------------------- | ------------------------------------------------------------ |
-| `handler` | `EntityEventServerReadDelegate<TSerializable>` | Method or delegate to call when an entity event is received. |
+| 参数      | 类型                                           | 描述                             |
+| --------- | ---------------------------------------------- | -------------------------------- |
+| `handler` | `EntityEventServerReadDelegate<TSerializable>` | 收到实体事件时调用的方法或委托。 |
 
 **备注**
 
-The client should have corresponding ClientWrite handler registered for the entity.
+客户端应为该实体注册对应的 ClientWrite 处理程序。
 
 **示例**
 
@@ -513,21 +513,21 @@ void RegisterHandler<TEnum, TData>(
 
 *仅在服务端可用。*
 
-Manually register a server side handler for a specific network header.
+手动为特定网络标头注册服务端侧处理程序。
 
-| 类型参数 | 描述                                                                                    |
-| -------- | --------------------------------------------------------------------------------------- |
-| `TData`  | Struct implementing `INetSerializableStruct` to be deserialized from the received data. |
-| `TEnum`  | Enum type registered via [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders).    |
+| 类型参数 | 描述                                                                             |
+| -------- | -------------------------------------------------------------------------------- |
+| `TData`  | 从接收到的数据中反序列化的、实现 `INetSerializableStruct` 的结构。               |
+| `TEnum`  | 通过 [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders) 注册的枚举类型。 |
 
-| 参数      | 类型                                  | 描述                                                    |
-| --------- | ------------------------------------- | ------------------------------------------------------- |
-| `header`  | `TEnum`                               | Header to register the handler for.                     |
-| `handler` | `ServerNetworkHandlerDelegate<TData>` | Method or delegate to call when the header is received. |
+| 参数      | 类型                                  | 描述                           |
+| --------- | ------------------------------------- | ------------------------------ |
+| `header`  | `TEnum`                               | 要为其注册处理程序的标头。     |
+| `handler` | `ServerNetworkHandlerDelegate<TData>` | 收到该标头时调用的方法或委托。 |
 
-| 异常                        | 条件                                                                                 |
-| --------------------------- | ------------------------------------------------------------------------------------ |
-| `InvalidOperationException` | A handler for the header is already registered or the enum header is not registered. |
+| 异常                        | 条件                                           |
+| --------------------------- | ---------------------------------------------- |
+| `InvalidOperationException` | 该标头的处理程序已注册，或者该枚举标头未注册。 |
 
 **示例**
 
@@ -559,25 +559,25 @@ void Broadcast<TEnum, TData>(TEnum header, TData data) where TEnum : Enum where 
 
 *仅在服务端可用。*
 
-Sends data to all connected clients.
+向所有已连接的客户端发送数据。
 
-| 类型参数 | 描述                                                                                 |
-| -------- | ------------------------------------------------------------------------------------ |
-| `TEnum`  | Enum type registered via [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders). |
-| `TData`  | Struct implementing `INetSerializableStruct` to be serialized and sent.              |
+| 类型参数 | 描述                                                                             |
+| -------- | -------------------------------------------------------------------------------- |
+| `TEnum`  | 通过 [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders) 注册的枚举类型。 |
+| `TData`  | 要序列化并发送的、实现 `INetSerializableStruct` 的结构。                         |
 
-| 参数     | 类型    | 描述                                 |
-| -------- | ------- | ------------------------------------ |
-| `header` | `TEnum` | Network header to identify the data. |
-| `data`   | `TData` | Data to send.                        |
+| 参数     | 类型    | 描述                     |
+| -------- | ------- | ------------------------ |
+| `header` | `TEnum` | 用于标识数据的网络标头。 |
+| `data`   | `TData` | 要发送的数据。           |
 
-| 异常                        | 条件                                                                                                |
-| --------------------------- | --------------------------------------------------------------------------------------------------- |
-| `InvalidOperationException` | Given enum header is not registered via [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders). |
+| 异常                        | 条件                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `InvalidOperationException` | 给定的枚举标头未通过 [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders) 注册。 |
 
 **备注**
 
-The client needs to have a handler registered for the enum header to receive the data.
+客户端需要为该枚举标头注册处理程序才能接收数据。
 
 **示例**
 
@@ -601,26 +601,26 @@ void SendToClient<TEnum, TData>(
 
 *仅在服务端可用。*
 
-Sends data to a specific client.
+向特定客户端发送数据。
 
-| 类型参数 | 描述                                                                                 |
-| -------- | ------------------------------------------------------------------------------------ |
-| `TEnum`  | Enum type registered via [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders). |
-| `TData`  | Struct implementing `INetSerializableStruct` to be serialized and sent.              |
+| 类型参数 | 描述                                                                             |
+| -------- | -------------------------------------------------------------------------------- |
+| `TEnum`  | 通过 [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders) 注册的枚举类型。 |
+| `TData`  | 要序列化并发送的、实现 `INetSerializableStruct` 的结构。                         |
 
-| 参数     | 类型     | 描述                                 |
-| -------- | -------- | ------------------------------------ |
-| `client` | `Client` | Client to send the data to.          |
-| `header` | `TEnum`  | Network header to identify the data. |
-| `data`   | `TData`  | Data to send.                        |
+| 参数     | 类型     | 描述                     |
+| -------- | -------- | ------------------------ |
+| `client` | `Client` | 要发送数据的客户端。     |
+| `header` | `TEnum`  | 用于标识数据的网络标头。 |
+| `data`   | `TData`  | 要发送的数据。           |
 
-| 异常                        | 条件                                                                                                |
-| --------------------------- | --------------------------------------------------------------------------------------------------- |
-| `InvalidOperationException` | Given enum header is not registered via [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders). |
+| 异常                        | 条件                                                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `InvalidOperationException` | 给定的枚举标头未通过 [`RegisterNetworkHeaders<TEnum>`](#registernetworkheaders) 注册。 |
 
 **备注**
 
-The client needs to have a handler registered for the enum header to receive the data.
+客户端需要为该枚举标头注册处理程序才能接收数据。
 
 **示例**
 
@@ -632,7 +632,7 @@ public readonly record struct MyRequest(int Foo) : INetSerializableStruct;
 public readonly record struct MyResponse(int Bar) : INetSerializableStruct;
 ```
 
-Respond to client in a network handler:
+在网络处理程序中响应客户端：
 
 ```csharp
 GameNetwork.RegisterHandler(MyNetworkHeaders.ExampleHeader1, (MyRequest request, Client client) =>
@@ -650,11 +650,11 @@ GameNetwork.RegisterHandler(MyNetworkHeaders.ExampleHeader1, (MyRequest request,
 public delegate void ClientNetworkHandlerDelegate<in T>(T data) where T : INetSerializableStruct
 ```
 
-Delegate for client side network handlers.
+客户端侧网络处理程序的委托。
 
-| 参数   | 类型 | 描述                           |
-| ------ | ---- | ------------------------------ |
-| `data` | `T`  | Data received from the server. |
+| 参数   | 类型 | 描述                   |
+| ------ | ---- | ---------------------- |
+| `data` | `T`  | 从服务端接收到的数据。 |
 
 ### ServerNetworkHandlerDelegate
 
@@ -664,12 +664,12 @@ public delegate void ServerNetworkHandlerDelegate<in T>(
     Client client) where T : INetSerializableStruct
 ```
 
-Delegate for server side network handlers.
+服务端侧网络处理程序的委托。
 
-| 参数     | 类型     | 描述                           |
-| -------- | -------- | ------------------------------ |
-| `data`   | `T`      | Data received from the client. |
-| `client` | `Client` | Client that sent the data.     |
+| 参数     | 类型     | 描述                   |
+| -------- | -------- | ---------------------- |
+| `data`   | `T`      | 从客户端接收到的数据。 |
+| `client` | `Client` | 发送数据的客户端。     |
 
 ### EntityEventClientReadDelegate
 
@@ -714,7 +714,7 @@ public delegate void EntityEventServerWriteDelegate<in TNetSerializable>(
 public interface ICustomSerializable<in T> where T : IClientSerializable, IServerSerializable
 ```
 
-Interface for implementing bidirectional serialization for entities to be registered via [`IGameNetwork.RegisterCustomEntityEventHandler<TSerializable>`](IGameNetwork.md#registercustomentityeventhandler).
+用于为实体实现双向序列化的接口，可通过 [`IGameNetwork.RegisterCustomEntityEventHandler<TSerializable>`](IGameNetwork.md#registercustomentityeventhandler) 注册。
 
 #### ClientWrite
 
@@ -754,7 +754,7 @@ void ServerRead(T entity, IReadMessage msg, Client client)
 public class NetworkHandlerAttribute<T>
 ```
 
-Attribute to assign a header to a network handler method.
+用于为网络处理程序方法分配标头的特性。
 
 **示例**
 

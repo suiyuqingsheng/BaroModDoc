@@ -5,14 +5,14 @@ title: "SetEventStateAction"
 
 # SetEventStateAction
 
-Sets the state of the event.
+设置事件的状态。
 
 ## 属性 {#attributes}
 
-| 属性      | 类型                | 默认值    | 描述                                                             |
-| --------- | ------------------- | --------- | ---------------------------------------------------------------- |
-| State     | ScriptedEvent.State | Completed | The state to set the event to (Incomplete, Completed or Failed). |
-| TargetTag | Identifier          | ""        | Tag of the character(s) who should see the event update.         |
+| 属性      | 类型                | 默认值    | 描述                                                      |
+| --------- | ------------------- | --------- | --------------------------------------------------------- |
+| State     | ScriptedEvent.State | Completed | 要将事件设置成的状态（Incomplete、Completed 或 Failed）。 |
+| TargetTag | Identifier          | ""        | 应看到事件更新的角色的标签。                              |
 
 
 

@@ -1,0 +1,5 @@
+{
+  "strings": {
+    "When enabled, the component continuously outputs \"1\" when it's not receiving a signal.": "启用后，当组件未收到信号时，会持续输出 \"1\"。"
+  }
+}

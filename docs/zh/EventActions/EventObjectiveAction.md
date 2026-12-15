@@ -5,23 +5,23 @@ title: "EventObjectiveAction"
 
 # EventObjectiveAction
 
-Displays an objective in the top\-right corner of the screen, or modifies an existing objective in some way.
+在屏幕右上角显示一个目标，或以某种方式修改现有目标。
 
 ## 属性 {#attributes}
 
-| 属性              | 类型              | 默认值 | 描述                                                                                                                                                   |
-| ----------------- | ----------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 类型              | SegmentActionType | Add    | Should the action add a new objective, or do something to an existing objective?                                                                       |
-| Identifier        | Identifier        | ""     | Arbitrary identifier given to the objective. Can be used to complete/remove/fail the objective later. Also used to fetch the text from the text files. |
-| ObjectiveTag      | Identifier        | ""     | Legacy support. Tag of the text to display as an objective in info box segments.                                                                       |
-| CanBeCompleted    | bool              | true   | Legacy support. Is this objective possible to complete if it's used in an info box segment.                                                            |
-| ParentObjectiveId | Identifier        | ""     | Identifier of a parent objective. If set, this objective is displayed as a subobjective under the parent objective.                                    |
-| AutoPlayVideo     | bool              | false  | Legacy support. Should the video defined by VideoFile play automatically, or wait for the user to play it.                                             |
-| TextTag           | Identifier        | ""     | Legacy support. Tag of the main text to display in info box segments.                                                                                  |
-| VideoFile         | string            | ""     | Legacy support. Path of a video file to display in info box segments.                                                                                  |
-| Width             | int               | 450    | Legacy support. Width of the info box segment.                                                                                                         |
-| Height            | int               | 80     | Legacy support. Height of the info box segment.                                                                                                        |
-| TargetTag         | Identifier        | ""     | Tag of the character(s) to show the objective to.                                                                                                      |
+| 属性              | 类型              | 默认值 | 描述                                                                                     |
+| ----------------- | ----------------- | ------ | ---------------------------------------------------------------------------------------- |
+| 类型              | SegmentActionType | Add    | 该动作是添加新目标，还是对现有目标执行某些操作？                                         |
+| Identifier        | Identifier        | ""     | 分配给该目标的任意标识符。后续可用于完成/移除/使该目标失败。还用于从文本文件中获取文本。 |
+| ObjectiveTag      | Identifier        | ""     | 旧版兼容支持。在信息框片段中作为目标显示的文本的标签。                                   |
+| CanBeCompleted    | bool              | true   | 旧版兼容支持。如果该目标用于信息框片段，它是否可以被完成。                               |
+| ParentObjectiveId | Identifier        | ""     | 父目标的标识符。如果设置，此目标将作为子目标显示在父目标之下。                           |
+| AutoPlayVideo     | bool              | false  | 旧版兼容支持。由 VideoFile 定义的视频应自动播放，还是等待用户手动播放。                  |
+| TextTag           | Identifier        | ""     | 旧版兼容支持。在信息框片段中显示的主文本的标签。                                         |
+| VideoFile         | string            | ""     | 旧版兼容支持。在信息框片段中显示的视频文件路径。                                         |
+| Width             | int               | 450    | 旧版兼容支持。信息框片段的宽度。                                                         |
+| Height            | int               | 80     | 旧版兼容支持。信息框片段的高度。                                                         |
+| TargetTag         | Identifier        | ""     | 要向其显示目标的角色的标签。                                                             |
 
 
 

@@ -5,15 +5,15 @@ title: "TutorialIconAction"
 
 # TutorialIconAction
 
-Displays a tutorial icon next to a specific target.
+在特定目标旁边显示教程图标。
 
 ## 属性 {#attributes}
 
-| 属性      | 类型       | 默认值 | 描述                                                                                                                                                                                                                                                             |
-| --------- | ---------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 类型      | ActionType | Add    | What to do with the icon. Add = add an icon, Remove = remove the icon that has the specific target and style, RemoveTarget = remove all icons assigned to the specific target, RemoveIcon = remove all icons with the specific style, Remove = remove all icons. |
-| TargetTag | Identifier | ""     | Tag of the target to assign the icon to.                                                                                                                                                                                                                         |
-| IconStyle | Identifier | ""     | Style of the icon.                                                                                                                                                                                                                                               |
+| 属性      | 类型       | 默认值 | 描述                                                                                                                                                                                           |
+| --------- | ---------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 类型      | ActionType | Add    | 要对图标执行的操作。Add = 添加图标，Remove = 移除具有该特定目标和样式的图标，RemoveTarget = 移除分配给该特定目标的所有图标，RemoveIcon = 移除具有该特定样式的所有图标，Remove = 移除所有图标。 |
+| TargetTag | Identifier | ""     | 要为其分配图标的目标的标签。                                                                                                                                                                   |
+| IconStyle | Identifier | ""     | 图标的样式。                                                                                                                                                                                   |
 
 
 

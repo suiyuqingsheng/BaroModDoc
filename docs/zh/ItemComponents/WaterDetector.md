@@ -8,11 +8,11 @@ title: "WaterDetector"
 
 ## 属性 {#attributes}
 
-| 属性            | 类型   | 默认值 | 描述                                                                                                                 |
-| --------------- | ------ | ------ | -------------------------------------------------------------------------------------------------------------------- |
-| MaxOutputLength | int    | 200    | The maximum length of the output strings. Warning: Large values can lead to large memory usage or networking issues. |
-| Output          | string | "1"    | The signal the item sends out when it's underwater.                                                                  |
-| FalseOutput     | string | "0"    | The signal the item sends out when it's not underwater.                                                              |
+| 属性            | 类型   | 默认值 | 描述                                                                 |
+| --------------- | ------ | ------ | -------------------------------------------------------------------- |
+| MaxOutputLength | int    | 200    | 输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络问题。 |
+| Output          | string | "1"    | 物品在水下时发出的信号。                                             |
+| FalseOutput     | string | "0"    | 物品不在水下时发出的信号。                                           |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

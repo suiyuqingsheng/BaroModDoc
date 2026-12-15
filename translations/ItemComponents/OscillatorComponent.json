@@ -1,0 +1,6 @@
+{
+  "strings": {
+    "What kind of a signal the item outputs. Pulse: periodically sends out a signal of 1. Sawtooth: sends out a periodic wave that increases linearly from 0 to 1. Sine: sends out a sine wave oscillating between -1 and 1. Square: sends out a signal that alternates between 0 and 1. Triangle: sends out a wave that alternates between increasing linearly from -1 to 1 and decreasing from 1 to -1.": "物品输出何种信号。Pulse：周期性发送值为 1 的信号。Sawtooth：发送从 0 线性增加到 1 的周期波。Sine：发送在 -1 和 1 之间振荡的正弦波。Square：发送在 0 和 1 之间交替的信号。Triangle：发送在线性增加（从 -1 到 1）与线性减少（从 1 到 -1）之间交替的波。",
+    "How fast the signal oscillates, or how fast the pulses are sent (in Hz).": "信号振荡的速度，或脉冲发送的频率（以 Hz 为单位）。"
+  }
+}

@@ -5,15 +5,15 @@ title: "AddScoreAction"
 
 # AddScoreAction
 
-Modifies the win score of a team in the PvP mode.
+修改 PvP 模式中某个队伍的胜利分数。
 
 ## 属性 {#attributes}
 
-| 属性      | 类型              | 默认值 | 描述                                                                 |
-| --------- | ----------------- | ------ | -------------------------------------------------------------------- |
-| TargetTag | Identifier        | ""     | Tag of a target (character) whose team the score should be given to. |
-| Team      | CharacterTeamType | None   | Which team's score to add to? Ignored if TargetTag is set.           |
-| Amount    | int               | 1      | How much to add to the score? Can also be negative.                  |
+| 属性      | 类型              | 默认值 | 描述                                                  |
+| --------- | ----------------- | ------ | ----------------------------------------------------- |
+| TargetTag | Identifier        | ""     | 目标（角色）的标签，分数将给予其所在的队伍。          |
+| Team      | CharacterTeamType | None   | 要增加到哪个队伍的分数？如果设置了 TargetTag 则忽略。 |
+| Amount    | int               | 1      | 分数要增加多少？也可以为负数。                        |
 
 
 

@@ -9,15 +9,15 @@ title: "IStatusEffectService"
 public interface IStatusEffectService : IPluginService
 ```
 
-Allows plugins to register custom status effect actions.
+允许插件注册自定义状态效果动作。
 
 ## 备注 {#remarks}
 
-Naming conflicts are not deterministic. Avoid using common names for your status effect actions. When possible, use unique prefixes to reduce the risk of colliding with action names from other plugins.
+命名冲突的结果并不确定。避免为状态效果动作使用常见名称。尽可能使用唯一前缀，以降低与其他插件的动作名称冲突的风险。
 
 ## 示例 {#example}
 
-You can create new status effect actions by implementing the interface [`IStatusEffectAction`](IStatusEffectService.md#istatuseffectaction):
+可以通过实现接口 [`IStatusEffectAction`](IStatusEffectService.md#istatuseffectaction) 创建新的状态效果动作：
 
 ```csharp
 public class FooAction : IStatusEffectAction
@@ -39,13 +39,13 @@ public class FooAction : IStatusEffectAction
 }
 ```
 
-And to register the type, you can use the built-in factory implementation [`StatusEffectActionFactory`](#statuseffectactionfactory):
+要注册该类型，可以使用内置的工厂实现 [`StatusEffectActionFactory`](#statuseffectactionfactory)：
 
 ```csharp
 StatusEffectService.RegisterAction(new StatusEffectActionFactory("Foo", (StatusEffect statusEffect, XElement element) => new FooAction(statusEffect, element)));
 ```
 
-Now you can use your new custom action in status effects:
+现在可以在状态效果中使用新的自定义动作：
 
 ```xml
 <StatusEffect ...>
@@ -55,9 +55,9 @@ Now you can use your new custom action in status effects:
 
 ## 成员 {#members}
 
-| Member                                | 描述                                                                                        |
-| ------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [`RegisterAction()`](#registeraction) | Registers a new status effect action factory that is used to create a status effect action. |
+| Member                                | 描述                                                 |
+| ------------------------------------- | ---------------------------------------------------- |
+| [`RegisterAction()`](#registeraction) | 注册一个新的状态效果动作工厂，用于创建状态效果动作。 |
 
 ## 方法 {#methods}
 
@@ -67,7 +67,7 @@ Now you can use your new custom action in status effects:
 void RegisterAction(IStatusEffectActionFactory actionFactory)
 ```
 
-Registers a new status effect action factory that is used to create a status effect action.
+注册一个新的状态效果动作工厂，用于创建状态效果动作。
 
 ## 相关类型 {#related-types}
 
@@ -93,7 +93,7 @@ public interface IStatusEffectAction
 void Apply(StatusEffectParams effectParams)
 ```
 
-Called when a status effect with this action activates.
+当带有此动作的状态效果激活时调用。
 
 ### IStatusEffectActionFactory
 

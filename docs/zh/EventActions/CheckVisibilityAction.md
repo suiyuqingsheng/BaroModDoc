@@ -5,20 +5,20 @@ title: "CheckVisibilityAction"
 
 # CheckVisibilityAction
 
-Check whether a specific entity is visible from the perspective of another entity.
+检查特定实体从另一个实体的视角来看是否可见。
 
 ## 属性 {#attributes}
 
-| 属性              | 类型       | 默认值 | 描述                                                                                   |
-| ----------------- | ---------- | ------ | -------------------------------------------------------------------------------------- |
-| EntityTag         | Identifier | ""     | Tag of the entity to do the visibility check from.                                     |
-| ExcludedEntityTag | Identifier | ""     | Entities that also have this tag are excluded.                                         |
-| TargetTag         | Identifier | ""     | Tag of the entity to do the visibility check to.                                       |
-| CheckFacing       | bool       | false  | Does the entity need to be facing the target? Only valid if the entity is a character. |
-| MaxDistance       | float      | 1000   | Maximum distance between the targets.                                                  |
-| ApplyTagToEntity  | Identifier | ""     | Tag to apply to the entity who saw the target when the check succeeds.                 |
-| ApplyTagToTarget  | Identifier | ""     | Tag to apply to the entity that was seen when the check succeeds.                      |
-| AllowSameEntity   | bool       | true   | If both the seeing entity and the target are the same, does it count as success?       |
+| 属性              | 类型       | 默认值 | 描述                                         |
+| ----------------- | ---------- | ------ | -------------------------------------------- |
+| EntityTag         | Identifier | ""     | 作为可见性检查起点的实体的标签。             |
+| ExcludedEntityTag | Identifier | ""     | 同时带有此标签的实体将被排除。               |
+| TargetTag         | Identifier | ""     | 作为可见性检查目标的实体的标签。             |
+| CheckFacing       | bool       | false  | 实体是否需要面向目标？仅当实体是角色时有效。 |
+| MaxDistance       | float      | 1000   | 目标之间的最大距离。                         |
+| ApplyTagToEntity  | Identifier | ""     | 检查成功时，应用于看到目标的实体的标签。     |
+| ApplyTagToTarget  | Identifier | ""     | 检查成功时，应用于被看到的实体的标签。       |
+| AllowSameEntity   | bool       | true   | 如果观察实体与目标为同一个，是否算作成功？   |
 
 
 

@@ -8,10 +8,10 @@ title: "ButtonTerminal"
 
 ## 属性 {#attributes}
 
-| 属性            | 类型     | 默认值 | 描述                                                                                                                                   |
-| --------------- | -------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Signals         | string[] | -      | Signals sent when the corresponding buttons are pressed.                                                                               |
-| ActivatingItems | string   | ""     | Identifiers or tags of items that, when contained, allow the terminal buttons to be used. Multiple ones should be separated by commas. |
+| 属性            | 类型     | 默认值 | 描述                                                                         |
+| --------------- | -------- | ------ | ---------------------------------------------------------------------------- |
+| Signals         | string[] | -      | 按下对应按钮时发送的信号。                                                   |
+| ActivatingItems | string   | ""     | 物品的标识符或标签，当包含这些物品时，允许使用终端按钮。多个应使用逗号分隔。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

@@ -1,0 +1,13 @@
+{
+  "strings": {
+    "Waits for some item\\(s\\) to be used before continuing the execution of the event.": "等待某个物品被使用后，再继续执行事件。",
+    "Tag of the item that must be used. Note that the item needs to have been tagged by the event - this does not refer to the tags that can be set per-item in the sub editor.": "必须被使用的物品的标签。注意，该物品需要由事件打上标签——这并非指可在潜艇编辑器中为单个物品设置的标签。",
+    "Tag of the character that must use the item. If there's multiple matching characters, it's enough if any of them use the item. If empty, it doesn't matter who uses the item.": "必须使用该物品的角色的标签。如果存在多个匹配的角色，只要其中任意一个使用了该物品即可。如果为空，则谁使用该物品都无所谓。",
+    "Name of the ItemComponent that the character must use. If empty, the character attempts to use all of them.": "角色必须使用的 ItemComponent 的名称。如果为空，角色会尝试使用所有组件。",
+    "Optional tag to apply to the target item when it's used.": "可选，物品被使用时应用于目标物品的标签。",
+    "Optional tag to apply to the user when the target item is used.": "可选，目标物品被使用时应用于使用者的标签。",
+    "Optional tag to apply to the hull the target item is inside when the item is used.": "可选，物品被使用时应用于目标物品所在船体的标签。",
+    "Optional tag to apply to the hull the target item is inside, and all the hulls it's linked to, when the item is used.": "可选，物品被使用时应用于目标物品所在船体及其连接的所有船体的标签。",
+    "How many times does the item need to be used. Defaults to 1.": "物品需要被使用的次数。默认为 1。"
+  }
+}

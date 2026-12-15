@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "The maximum length of the output strings. Warning: Large values can lead to large memory usage or networking issues.": "输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络问题。",
+    "The signal the item sends out when it's underwater.": "物品在水下时发出的信号。",
+    "The signal the item sends out when it's not underwater.": "物品不在水下时发出的信号。"
+  }
+}

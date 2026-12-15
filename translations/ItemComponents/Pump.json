@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "How fast the item is currently pumping water (-100 = full speed out, 100 = full speed in). Intended to be used by StatusEffect conditionals (setting this value in XML has no effect).": "物品当前抽水的速度（-100 = 全速抽出，100 = 全速注入）。专供 StatusEffect 条件判断使用（在 XML 中设置该值无效）。",
+    "How fast the item pumps water in/out when operating at 100%.": "物品以 100% 运行时的进水/出水速度。",
+    "If true, the pump is unable to pump water.": "若为 true，水泵无法抽水。"
+  }
+}

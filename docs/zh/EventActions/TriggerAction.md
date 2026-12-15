@@ -5,25 +5,25 @@ title: "TriggerAction"
 
 # TriggerAction
 
-Waits for a player to trigger the action before continuing. Triggering can mean entering a specific trigger area, or interacting with a specific entity.
+等待玩家触发该动作后再继续。触发可以指进入特定的触发区域，或与特定实体进行交互。
 
 ## 属性 {#attributes}
 
-| 属性                         | 类型        | 默认值 | 描述                                                                                                 |
-| ---------------------------- | ----------- | ------ | ---------------------------------------------------------------------------------------------------- |
-| Target1Tag                   | Identifier  | ""     | Tag of the first entity that will be used for trigger checks.                                        |
-| Target2Tag                   | Identifier  | ""     | Tag of the second entity that will be used for trigger checks.                                       |
-| TargetModuleType             | Identifier  | ""     | If set, the first target has to be within an outpost module of this type.                            |
-| ApplyToTarget1               | Identifier  | ""     | Tag to apply to the first entity when the trigger check succeeds.                                    |
-| ApplyToTarget2               | Identifier  | ""     | Tag to apply to the second entity when the trigger check succeeds.                                   |
-| 类型                         | TriggerType | Inside | Determines if the targets must be inside or outside of the radius.                                   |
-| Radius                       | float       | 0      | Range to activate the trigger.                                                                       |
-| DisableInCombat              | bool        | true   | If true, characters who are being targeted by some enemy cannot trigger the action.                  |
-| DisableIfTargetIncapacitated | bool        | true   | If true, dead/unconscious characters cannot trigger the action.                                      |
-| WaitForInteraction           | bool        | false  | If true, one target must interact with the other to trigger the action.                              |
-| AllowMultipleTargets         | bool        | false  | If true, the action can be triggered by interacting with any matching target (not just the 1st one). |
-| CheckAllTargets              | bool        | false  | If true and using multiple targets, all targets must be inside/outside the radius.                   |
-| SelectOnTrigger              | bool        | false  | If true, interacting with the target will make the character select it.                              |
+| 属性                         | 类型        | 默认值 | 描述                                                                    |
+| ---------------------------- | ----------- | ------ | ----------------------------------------------------------------------- |
+| Target1Tag                   | Identifier  | ""     | 将用于触发检查的第一个实体的标签。                                      |
+| Target2Tag                   | Identifier  | ""     | 将用于触发检查的第二个实体的标签。                                      |
+| TargetModuleType             | Identifier  | ""     | 如果设置，第一个目标必须位于此类型的前哨站模块内。                      |
+| ApplyToTarget1               | Identifier  | ""     | 触发检查成功时应用于第一个实体的标签。                                  |
+| ApplyToTarget2               | Identifier  | ""     | 触发检查成功时应用于第二个实体的标签。                                  |
+| 类型                         | TriggerType | Inside | 决定目标必须位于半径内还是半径外。                                      |
+| Radius                       | float       | 0      | 激活触发器的范围。                                                      |
+| DisableInCombat              | bool        | true   | 如果为 true，被某些敌人作为目标的角色无法触发该动作。                   |
+| DisableIfTargetIncapacitated | bool        | true   | 如果为 true，死亡或昏迷的角色无法触发该动作。                           |
+| WaitForInteraction           | bool        | false  | 如果为 true，一个目标必须与另一个目标交互才能触发该动作。               |
+| AllowMultipleTargets         | bool        | false  | 如果为 true，与任何匹配的目标（不仅是第一个目标）交互都可以触发该动作。 |
+| CheckAllTargets              | bool        | false  | 如果为 true 且使用多个目标，则所有目标都必须位于半径内/半径外。         |
+| SelectOnTrigger              | bool        | false  | 如果为 true，与目标交互会使角色选中它。                                 |
 
 
 

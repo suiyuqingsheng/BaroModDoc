@@ -8,10 +8,10 @@ title: "RelayComponent"
 
 ## 属性 {#attributes}
 
-| 属性     | 类型  | 默认值 | 描述                                                        |
-| -------- | ----- | ------ | ----------------------------------------------------------- |
-| MaxPower | float | 1000   | The maximum amount of power that can pass through the item. |
-| IsOn     | bool  | true   | Can the relay currently pass power and signals through it.  |
+| 属性     | 类型  | 默认值 | 描述                               |
+| -------- | ----- | ------ | ---------------------------------- |
+| MaxPower | float | 1000   | 可通过此物品的最大电量。           |
+| IsOn     | bool  | true   | 继电器当前是否可以通过电力和信号。 |
 
 此组件还支持以下组件定义的属性：[PowerTransfer](PowerTransfer.md), [Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

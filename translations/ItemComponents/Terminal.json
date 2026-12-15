@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "Message to be displayed on the terminal display when it is first opened.": "终端首次打开时在终端显示器上显示的消息。",
+    "The terminal will use a monospace font if this box is ticked.": "如果勾选此框，终端将使用等宽字体。",
+    "Color of the terminal text.": "终端文本的颜色。"
+  }
+}

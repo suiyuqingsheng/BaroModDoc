@@ -8,14 +8,14 @@ title: "CustomInterface"
 
 ## 属性 {#attributes}
 
-| 属性                         | 类型   | 默认值 | 描述                                                                                                                                                                                                                                                    |
-| ---------------------------- | ------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Labels                       | string | ""     | The texts displayed on the buttons/tickboxes, separated by commas.                                                                                                                                                                                      |
-| Signals                      | string | ""     | The signals sent when the buttons are pressed or the tickboxes checked, separated by commas.                                                                                                                                                            |
-| ElementStates                | string | ""     |                                                                                                                                                                                                                                                         |
-| ShowInsufficientPowerWarning | bool   | false  |                                                                                                                                                                                                                                                         |
-| IsEnabled                    | bool   | true   |                                                                                                                                                                                                                                                         |
-| DisableWhenOperatedByOther   | bool   | false  | Should the interface be disabled for other characters when someone is operating the item (= is the user of a Controller component of the item)? Can be used to prevent others from messing with the interface while e.g. a gunner is using a periscope. |
+| 属性                         | 类型   | 默认值 | 描述                                                                                                                                     |
+| ---------------------------- | ------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Labels                       | string | ""     | 显示在按钮/复选框上的文本，用逗号分隔。                                                                                                  |
+| Signals                      | string | ""     | 按下按钮或勾选复选框时发送的信号，用逗号分隔。                                                                                           |
+| ElementStates                | string | ""     |                                                                                                                                          |
+| ShowInsufficientPowerWarning | bool   | false  |                                                                                                                                          |
+| IsEnabled                    | bool   | true   |                                                                                                                                          |
+| DisableWhenOperatedByOther   | bool   | false  | 当有人正在操作该物品（即作为该物品 Controller 组件的使用者）时，是否对其他角色禁用该界面？可用于防止他人在例如炮手使用潜望镜时乱动界面。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

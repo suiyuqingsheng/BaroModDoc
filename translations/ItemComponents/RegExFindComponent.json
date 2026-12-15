@@ -1,0 +1,11 @@
+{
+  "strings": {
+    "The maximum length of the output string. Warning: Large values can lead to large memory usage or networking issues.": "输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络问题。",
+    "The signal this item outputs when the received signal matches the regular expression.": "收到的信号与正则表达式匹配时此物品输出的信号。",
+    "Should the component output a value of a capture group instead of a constant signal.": "组件是否输出捕获组的值而不是固定信号。",
+    "Should the component output the value of a capture group even if it's empty?": "即使捕获组为空，组件是否也输出其值？",
+    "The signal this item outputs when the received signal does not match the regular expression.": "收到的信号与正则表达式不匹配时此物品输出的信号。",
+    "Should the component keep sending the output even after it stops receiving a signal, or only send an output when it receives a signal.": "组件在停止接收信号后是否仍继续发送输出，还是仅在收到信号时才发送输出。",
+    "The regular expression used to check the incoming signals.": "用于检查输入信号的正则表达式。"
+  }
+}

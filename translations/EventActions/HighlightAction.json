@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "Highlights a specific entity.": "高亮显示特定实体。",
+    "Tag of the entity to highlight.": "要高亮的实体的标签。",
+    "Only the player controlling this character will see the highlight. If empty, all players will see it.": "只有控制该角色的玩家会看到高亮。如果为空，所有玩家都会看到。",
+    "Should the highlight be turned on or off?": "高亮应打开还是关闭？"
+  }
+}

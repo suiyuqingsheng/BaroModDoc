@@ -1,0 +1,11 @@
+{
+  "strings": {
+    "How close the docking port has to be to another port to dock.": "对接端口必须与另一个端口多近才能对接。",
+    "How close together the docking ports are forced when docked.": "对接时对接端口被强制靠拢的距离。",
+    "Is the port horizontal.": "端口是否水平。",
+    "If set to true, this docking port is used when spawning the submarine docked to an outpost (if possible).": "若设为 true，生成与某前哨站对接的潜艇时会使用此对接端口（如果可行）。",
+    "Should the OnUse StatusEffects trigger when docking (on vanilla docking ports these effects emit particles and play a sound).)": "对接时是否触发 OnUse 状态效果（在原版对接端口上，这些效果会发射粒子并播放声音）。",
+    "Which direction the port is allowed to dock in. For example, \"Top\" would mean the port can dock to another port above it.<br/>Normally there's no need to touch this setting, but if you notice the docking position is incorrect (for example due to some unusual docking port configuration without hulls or doors), you can use this to enforce the direction.": "允许端口对接的方向。例如，\"Top\" 表示该端口可以与其上方的另一个端口对接。<br/>通常无需改动此设置，但如果你发现对接位置不正确（例如由于某些没有船体或门的异常对接端口配置），可以用它来强制指定方向。",
+    "Was the docking port docked at the end of the previous round.": "对接端口在上一回合结束时是否处于对接状态。"
+  }
+}

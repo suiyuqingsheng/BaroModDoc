@@ -8,9 +8,9 @@ title: "FunctionComponent"
 
 ## 属性 {#attributes}
 
-| 属性     | 类型         | 默认值 | 描述                                             |
-| -------- | ------------ | ------ | ------------------------------------------------ |
-| Function | FunctionType | Round  | Which kind of function to run the input through. |
+| 属性     | 类型         | 默认值 | 描述                 |
+| -------- | ------------ | ------ | -------------------- |
+| Function | FunctionType | Round  | 对输入运行哪种函数。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

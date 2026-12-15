@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "Makes a specific character invulnerable to damage and unable to die.": "使特定角色免疫伤害且无法死亡。",
+    "Should the godmode be enabled or disabled?": "是启用还是禁用上帝模式？",
+    "Should the character's active afflictions be updated (e.g. applying visual effects of the afflictions)": "是否应更新角色的当前病痛（例如应用病痛的视觉效果）",
+    "Tag of the character whose godmode to enable/disable.": "要启用/禁用上帝模式的角色的标签。"
+  }
+}

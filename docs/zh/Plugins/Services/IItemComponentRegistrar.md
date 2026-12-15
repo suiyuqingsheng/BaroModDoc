@@ -9,7 +9,7 @@ title: "IItemComponentRegistrar"
 public interface IItemComponentRegistrar : IPluginService
 ```
 
-Provides methods for registering custom implementations of `ItemComponent` that can be added to items.
+提供用于注册可添加到物品的自定义 `ItemComponent` 实现的方法。
 
 ## 备注 {#remarks}
 
@@ -21,12 +21,12 @@ public static readonly IItemComponentRegistrar ItemComponentRegistrar = PluginSe
 
 ## 成员 {#members}
 
-| Member                                                      | 描述                                                                    |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------- |
-| [`RegisterItemComponent<T>()`](#registeritemcomponent)      | Registers a custom item component to be recognized by the game.         |
-| [`RegisterItemComponents()`](#registeritemcomponents)       | Registers multiple custom item components to be recognized by the game. |
-| [`RegisterAllItemComponents()`](#registerallitemcomponents) | Registers all types in the calling plugin that inherit `ItemComponent`. |
-| [`AddItemComponentToItem()`](#additemcomponenttoitem)       | Adds a custom item component to an already existing item.               |
+| Member                                                      | 描述                                            |
+| ----------------------------------------------------------- | ----------------------------------------------- |
+| [`RegisterItemComponent<T>()`](#registeritemcomponent)      | 注册一个自定义物品组件，使游戏能够识别它。      |
+| [`RegisterItemComponents()`](#registeritemcomponents)       | 注册多个自定义物品组件，使游戏能够识别它们。    |
+| [`RegisterAllItemComponents()`](#registerallitemcomponents) | 注册调用插件中所有继承 `ItemComponent` 的类型。 |
+| [`AddItemComponentToItem()`](#additemcomponenttoitem)       | 将自定义物品组件添加到已存在的物品上。          |
 
 ## 方法 {#methods}
 
@@ -36,15 +36,15 @@ public static readonly IItemComponentRegistrar ItemComponentRegistrar = PluginSe
 void RegisterItemComponent<T>() where T : ItemComponent
 ```
 
-Registers a custom item component to be recognized by the game.
+注册一个自定义物品组件，使游戏能够识别它。
 
-| 类型参数 | 描述                                           |
-| -------- | ---------------------------------------------- |
-| `T`      | Implementation of `ItemComponent` to register. |
+| 类型参数 | 描述                            |
+| -------- | ------------------------------- |
+| `T`      | 要注册的 `ItemComponent` 实现。 |
 
 **示例**
 
-MyItemComponent.cs:
+MyItemComponent.cs：
 
 ```csharp
 public class MyItemComponent(Item item, ContentXElement element) : ItemComponent(item, element)
@@ -66,19 +66,19 @@ ItemComponentRegistrar.RegisterItemComponent<MyItemComponent>();
 void RegisterItemComponents(params Type[] types)
 ```
 
-Registers multiple custom item components to be recognized by the game.
+注册多个自定义物品组件，使游戏能够识别它们。
 
-| 参数    | 类型     | 描述                                                  |
-| ------- | -------- | ----------------------------------------------------- |
-| `types` | `Type[]` | list of types inheriting `ItemComponent` to register. |
+| 参数    | 类型     | 描述                                      |
+| ------- | -------- | ----------------------------------------- |
+| `types` | `Type[]` | 要注册的继承 `ItemComponent` 的类型列表。 |
 
-| 异常                | 条件                                        |
-| ------------------- | ------------------------------------------- |
-| `ArgumentException` | if a type does not inherit `ItemComponent`. |
+| 异常                | 条件                                 |
+| ------------------- | ------------------------------------ |
+| `ArgumentException` | 如果某个类型未继承 `ItemComponent`。 |
 
 **示例**
 
-MyItemComponent.cs:
+MyItemComponent.cs：
 
 ```csharp
 public class MyItemComponent(Item item, ContentXElement element) : ItemComponent(item, element)
@@ -106,11 +106,11 @@ ItemComponentRegistrar.RegisterItemComponents(typeof(MyItemComponent), typeof(An
 void RegisterAllItemComponents()
 ```
 
-Registers all types in the calling plugin that inherit `ItemComponent`.
+注册调用插件中所有继承 `ItemComponent` 的类型。
 
 **备注**
 
-The method will find all types in the calling assembly that inherit `ItemComponent` via reflection and register them using [`RegisterItemComponents`](#registeritemcomponents).
+该方法会通过反射查找调用程序集中所有继承 `ItemComponent` 的类型，并使用 [`RegisterItemComponents`](#registeritemcomponents) 注册它们。
 
 **示例**
 
@@ -126,12 +126,12 @@ ItemComponentRegistrar.RegisterAllItemComponents();
 void AddItemComponentToItem(Identifier identifierOrTag, ContentXElement element)
 ```
 
-Adds a custom item component to an already existing item.
+将自定义物品组件添加到已存在的物品上。
 
-| 参数              | 类型              | 描述                                              |
-| ----------------- | ----------------- | ------------------------------------------------- |
-| `identifierOrTag` | `Identifier`      | Identifier of the item to add the component to.   |
-| `element`         | `ContentXElement` | The initial prefab element of the item component. |
+| 参数              | 类型              | 描述                       |
+| ----------------- | ----------------- | -------------------------- |
+| `identifierOrTag` | `Identifier`      | 要添加组件的物品的标识符。 |
+| `element`         | `ContentXElement` | 物品组件的初始预制体元素。 |
 
 **示例**
 

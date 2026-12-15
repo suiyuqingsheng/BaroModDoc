@@ -8,14 +8,14 @@ title: "Steering"
 
 ## 属性 {#attributes}
 
-| 属性                   | 类型  | 默认值 | 描述                                                                                                                                                                                                      |
-| ---------------------- | ----- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AutoPilot              | bool  | false  | Is autopilot currently on or not?                                                                                                                                                                         |
-| NeutralBallastLevel    | float | 0.5    | How full the ballast tanks should be when the submarine is not being steered upwards/downwards. Can be used to compensate if the ballast tanks are too large/small relative to the size of the submarine. |
-| DockingAssistThreshold | float | 1000   | How close the docking port has to be to another docking port for the docking mode to become active.                                                                                                       |
-| LevelStartSelected     | bool  | false  |                                                                                                                                                                                                           |
-| LevelEndSelected       | bool  | false  |                                                                                                                                                                                                           |
-| MaintainPos            | bool  | false  |                                                                                                                                                                                                           |
+| 属性                   | 类型  | 默认值 | 描述                                                                                             |
+| ---------------------- | ----- | ------ | ------------------------------------------------------------------------------------------------ |
+| AutoPilot              | bool  | false  | 自动驾驶当前是否开启？                                                                           |
+| NeutralBallastLevel    | float | 0.5    | 当潜艇未向上/向下操控时压载舱应保持的充盈程度。可用于在压载舱相对于潜艇尺寸过大/过小时进行补偿。 |
+| DockingAssistThreshold | float | 1000   | 对接端口必须离另一个对接端口多近才能使对接模式激活。                                             |
+| LevelStartSelected     | bool  | false  |                                                                                                  |
+| LevelEndSelected       | bool  | false  |                                                                                                  |
+| MaintainPos            | bool  | false  |                                                                                                  |
 
 此组件还支持以下组件定义的属性：[Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

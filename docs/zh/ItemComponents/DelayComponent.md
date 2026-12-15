@@ -8,11 +8,11 @@ title: "DelayComponent"
 
 ## 属性 {#attributes}
 
-| 属性                             | 类型  | 默认值 | 描述                                                                                       |
-| -------------------------------- | ----- | ------ | ------------------------------------------------------------------------------------------ |
-| Delay                            | float | 1      | How long the item delays the signals (in seconds).                                         |
-| ResetWhenSignalReceived          | bool  | false  | Should the component discard previously received signals when a new one is received.       |
-| ResetWhenDifferentSignalReceived | bool  | false  | Should the component discard previously received signals when the incoming signal changes. |
+| 属性                             | 类型  | 默认值 | 描述                                                 |
+| -------------------------------- | ----- | ------ | ---------------------------------------------------- |
+| Delay                            | float | 1      | 物品延迟信号的时间（以秒为单位）。                   |
+| ResetWhenSignalReceived          | bool  | false  | 收到新信号时，组件是否应丢弃先前收到的信号。         |
+| ResetWhenDifferentSignalReceived | bool  | false  | 当传入信号发生变化时，组件是否应丢弃先前收到的信号。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

@@ -1,0 +1,9 @@
+{
+  "strings": {
+    "Check whether the reputation of the crew for a specific faction meets some criteria \\(e.g. equal to, larger than or less than some value\\).": "检查船员对特定派系的声望是否满足某些条件（例如等于、大于或小于某个值）。",
+    "If set, the faction of the current location needs to match this value.": "若设置，当前地点的派系需要与此值匹配。",
+    "If set, the type of the location needs to match this value.": "若设置，地点的类型需要与此值匹配。",
+    "If set, the population of the current location needs to be above this value for the check to succeed.": "若设置，当前地点的人口需要高于此值，检查才会成功。",
+    "If set, the population of the current location needs to be below or equal to this value for the check to succeed.": "若设置，当前地点的人口需要低于或等于此值，检查才会成功。"
+  }
+}

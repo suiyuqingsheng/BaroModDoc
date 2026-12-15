@@ -1,0 +1,15 @@
+{
+  "strings": {
+    "How far the discharge branches can travel from the main lightning arc.": "放电分支可以从主闪电弧向外传播的距离。",
+    "How much further can the discharge be carried when moving across walls.": "放电在穿过墙壁时还能额外传播多远。",
+    "How far the main lightning arc travels from the item.": "主闪电弧从物品向外传播的距离。",
+    "The duration of an individual discharge (in seconds).": "单次放电的持续时间（秒）。",
+    "Controls how chaotic the main lightning arc is. A higher value creates jagged, spreading arcs with more random paths, while a lower value results in straighter, more predictable lines.": "控制主闪电弧的混乱程度。值越高，产生的电弧越曲折、扩散且路径越随机；值越低，线路则越平直、越可预测。",
+    "Controls how chaotic the child lightning arcs, traveling in air/water, are. A higher value creates jagged, spreading arcs with more random paths, while a lower value results in straighter, more predictable lines.": "控制在空中/水中传播的子闪电弧的混乱程度。值越高，产生的电弧越曲折、扩散且路径越随机；值越低，线路则越平直、越可预测。",
+    "Controls how chaotic the child lightning arcs, traveling via structures, are. A higher value creates jagged, spreading arcs with more random paths, while a lower value results in straighter, more predictable lines.": "控制通过结构传播的子闪电弧的混乱程度。值越高，产生的电弧越曲折、扩散且路径越随机；值越低，线路则越平直、越可预测。",
+    "If set to true, the discharge cannot travel inside the submarine nor shock anyone inside.": "若设为 true，则放电无法在潜艇内部传播，也不会电击内部的任何人。",
+    "The discharger effects are lerped randomly between two colors. This is the first color.": "放电器效果会在两种颜色之间随机插值。这是第一种颜色。",
+    "The discharger effects are lerped randomly between two colors. This is the second color.": "放电器效果会在两种颜色之间随机插值。这是第二种颜色。",
+    "Overrides the particle lifetime. By default, uses the lifetime defined for the particle prefab.": "覆盖粒子生命周期。默认使用粒子预制体中定义的生命周期。"
+  }
+}

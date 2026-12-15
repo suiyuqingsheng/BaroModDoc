@@ -5,15 +5,15 @@ title: "TriggerEventAction"
 
 # TriggerEventAction
 
-Triggers another event \(can also trigger things other than scripted events, for example monster events\).
+触发另一个事件（也可以触发脚本化事件以外的东西，例如怪物事件）。
 
 ## 属性 {#attributes}
 
-| 属性       | 类型       | 默认值 | 描述                                                                                                                                                                 |
-| ---------- | ---------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Identifier | Identifier | ""     | Identifier of the event to trigger.                                                                                                                                  |
-| EventTag   | Identifier | ""     | Tag of the event to trigger.                                                                                                                                         |
-| NextRound  | bool       | false  | If set to true, the event will trigger at the beginning of the next round. Useful for e.g. triggering some scripted event in the outpost after you finish a mission. |
+| 属性       | 类型       | 默认值 | 描述                                                                                              |
+| ---------- | ---------- | ------ | ------------------------------------------------------------------------------------------------- |
+| Identifier | Identifier | ""     | 要触发的事件的标识符。                                                                            |
+| EventTag   | Identifier | ""     | 要触发的事件的标签。                                                                              |
+| NextRound  | bool       | false  | 如果设为 true，事件将在下一回合开始时触发。例如，可用于在完成任务后在前哨站中触发某个脚本化事件。 |
 
 
 

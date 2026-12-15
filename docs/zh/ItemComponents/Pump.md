@@ -8,13 +8,13 @@ title: "Pump"
 
 ## 属性 {#attributes}
 
-| 属性                   | 类型  | 默认值 | 描述                                                                                                                                                                                   |
-| ---------------------- | ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FlowPercentage         | float | 0      | How fast the item is currently pumping water (-100 = full speed out, 100 = full speed in). Intended to be used by StatusEffect conditionals (setting this value in XML has no effect). |
-| MaxFlow                | float | 80     | How fast the item pumps water in/out when operating at 100%.                                                                                                                           |
-| Disabled               | bool  | false  | If true, the pump is unable to pump water.                                                                                                                                             |
-| IsOn                   | bool  | true   |                                                                                                                                                                                        |
-| CanCauseLethalPressure | bool  | false  |                                                                                                                                                                                        |
+| 属性                   | 类型  | 默认值 | 描述                                                                                                             |
+| ---------------------- | ----- | ------ | ---------------------------------------------------------------------------------------------------------------- |
+| FlowPercentage         | float | 0      | 物品当前抽水的速度（-100 = 全速抽出，100 = 全速注入）。专供 StatusEffect 条件判断使用（在 XML 中设置该值无效）。 |
+| MaxFlow                | float | 80     | 物品以 100% 运行时的进水/出水速度。                                                                              |
+| Disabled               | bool  | false  | 若为 true，水泵无法抽水。                                                                                        |
+| IsOn                   | bool  | true   |                                                                                                                  |
+| CanCauseLethalPressure | bool  | false  |                                                                                                                  |
 
 此组件还支持以下组件定义的属性：[Powered](Powered.md), [ItemComponent](ItemComponent.md)
 

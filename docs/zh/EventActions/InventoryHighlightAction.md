@@ -5,16 +5,16 @@ title: "InventoryHighlightAction"
 
 # InventoryHighlightAction
 
-Highlights specific items in a specific inventory.
+高亮显示特定物品栏中的特定物品。
 
 ## 属性 {#attributes}
 
-| 属性               | 类型       | 默认值 | 描述                                                                                                                                                                                                                                                                |
-| ------------------ | ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TargetTag          | Identifier | ""     | Tag of the entity or entities whose inventory the item should be highlighted in. Must be a character or an item with an inventory.                                                                                                                                  |
-| ItemIdentifier     | Identifier | ""     | Identifier of the item(s) to highlight.                                                                                                                                                                                                                             |
-| ItemContainerIndex | int        | -1     | If the target is an item with multiple ItemContainer components (i.e. multiple inventories), such as a fabricator, this determines which inventory to highlight the item in (0 = first, 1 = second). If negative, it doesn't matter which inventory the item is in. |
-| Recursive          | bool       | false  | If enabled, the action will go look through all the containers in the target inventory (e.g. highlighting a tank in a welding tool in the target inventory).                                                                                                        |
+| 属性               | 类型       | 默认值 | 描述                                                                                                                                                                                |
+| ------------------ | ---------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TargetTag          | Identifier | ""     | 应在谁的物品栏中高亮该物品的实体的标签。必须是角色或带有物品栏的物品。                                                                                                              |
+| ItemIdentifier     | Identifier | ""     | 要高亮显示的物品的标识符。                                                                                                                                                          |
+| ItemContainerIndex | int        | -1     | 如果目标是带有多个 ItemContainer 组件（即多个物品栏）的物品（例如制造机），此属性决定在哪个物品栏中高亮该物品（0 = 第一个，1 = 第二个）。如果为负数，则物品位于哪个物品栏都无所谓。 |
+| Recursive          | bool       | false  | 如果启用，该动作会遍历目标物品栏中的所有容器（例如高亮目标物品栏中焊枪里的气罐）。                                                                                                  |
 
 
 

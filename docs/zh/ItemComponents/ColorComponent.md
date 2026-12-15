@@ -8,9 +8,9 @@ title: "ColorComponent"
 
 ## 属性 {#attributes}
 
-| 属性   | 类型 | 默认值 | 描述                                                                                                                                                                                           |
-| ------ | ---- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| UseHSV | bool | false  | When enabled makes the component translate the signal from HSV into RGB where red is the hue between 0 and 360, green is the saturation between 0 and 1 and blue is the value between 0 and 1. |
+| 属性   | 类型 | 默认值 | 描述                                                                                                                          |
+| ------ | ---- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| UseHSV | bool | false  | 启用后，使组件将信号从 HSV 转换为 RGB，其中红色为 0 到 360 之间的色相，绿色为 0 到 1 之间的饱和度，蓝色为 0 到 1 之间的明度。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

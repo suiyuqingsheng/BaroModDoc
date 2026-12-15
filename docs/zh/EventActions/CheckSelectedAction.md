@@ -5,15 +5,15 @@ title: "CheckSelectedAction"
 
 # CheckSelectedAction
 
-Check whether a specific character has selected a specific kind of item.
+检查特定角色是否选中了特定种类的物品。
 
 ## 属性 {#attributes}
 
-| 属性         | 类型             | 默认值 | 描述                                                                                                                                                                                                               |
-| ------------ | ---------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CharacterTag | Identifier       | ""     | Tag of the character to check.                                                                                                                                                                                     |
-| TargetTag    | Identifier       | ""     | If specified, only items that have been given this tag using TagAction are considered valid.                                                                                                                       |
-| ItemType     | SelectedItemType | Any    | How does the item need to be selected? Primary item (i.e. any device you're interacting with), secondary item (such as ladders or chairs which allow interacting with a primary item at the same time), or either? |
+| 属性         | 类型             | 默认值 | 描述                                                                                                                               |
+| ------------ | ---------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| CharacterTag | Identifier       | ""     | 要检查的角色的标签。                                                                                                               |
+| TargetTag    | Identifier       | ""     | 如果指定，则只有通过 TagAction 赋予此标签的物品才被视为有效。                                                                      |
+| ItemType     | SelectedItemType | Any    | 物品需要以何种方式被选中？主物品（即你正在与之交互的任何设备）、次物品（例如梯子或椅子，它们允许同时与主物品交互），还是两者皆可？ |
 
 
 

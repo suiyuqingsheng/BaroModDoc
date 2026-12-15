@@ -8,11 +8,11 @@ title: "ConcatComponent"
 
 ## 属性 {#attributes}
 
-| 属性            | 类型   | 默认值 | 描述                                                                                                                                                      |
-| --------------- | ------ | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| MaxOutputLength | int    | 256    | The maximum length of the output string. Warning: Large values can lead to large memory usage or networking load.                                         |
-| Separator       | string | ""     |                                                                                                                                                           |
-| TimeFrame       | float  | 0      | The item must have received signals to both inputs within this timeframe to output the result. If set to 0, the inputs must be received at the same time. |
+| 属性            | 类型   | 默认值 | 描述                                                                                     |
+| --------------- | ------ | ------ | ---------------------------------------------------------------------------------------- |
+| MaxOutputLength | int    | 256    | 输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络负载过大。                 |
+| Separator       | string | ""     |                                                                                          |
+| TimeFrame       | float  | 0      | 物品必须在此时限内收到两个输入的信号才会输出结果。若设为 0，则两个输入必须同时收到信号。 |
 
 此组件还支持以下组件定义的属性：[ItemComponent](ItemComponent.md)
 

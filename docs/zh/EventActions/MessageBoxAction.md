@@ -5,30 +5,30 @@ title: "MessageBoxAction"
 
 # MessageBoxAction
 
-Displays a message box, or modifies an existing one.
+显示一个消息框，或修改现有的消息框。
 
 ## 属性 {#attributes}
 
-| 属性                    | 类型       | 默认值   | 描述                                                                                                                                                                  |
-| ----------------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 类型                    | ActionType | Create   | What do you want to do with the message box (Create, ConnectObjective, Close, Clear)?                                                                                 |
-| Identifier              | Identifier | ""       | Optional identifier of the tutorial "segment" that can be referenced by other event actions.                                                                          |
-| Tag                     | string     | ""       | An arbitrary tag given to the message box. Only required if you're intending to close or clear the box with another MessageBoxAction later.                           |
-| Header                  | Identifier | ""       | Text displayed in the header of the message box. Can be either the text as-is, or a tag referring to a line in a text file.                                           |
-| Text                    | Identifier | ""       | Text displayed in the body of the message box. Can be either the text as-is, or a tag referring to a line in a text file.                                             |
-| IconStyle               | string     | ""       | Style of the icon displayed in the corner of the message box (optional). The style must be defined in a UIStyle file.                                                 |
-| Style                   | BoxStyle   | Tutorial | Tutorial = a box that slides in at the top of the screen, Default = a box in the middle of the screen with an OK button (icon and close button settings are ignored). |
-| HideCloseButton         | bool       | false    | Should the button that closes the box be hidden? If it is hidden, you must close the box manually using another MessageBoxAction.                                     |
-| TargetTag               | Identifier | ""       | Tag of the character(s) to show the message box to.                                                                                                                   |
-| CloseOnInput            | string     | ""       | The message box is automatically closed on some input (e.g. Select, Use, CrewOrders).                                                                                 |
-| CloseOnSelectTag        | Identifier | ""       | The message box is automatically closed when the user selects an item that has this tag.                                                                              |
-| CloseOnPickUpTag        | Identifier | ""       | The message box is automatically closed when the user picks up an item that has this tag.                                                                             |
-| CloseOnEquipTag         | Identifier | ""       | The message box is automatically closed when the user equips an item that has this tag.                                                                               |
-| CloseOnExitRoomName     | Identifier | ""       | The message box is automatically closed when the user exits a room with this name.                                                                                    |
-| CloseOnInRoomName       | Identifier | ""       | The message box is automatically closed when the user is in a room with this name.                                                                                    |
-| ObjectiveTag            | Identifier | ""       | Optional tag that will be used to get the text for the objective that is displayed on the screen.                                                                     |
-| ObjectiveCanBeCompleted | bool       | true     |                                                                                                                                                                       |
-| ParentObjectiveId       | Identifier | ""       |                                                                                                                                                                       |
+| 属性                    | 类型       | 默认值   | 描述                                                                                                            |
+| ----------------------- | ---------- | -------- | --------------------------------------------------------------------------------------------------------------- |
+| 类型                    | ActionType | Create   | 你想对消息框执行什么操作（Create、ConnectObjective、Close、Clear）？                                            |
+| Identifier              | Identifier | ""       | 可选的教程“segment”标识符，可供其他事件动作引用。                                                               |
+| Tag                     | string     | ""       | 赋予消息框的任意标签。仅当你打算稍后使用另一个 MessageBoxAction 关闭或清除该消息框时才需要。                    |
+| Header                  | Identifier | ""       | 显示在消息框标题中的文本。可以是原样文本，也可以是指向文本文件中某一行的标签。                                  |
+| Text                    | Identifier | ""       | 显示在消息框正文中的文本。可以是原样文本，也可以是指向文本文件中某一行的标签。                                  |
+| IconStyle               | string     | ""       | 显示在消息框角落的图标样式（可选）。该样式必须在 UIStyle 文件中定义。                                           |
+| Style                   | BoxStyle   | Tutorial | Tutorial = 从屏幕顶部滑入的消息框，Default = 屏幕中央带有一个“确定”按钮的消息框（图标和关闭按钮设置会被忽略）。 |
+| HideCloseButton         | bool       | false    | 是否隐藏用于关闭消息框的按钮？如果隐藏，你必须使用另一个 MessageBoxAction 手动关闭该消息框。                    |
+| TargetTag               | Identifier | ""       | 要向其显示消息框的角色的标签。                                                                                  |
+| CloseOnInput            | string     | ""       | 在收到某些输入（例如 Select、Use、CrewOrders）时，消息框会自动关闭。                                            |
+| CloseOnSelectTag        | Identifier | ""       | 当用户选择带有此标签的物品时，消息框会自动关闭。                                                                |
+| CloseOnPickUpTag        | Identifier | ""       | 当用户拾取带有此标签的物品时，消息框会自动关闭。                                                                |
+| CloseOnEquipTag         | Identifier | ""       | 当用户装备带有此标签的物品时，消息框会自动关闭。                                                                |
+| CloseOnExitRoomName     | Identifier | ""       | 当用户离开具有此名称的房间时，消息框会自动关闭。                                                                |
+| CloseOnInRoomName       | Identifier | ""       | 当用户处于具有此名称的房间中时，消息框会自动关闭。                                                              |
+| ObjectiveTag            | Identifier | ""       | 可选的标签，用于获取屏幕上显示的目标的文本。                                                                    |
+| ObjectiveCanBeCompleted | bool       | true     |                                                                                                                 |
+| ParentObjectiveId       | Identifier | ""       |                                                                                                                 |
 
 
 

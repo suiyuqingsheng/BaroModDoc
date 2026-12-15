@@ -5,15 +5,15 @@ title: "SetDataAction"
 
 # SetDataAction
 
-Sets a campaign metadata value. The metadata can be any arbitrary data you want to save: for example, whether some event has been completed, the number of times something has been done during the campaign, or at what stage of some multi\-part event chain the crew is at.
+设置战役元数据值。元数据可以是任何你想保存的任意数据：例如某个事件是否已完成、某件事在战役中已完成的次数，或者船员处于某个多部分事件链的哪个阶段。
 
 ## 属性 {#attributes}
 
-| 属性       | 类型          | 默认值 | 描述                                                                                                                                |
-| ---------- | ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Operation  | OperationType | Set    | Do you want to set the metadata to a specific value, multiply it, or add to it.                                                     |
-| 值         | string        | -      | Depending on the operation, the value you want to set the metadata to, multiply it with, or add to it.                              |
-| Identifier | Identifier    | ""     | Identifier of the metadata to set. Can be any arbitrary identifier, e.g. itemscollected, my_custom_event_state, specialnpckilled... |
+| 属性       | 类型          | 默认值 | 描述                                                                                                     |
+| ---------- | ------------- | ------ | -------------------------------------------------------------------------------------------------------- |
+| Operation  | OperationType | Set    | 你想将元数据设置为特定值、乘以某个值，还是加上某个值。                                                   |
+| 值         | string        | -      | 根据所选操作，指定你想将元数据设置、乘以或加上的值。                                                     |
+| Identifier | Identifier    | ""     | 要设置的元数据的标识符。可以是任意标识符，例如 itemscollected、my_custom_event_state、specialnpckilled…… |
 
 
 

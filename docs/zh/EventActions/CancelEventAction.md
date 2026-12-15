@@ -5,13 +5,13 @@ title: "CancelEventAction"
 
 # CancelEventAction
 
-Cancels a currently active event.
+取消当前处于激活状态的事件。
 
 ## 属性 {#attributes}
 
-| 属性       | 类型       | 默认值 | 描述                                                                                           |
-| ---------- | ---------- | ------ | ---------------------------------------------------------------------------------------------- |
-| Identifier | Identifier | ""     | Identifier of the event to cancel, if empty, cancels the event that this action is running on. |
+| 属性       | 类型       | 默认值 | 描述                                                         |
+| ---------- | ---------- | ------ | ------------------------------------------------------------ |
+| Identifier | Identifier | ""     | 要取消的事件的标识符，如果为空，则取消正在运行此动作的事件。 |
 
 
 

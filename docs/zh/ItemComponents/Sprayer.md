@@ -8,11 +8,11 @@ title: "Sprayer"
 
 ## 属性 {#attributes}
 
-| 属性          | 类型  | 默认值 | 描述                                              |
-| ------------- | ----- | ------ | ------------------------------------------------- |
-| Range         | float | 0      | The distance at which the item can spray walls.   |
-| SprayStrength | float | 1      | How fast the item changes the color of the walls. |
-| CleanStrength | float | 10     | How fast the item cleans dirty walls.             |
+| 属性          | 类型  | 默认值 | 描述                     |
+| ------------- | ----- | ------ | ------------------------ |
+| Range         | float | 0      | 物品可喷涂墙壁的距离。   |
+| SprayStrength | float | 1      | 物品改变墙壁颜色的速度。 |
+| CleanStrength | float | 10     | 物品清洁脏污墙壁的速度。 |
 
 此组件还支持以下组件定义的属性：[RangedWeapon](RangedWeapon.md), [ItemComponent](ItemComponent.md)
 
