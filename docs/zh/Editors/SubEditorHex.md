@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "深入探索潜艇编辑器"
 has_toc: true
 ---
 # 深入探索潜艇编辑器 {#diving-deeper-into-the-sub-editor}

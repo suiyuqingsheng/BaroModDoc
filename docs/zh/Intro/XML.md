@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "XML"
 ---
 # XML {#xml}
 

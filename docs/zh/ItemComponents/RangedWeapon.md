@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "RangedWeapon"
 ---
 
 # RangedWeapon

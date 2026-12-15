@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "公开化程序集"
 ---
 # 公开化程序集 {#publicized-assemblies}
 

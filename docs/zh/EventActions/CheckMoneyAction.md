@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "CheckMoneyAction"
 ---
 
 # CheckMoneyAction

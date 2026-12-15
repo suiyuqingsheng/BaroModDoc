@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "什么是插件？"
 ---
 # 什么是插件？ {#what-are-plugins}
 

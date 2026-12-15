@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "插件入门"
 ---
 # 插件入门 {#getting-started-with-plugins}
 

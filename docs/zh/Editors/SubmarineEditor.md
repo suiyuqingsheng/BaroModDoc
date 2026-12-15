@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "潜艇编辑器"
 has_toc: true
 ---
 # 潜艇编辑器 {#submarine-editor}

@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "插件依赖"
 ---
 # 插件依赖 {#plugin-dependencies}
 

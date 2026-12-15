@@ -1,6 +1,6 @@
 ---
 lang: zh
-title: Barotrauma 模组制作指南
+title: "Barotrauma 模组制作指南"
 ---
 你好，欢迎来到 Barotrauma 模组制作的世界！
 

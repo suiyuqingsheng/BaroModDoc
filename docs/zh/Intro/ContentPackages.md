@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "内容包"
 ---
 # 内容包 {#content-packages}
 

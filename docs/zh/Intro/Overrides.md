@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "覆盖"
 ---
 # 覆盖 {#overrides}
 

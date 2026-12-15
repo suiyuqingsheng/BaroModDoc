@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "疑难解答"
 has_toc: true
 ---
 # 疑难解答 {#troubleshooting}

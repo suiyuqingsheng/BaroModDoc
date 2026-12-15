@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "插件卸载"
 ---
 # 插件卸载 {#plugin-unloading}
 

@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "物品扩展"
 ---
 # 物品扩展 {#item-extensions}
 

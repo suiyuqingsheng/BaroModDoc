@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "内容包依赖"
 ---
 # 内容包依赖 {#content-package-dependencies}
 

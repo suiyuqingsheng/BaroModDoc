@@ -168,6 +168,25 @@ internal sealed class MarkdownTranslator
         string result = string.Join('\n', output);
         if (!result.EndsWith('\n')) { result += "\n"; }
 
+        if (!frontMatter.Any(static l => l.TrimStart().StartsWith("title:", StringComparison.Ordinal)))
+        {
+            string? pageTitle = null;
+            foreach (string outputLine in output)
+            {
+                Match levelOne = HeadingRegex.Match(outputLine);
+                if (levelOne.Success && levelOne.Groups[1].Value == "#")
+                {
+                    pageTitle = ExplicitIdRegex.Replace(levelOne.Groups[2].Value, string.Empty).Trim();
+                    break;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(pageTitle))
+            {
+                frontMatter.Add($"title: \"{pageTitle.Replace("\"", "\\\"")}\"");
+            }
+        }
+
         var builder = new StringBuilder();
         builder.Append("---\n");
         foreach (string fmLine in frontMatter) { builder.Append(fmLine).Append('\n'); }

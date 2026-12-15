@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "Character"
 ---
 # Character {#character}
 <sup>相关文件：[[Shared:CharacterFile.cs]](https://github.com/Regalis11/Barotrauma/blob/master/Barotrauma/BarotraumaShared/SharedSource/ContentManagement/ContentFile/CharacterFile.cs) [[Shared:CharacterPrefab.cs]](https://github.com/Regalis11/Barotrauma/blob/master/Barotrauma/BarotraumaShared/SharedSource/Characters/CharacterPrefab.cs) [[Shared:CharacterParams.cs]](https://github.com/Regalis11/Barotrauma/blob/master/Barotrauma/BarotraumaShared/SharedSource/Characters/Params/CharacterParams.cs) [[Shared:RagdollParams.cs]](https://github.com/Regalis11/Barotrauma/blob/master/Barotrauma/BarotraumaShared/SharedSource/Characters/Params/Ragdoll/RagdollParams.cs) [[Shared:AnimationParams.cs]](https://github.com/Regalis11/Barotrauma/blob/master/Barotrauma/BarotraumaShared/SharedSource/Characters/Params/Animation/AnimationParams.cs)</sup>

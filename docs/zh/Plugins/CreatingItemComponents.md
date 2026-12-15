@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "创建自定义物品组件"
 ---
 # 创建自定义物品组件 {#creating-custom-item-components}
 

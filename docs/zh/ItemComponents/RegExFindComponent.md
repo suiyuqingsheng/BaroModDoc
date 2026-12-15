@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "RegExFindComponent"
 ---
 
 # RegExFindComponent

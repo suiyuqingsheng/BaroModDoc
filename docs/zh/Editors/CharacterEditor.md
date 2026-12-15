@@ -1,5 +1,6 @@
 ---
 lang: zh
+title: "角色编辑器"
 has_toc: true
 ---
 # 角色编辑器 {#character-editor}
