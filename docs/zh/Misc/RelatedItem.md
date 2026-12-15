@@ -4,25 +4,25 @@ title: "RelatedItem"
 ---
 
 # RelatedItem
-Used by various features to define different kinds of relations between items: for example, which item a character must have equipped to interact with some item in some way, which items can go inside a container, or which kind of item the target of a status effect must have for the effect to execute.
+被多种功能用于定义物品之间不同类型的关系：例如角色与某个物品交互时必须装备哪个物品、哪些物品可以放入容器，或者状态效果的目标必须拥有哪种物品才能执行该效果。
 
 
 ## 属性 {#attributes}
 
-| 属性                 | 类型       | 默认值 | 描述                                                                                                                                                                                                                                                                           |
-| -------------------- | ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ExcludeBroken        | bool       | true   | Should broken (0 condition) items be excluded?                                                                                                                                                                                                                                 |
-| RequireEmpty         | bool       | false  | Should only an empty inventory be considered valid? Can be used to, for example, make an item do something when there's nothing inside it.                                                                                                                                     |
-| ExcludeFullCondition | bool       | false  | Should full condition (100%) items be excluded?                                                                                                                                                                                                                                |
-| AllowVariants        | bool       | true   | Are item variants considered valid?                                                                                                                                                                                                                                            |
-| Rotation             | float      | 0      | Only valid when used in the Containable definitions of an ItemContainer.<br/>Can be used to override the rotation of specific items in the container.                                                                                                                          |
-| SetActive            | bool       | false  | Only valid when used in the Containable definitions of an ItemContainer.<br/>Can be used to force specific items to stay active inside the container (such as flashlights attached to a gun).                                                                                  |
-| Msg                  | Identifier | ""     | Only valid for the RequiredItems of an ItemComponent. The localization tag of a message displayed if the required item isn't found (e.g. a notification about lack of ammo or fuel).                                                                                           |
-| Optional             | bool       | false  | Only valid for the RequiredItems of an ItemComponent. Can be used to make the requirement optional,<br/>meaning that you don't need to have the item to interact with something, but having it may still affect what the interaction does (such as using a crowbar on a door). |
-| IgnoreInEditor       | bool       | false  | Only valid for the RequiredItems of an ItemComponent. Can be used to ignore the requirement in the submarine editor,<br/>making it easier to for example make rewire things that require some special tool to rewire.                                                          |
-| MatchOnEmpty         | bool       | false  | Should an empty inventory be considered valid? Can be used to, for example, make an item do something if there's a specific item, or nothing, inside it.                                                                                                                       |
-| TargetSlot           | int        | -1     | Index of the slot the target must be in when targeting a Contained item                                                                                                                                                                                                        |
-| Hide                 | bool       | false  | Only valid when used in the Containable definitions of an ItemContainer.<br/>Only affects when ItemContainer.hideItems is false. Doesn't override the value.                                                                                                                   |
-| ItemPos              | Vector2?   | Zero   | Overrides the position defined in ItemContainer. Only valid when used in the Containable definitions of an ItemContainer.                                                                                                                                                      |
+| 属性                 | 类型       | 默认值 | 描述                                                                                                                                                        |
+| -------------------- | ---------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ExcludeBroken        | bool       | true   | 是否应排除损坏（耐久为 0）的物品？                                                                                                                          |
+| RequireEmpty         | bool       | false  | 是否只将空的物品栏视为有效？可用于例如让物品在其内部没有任何东西时执行某个动作。                                                                            |
+| ExcludeFullCondition | bool       | false  | 是否应排除满耐久（100%）的物品？                                                                                                                            |
+| AllowVariants        | bool       | true   | 物品变体是否被视为有效？                                                                                                                                    |
+| Rotation             | float      | 0      | 仅当用于 ItemContainer 的 Containable 定义时有效。<br/>可用于覆盖容器中特定物品的旋转。                                                                     |
+| SetActive            | bool       | false  | 仅当用于 ItemContainer 的 Containable 定义时有效。<br/>可用于强制特定物品在容器内保持激活状态（例如挂在枪上的手电筒）。                                     |
+| Msg                  | Identifier | ""     | 仅对 ItemComponent 的 RequiredItems 有效。未找到所需物品时显示的消息的本地化标签（例如关于缺少弹药或燃料的通知）。                                          |
+| Optional             | bool       | false  | 仅对 ItemComponent 的 RequiredItems 有效。可用于将需求设为可选，<br/>意味着你不需要拥有该物品就能与某物交互，但拥有它仍可能影响交互效果（例如用撬棍撬门）。 |
+| IgnoreInEditor       | bool       | false  | 仅对 ItemComponent 的 RequiredItems 有效。可用于在潜艇编辑器中忽略该需求，<br/>便于例如重新连接需要某种特殊工具才能重新布线的设备。                         |
+| MatchOnEmpty         | bool       | false  | 是否将空的物品栏视为有效？可用于例如在物品内部有特定物品或什么都没有时执行某个动作。                                                                        |
+| TargetSlot           | int        | -1     | 以 Contained 物品为目标时，目标必须处于的槽位索引                                                                                                           |
+| Hide                 | bool       | false  | 仅当用于 ItemContainer 的 Containable 定义时有效。<br/>只在 ItemContainer.hideItems 为 false 时有效。不会覆盖该值。                                         |
+| ItemPos              | Vector2?   | Zero   | 覆盖 ItemContainer 中定义的位置。仅当用于 ItemContainer 的 Containable 定义时有效。                                                                         |
 
 

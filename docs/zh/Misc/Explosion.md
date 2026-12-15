@@ -7,40 +7,40 @@ title: "Explosion"
 
 
 ## Explosion
-Explosions are area of effect attacks that can damage characters, items and structures.
+爆炸是可以伤害角色、物品和结构的范围效果攻击。
 
 此类型还支持以下定义的属性：[Attack](Attack.md)
 
 ### 属性 {#attributes}
 
-| 属性                     | 类型     | 默认值                                                                                        | 描述                                                                                                                            |
-| ------------------------ | -------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| force                    | float    | 0                                                                                             | How much force the explosion applies to the characters.                                                                         |
-| sparks                   | bool     | Same as showEffects                                                                           | Whether a spark particle effect is created when the explosion happens.                                                          |
-| shockwave                | bool     | Same as showEffects                                                                           | Whether a shockwave particle effect is created when the explosion happens.                                                      |
-| flames                   | bool     | Same as showEffects                                                                           | Whether a flame particle effect is created when the explosion happens.                                                          |
-| underwaterBubble         | bool     | Same as showEffects                                                                           | Whether a underwater bubble particle effect is created when the explosion happens.                                              |
-| smoke                    | bool     | Same as showEffects                                                                           | Whether a smoke particle effect is created when the explosion happens.                                                          |
-| playTinnitus             | bool     | Same as showEffects                                                                           | Whether the explosion plays a tinnitus sound to players who get hit by it.                                                      |
-| applyFireEffects         | bool     | true if showEffects is true and flames haven't been explicitly set to false, false otherwise. | Whether the explosion executes 'OnFire' status effects on the items it hits.                                                    |
-| ignoreFireEffectsForTags | string[] | []                                                                                            | List of item tags that the explosion ignores when applying fire effects.                                                        |
-| ignoreCover              | bool     | false                                                                                         | When set to true, the explosion don't deal less damage when the target is behind a solid object.                                |
-| OnlyInside               | bool     | false                                                                                         | Whether the explosion only affects characters inside a submarine.                                                               |
-| OnlyOutside              | bool     | false                                                                                         | Whether the explosion only affects characters outside a submarine.                                                              |
-| flash                    | bool     | Same as showEffects                                                                           | Whether a flash effect is created when the explosion happens.                                                                   |
-| flashDuration            | float    | 0.05                                                                                          | How long the light source created by the explosion lasts.                                                                       |
-| flashColor               | Color    | LightYellow                                                                                   | Color of the light source created by the explosion.                                                                             |
-| EmpStrength              | float    | 0                                                                                             | Strength of the EMP effect created by the explosion.                                                                            |
-| BallastFloraDamage       | float    | 0                                                                                             | How much damage the explosion does to ballast flora.                                                                            |
-| itemRepairStrength       | float    | 0                                                                                             | How much the explosion repairs items.                                                                                           |
-| decal                    | string   | ""                                                                                            | Identifier of the decal the explosion creates on the background structure it explodes over.<br/>Set to empty string to disable. |
-| decalSize,decalsize      | float    | 1                                                                                             | Relative size of the decal created by the explosion.                                                                            |
-| cameraShake              | float    | 10% of the range if showEffects is true, 0 otherwise.                                         | Intensity of the screen shake effect.                                                                                           |
-| cameraShakeRange         | float    | Same as attack range if showEffects is true, 0 otherwise.                                     | How far away does the camera shake effect reach.                                                                                |
-| screenColorRange         | float    | 10% of the range if showEffects is true, 0 otherwise.                                         | How far away can the screen color effect be seen.                                                                               |
-| screenColor              | Color    | Transparent                                                                                   | Color tint to apply to the player's screen when in range of the explosion.                                                      |
-| screenColorDuration      | float    | 0.1                                                                                           | How long the screen color effect lasts.                                                                                         |
-| flashRange               | float?   | 100                                                                                           | How large the light source created by the explosion is.                                                                         |
-| showEffects              | bool     | true                                                                                          | Used to enable all particle effects without having to specify them one by one.                                                  |
+| 属性                     | 类型     | 默认值                                                                    | 描述                                                                    |
+| ------------------------ | -------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| force                    | float    | 0                                                                         | 爆炸对角色施加的力的大小。                                              |
+| sparks                   | bool     | 同 showEffects                                                            | 爆炸发生时是否创建火花粒子效果。                                        |
+| shockwave                | bool     | 同 showEffects                                                            | 爆炸发生时是否创建冲击波粒子效果。                                      |
+| flames                   | bool     | 同 showEffects                                                            | 爆炸发生时是否创建火焰粒子效果。                                        |
+| underwaterBubble         | bool     | 同 showEffects                                                            | 爆炸发生时是否创建水下气泡粒子效果。                                    |
+| smoke                    | bool     | 同 showEffects                                                            | 爆炸发生时是否创建烟雾粒子效果。                                        |
+| playTinnitus             | bool     | 同 showEffects                                                            | 爆炸是否对受到影响的玩家播放耳鸣音效。                                  |
+| applyFireEffects         | bool     | 若 showEffects 为 true 且 flames 未显式设为 false 则为 true，否则为 false | 爆炸是否对其击中的物品执行 'OnFire' 状态效果。                          |
+| ignoreFireEffectsForTags | string[] | []                                                                        | 爆炸在施加火焰效果时忽略的物品标签列表。                                |
+| ignoreCover              | bool     | false                                                                     | 设为 true 时，当目标位于坚固物体后方，爆炸不会减少伤害。                |
+| OnlyInside               | bool     | false                                                                     | 爆炸是否只影响潜艇内的角色。                                            |
+| OnlyOutside              | bool     | false                                                                     | 爆炸是否只影响潜艇外的角色。                                            |
+| flash                    | bool     | 同 showEffects                                                            | 爆炸发生时是否创建闪光效果。                                            |
+| flashDuration            | float    | 0.05                                                                      | 爆炸产生的光源持续的时间。                                              |
+| flashColor               | Color    | LightYellow                                                               | 爆炸产生的光源颜色。                                                    |
+| EmpStrength              | float    | 0                                                                         | 爆炸产生的 EMP 效果强度。                                               |
+| BallastFloraDamage       | float    | 0                                                                         | 爆炸对压载植物（ballast flora）造成的伤害。                             |
+| itemRepairStrength       | float    | 0                                                                         | 爆炸修复物品的程度。                                                    |
+| decal                    | string   | ""                                                                        | 爆炸在其上方爆炸的背景结构上创建的贴花标识符。<br/>设为空字符串可禁用。 |
+| decalSize,decalsize      | float    | 1                                                                         | 爆炸创建的贴花的相对大小。                                              |
+| cameraShake              | float    | 若 showEffects 为 true 则为范围的 10%，否则为 0                           | 镜头震动效果的强度。                                                    |
+| cameraShakeRange         | float    | 若 showEffects 为 true 则同攻击范围，否则为 0                             | 镜头震动效果的作用距离。                                                |
+| screenColorRange         | float    | 若 showEffects 为 true 则为范围的 10%，否则为 0                           | 屏幕颜色效果可见的距离。                                                |
+| screenColor              | Color    | Transparent（透明）                                                       | 在爆炸范围内时应用到玩家屏幕的颜色色调。                                |
+| screenColorDuration      | float    | 0.1                                                                       | 屏幕颜色效果的持续时间。                                                |
+| flashRange               | float?   | 100                                                                       | 爆炸产生的光源大小。                                                    |
+| showEffects              | bool     | true                                                                      | 用于一次性启用所有粒子效果，而无需逐个指定。                            |
 
 
