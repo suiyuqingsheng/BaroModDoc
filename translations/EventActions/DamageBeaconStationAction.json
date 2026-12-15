@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "Can be used to disconnect wires and break devices and walls in beacon stations. Useful if you want the beacon to be in tact by default, and use events to determine whether it should be e.g. manned by bandits, or destroyed and infested by monsters.": "可用于断开信标站中的线路，并破坏设备和墙壁。如果你希望信标默认保持完好，并通过事件来决定它是被强盗占领，还是被摧毁并被怪物肆虐，这会很有用。",
+    "Probability of disconnecting wires (0.5 = 50% chance of disconnecting any given wire, 1 = all wires disconnected).": "断开线路的概率（0.5 = 每条线路有 50% 的几率断开，1 = 所有线路断开）。",
+    "Probability of a wall sections leaking (0.5 = 50% creating a leak on any given wall section, 1 = all walls leak).": "墙壁区段漏水的概率（0.5 = 每个墙壁区段有 50% 的几率产生漏水，1 = 所有墙壁都漏水）。",
+    "Probability of devices being damaged (0.5 = 50% chance of damaging any given devices, 1 = all devices are damaged).": "设备受损的概率（0.5 = 每个设备有 50% 的几率受损，1 = 所有设备都受损）。"
+  }
+}

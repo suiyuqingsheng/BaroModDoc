@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "Check whether a specific character has a specific talent.": "检查特定角色是否拥有特定天赋。",
+    "Identifier of the talent to check for.": "要检查的天赋的标识符。",
+    "Tag of the character to check.": "要检查的角色的标签。"
+  }
+}

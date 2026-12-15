@@ -1,0 +1,15 @@
+{
+  "strings": {
+    "Current water amount in the planter.": "种植箱中的当前水量。",
+    "Maximum water the planter can hold.": "种植箱可容纳的最大水量。",
+    "How much water per second seeps into the planter when it's immersed in seawater, in the same units as the planter's water capacity is defined. If this is the same as MaxWater, it takes one second of immersion to completely fill the planter with water.": "种植箱浸入海水时每秒渗入的水量，其单位与种植箱水容量定义的单位相同。若此值与 MaxWater 相同，则浸入一秒即可将种植箱完全装满水。",
+    "When true, the planter's UI panel shows a slider for TargetWaterLevel. Note that it's up to XML to act on that. Defaults to false.": "为 true 时，种植箱的 UI 面板会显示 TargetWaterLevel 的滑块。注意需要由 XML 来根据该值执行操作。默认为 false。",
+    "Target water level for the planter, as a percentage of MaxWater (0-100). Note that it's up to XML to act on this, this property only makes sure the value gets stored and synced.": "种植箱的目标水位，以 MaxWater 的百分比表示（0-100）。注意需要由 XML 来根据该值执行操作，此属性仅确保该值被存储和同步。",
+    "True while the planter is over its TargetWaterLevel. Can be used in XML to trigger water level regulation.": "当种植箱水位超过其 TargetWaterLevel 时为 true。可在 XML 中用于触发水位调节。",
+    "True while the planter contains at least one plant that is not dead. Can be used in XML, e.g. in IsActiveConditionals.": "当种植箱中至少有一株未死亡的植物时为 true。可在 XML 中使用，例如在 IsActiveConditionals 中。",
+    "How much salt seeps into the planter per second when it's immersed in seawater.": "种植箱浸入海水时每秒渗入的盐量。",
+    "Salinity percentage in the planter.": "种植箱中的盐度百分比。",
+    "How much fertilizer the planter has.": "种植箱中的肥料量。",
+    "How much fertilizer can the planter hold.": "种植箱可容纳的最大肥料量。"
+  }
+}

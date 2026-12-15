@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "Makes the event jump to a Label somewhere else in the event. Note that using GoTo resets the effects of other, currently active EventActions \\(e.g. closing conversation prompts and stopping the objectives NPCs were forced to do using actions such as CombatAction or NPCWaitAction\\).": "使事件跳转到事件中其他位置的一个 Label。请注意，使用 GoTo 会重置其他当前处于激活状态的 EventAction 的效果（例如关闭对话提示，以及停止 NPC 通过 CombatAction 或 NPCWaitAction 等动作被迫执行的目标）。",
+    "Name of the label to jump to.": "要跳转到的 Label 的名称。",
+    "How many times can this GoTo action be repeated? Can be used to make some parts of an event repeat a limited number of times. If negative or zero, there's no limit.": "此 GoTo 动作可以重复多少次？可用于让事件的某些部分重复有限次数。如果为负数或零，则没有限制。",
+    "By default, jumping to another part in the event closes the active conversation prompt. Use this if if you want to keep it open instead.": "默认情况下，跳转到事件中的其他部分会关闭当前激活的对话提示。如果你希望改为保持其打开，请使用此项。"
+  }
+}

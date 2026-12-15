@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "The distance at which the item can spray walls.": "物品可喷涂墙壁的距离。",
+    "How fast the item changes the color of the walls.": "物品改变墙壁颜色的速度。",
+    "How fast the item cleans dirty walls.": "物品清洁脏污墙壁的速度。"
+  }
+}

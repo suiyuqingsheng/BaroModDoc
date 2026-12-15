@@ -1,0 +1,13 @@
+{
+  "strings": {
+    "Check whether there's at least / at most some number of entities matching some specific criteria.": "检查匹配某些特定条件的实体数量是否至少/至多为某个数量。",
+    "Tag of the entities to check.": "要检查的实体的标签。",
+    "Optional second tag. Can be used if the target must have two different tags.": "可选的第二个标签。当目标必须具有两个不同标签时可以使用。",
+    "Optional tag of a hull the target must be inside.": "目标必须位于其内部的船体的可选标签。",
+    "Minimum number of matching entities for the check to succeed. If omitted or negative, there is no minimum amount.": "检查成功所需的匹配实体最小数量。如果省略或为负数，则没有最小数量限制。",
+    "Maximum number of matching entities for the check to succeed. If omitted or negative, there is no maximum amount.": "检查成功所需的匹配实体最大数量。如果省略或为负数，则没有最大数量限制。",
+    "Tag of some other entities to compare the number of targets to. E.g. you could compare the number of entities tagged as \"discoveredhull\" to entities tagged as \"anyhull\". The minimum/maximum amount of entities there must be relative to the other entities is configured using MinPercentageRelativeToTarget and MaxPercentageRelativeToTarget.": "用于比较目标数量的其他实体的标签。例如，你可以将标记为 \"discoveredhull\" 的实体数量与标记为 \"anyhull\" 的实体数量进行比较。相对于其他实体所需的最小/最大实体数量百分比通过 MinPercentageRelativeToTarget 和 MaxPercentageRelativeToTarget 配置。",
+    "Minimum amount of targets, as a percentage of the number of entities tagged with CompareToTarget. E.g. you could compare the number of entities tagged as \"discoveredhull\" to entities tagged as \"anyhull\" to require 50% of hulls to be discovered.": "目标的最小数量，以标记为 CompareToTarget 的实体数量的百分比表示。例如，你可以将标记为 \"discoveredhull\" 的实体数量与标记为 \"anyhull\" 的实体数量进行比较，以要求 50% 的船体已被发现。",
+    "Maximum amount of targets, as a percentage of the number of entities tagged with CompareToTarget. E.g. you could compare the number of entities tagged as \"floodedhull\" to entities tagged as \"anyhull\" to require less than 50% of hulls to be flooded.": "目标的最大数量，以标记为 CompareToTarget 的实体数量的百分比表示。例如，你可以将标记为 \"floodedhull\" 的实体数量与标记为 \"anyhull\" 的实体数量进行比较，以要求少于 50% 的船体被淹没。"
+  }
+}

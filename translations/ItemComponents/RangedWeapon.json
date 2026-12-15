@@ -1,0 +1,21 @@
+{
+  "strings": {
+    "The position of the barrel as an offset from the item's center (in pixels). Determines where the projectiles spawn.": "枪管的位置，以相对物品中心的偏移量表示（单位：像素）。决定射弹生成的位置。",
+    "How long the user has to wait before they can fire the weapon again (in seconds).": "使用者再次开火前必须等待的时间（单位：秒）。",
+    "Weapons skill requirement to reload at normal speed.": "以正常速度装填所需的武器技能要求。",
+    "Reload time at 0 skill level. Reload time scales with skill level up to the Weapons skill requirement.": "技能等级为 0 时的装填时间。装填时间随技能等级提升而缩短，直至达到武器技能要求。",
+    "Tells the AI to hold the trigger down when it uses this weapon": "指示 AI 在使用此武器时保持按住扳机",
+    "Tells the AI to keep aiming for this duration after firing the weapon.": "指示 AI 在武器开火后继续瞄准此持续时间。",
+    "How many projectiles the weapon launches when fired once.": "武器每次开火时发射的射弹数量。",
+    "Random spread applied to the firing angle of the projectiles when used by a character with sufficient skills to use the weapon (in degrees).": "当具备足够技能使用该武器的角色使用它时，施加到射弹发射角度上的随机散布（单位：度）。",
+    "Random spread applied to the firing angle of the projectiles when used by a character with insufficient skills to use the weapon (in degrees).": "当技能不足以使用该武器的角色使用它时，施加到射弹发射角度上的随机散布（单位：度）。",
+    "The impulse applied to the physics body of the projectile (the higher the impulse, the faster the projectiles are launched). Sum of weapon + projectile.": "施加到射弹物理体上的冲量（冲量越高，射弹发射速度越快）。取武器与射弹之和。",
+    "Percentage of damage mitigation ignored when hitting armored body parts (deflecting limbs). Sum of weapon + projectile.": "命中带护甲的身体部位（会偏转的肢体）时被忽略的伤害减免百分比。取武器与射弹之和。",
+    "Weapon's damage modifier": "武器的伤害修正系数",
+    "The time required for a charge-type turret to charge up before able to fire.": "蓄力型炮塔在能够开火前所需的蓄力时间。",
+    "Penalty multiplier to reload time when dual-wielding.": "双持时对装填时间的惩罚乘数。",
+    "Additive penalty to accuracy (spread angle) when dual-wielding.": "双持时对精度（散布角）的叠加惩罚。",
+    "Pitch slides from X to Y over the charge time": "音高（Pitch）在蓄力时间内从 X 滑动到 Y",
+    "The scale of the crosshair sprite (if there is one).": "准星精灵图的缩放比例（如果有的话）。"
+  }
+}

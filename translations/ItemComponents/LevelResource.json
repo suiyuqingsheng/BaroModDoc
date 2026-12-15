@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "How long it takes to deattach the item from the level walls (in seconds).": "将物品从关卡墙壁上分离所需的时间（秒）。",
+    "How far along the item is to being deattached. When the timer goes above DeattachDuration, the item is deattached.": "物品分离的进度。当计时器超过 DeattachDuration 时，物品即被分离。",
+    "How much the position of the item can vary from the wall the item spawns on.": "物品位置相对于其生成所在墙壁可偏离的程度。"
+  }
+}

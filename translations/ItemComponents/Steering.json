@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "Is autopilot currently on or not?": "自动驾驶当前是否开启？",
+    "How full the ballast tanks should be when the submarine is not being steered upwards/downwards. Can be used to compensate if the ballast tanks are too large/small relative to the size of the submarine.": "当潜艇未向上/向下操控时压载舱应保持的充盈程度。可用于在压载舱相对于潜艇尺寸过大/过小时进行补偿。",
+    "How close the docking port has to be to another docking port for the docking mode to become active.": "对接端口必须离另一个对接端口多近才能使对接模式激活。"
+  }
+}

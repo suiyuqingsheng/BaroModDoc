@@ -1,0 +1,17 @@
+{
+  "strings": {
+    "Tags a specific entity. Tags are used by other actions to refer to specific entities. The tags are event\\-specific, i.e. you cannot use a tag that was added by another event to refer to an entity.": "为特定实体添加标签。标签供其他动作引用特定实体。标签是事件专属的，也就是说，你不能使用由另一个事件添加的标签来引用实体。",
+    "What criteria to use to select the entities to target. Valid values are players, player, traitor, nontraitor, nontraitorplayer, bot, crew, humanprefabidentifier:[id], jobidentifier:[id], structureidentifier:[id], structurespecialtag:[tag], itemidentifier:[id], itemtag:[tag], persistenttag:[tag], hull, playersubmarineoutpostentrancehull, hullname:[name], submarine:[type], eventtag:[tag], speciesname:[id]. More than one can be given (separated by a ;), but note that this will include any entity that matches even just one of the criteria.": "选择目标实体所用的条件。有效值包括 players、player、traitor、nontraitor、nontraitorplayer、bot、crew、humanprefabidentifier:[id]、jobidentifier:[id]、structureidentifier:[id]、structurespecialtag:[tag]、itemidentifier:[id]、itemtag:[tag]、persistenttag:[tag]、hull、playersubmarineoutpostentrancehull、hullname:[name]、submarine:[type]、eventtag:[tag]、speciesname:[id]。可以提供多个（用 ; 分隔），但请注意，只要实体匹配其中任意一个条件就会被包含。",
+    "The tag to apply to the target.": "要应用到目标上的标签。",
+    "The type of submarine the target needs to be in.": "目标需要所在的潜艇类型。",
+    "The team the target needs to be on.": "目标需要所属的队伍。",
+    "If set, the target must be in an outpost module that has this tag.": "若设置，目标必须位于带有此标签的前哨站模块中。",
+    "Should incapacitated (e.g. dead, paralyzed, unconscious) characters be ignored, i.e. not considered valid targets?": "是否忽略失去行动能力（例如死亡、瘫痪、失去意识）的角色，即不将其视为有效目标？",
+    "Can items that have been set to be hidden in-game be tagged? Defaults to false.": "在游戏中被设置为隐藏的物品是否可以被添加标签？默认为 false。",
+    "Can items that aren't interactable by players (see IsPlayerTeamInteractable) be tagged? Defaults to true, for backwards compatibility reasons and because the TagAction can't tell whether the tag is going to be used for something that requires interaction, or whether it's for example just a distance check.": "玩家无法交互的物品（参见 IsPlayerTeamInteractable）是否可以被添加标签？默认为 true，这是出于向后兼容的考虑，也因为 TagAction 无法判断该标签将用于需要交互的用途，还是仅用于例如距离检查。",
+    "If there are multiple matching targets, should all of them be tagged or one chosen randomly?": "如果有多个匹配的目标，是为所有目标添加标签，还是随机选择一个？",
+    "If choosing a random target, targets with this tag can optionally be excluded.": "如果随机选择目标，可以选择排除带有此标签的目标。",
+    "Should the event continue if the TagAction can't find any valid targets?": "如果 TagAction 找不到任何有效目标，事件是否应继续？",
+    "If larger than 0, the specified percentage of the matching targets are tagged. Between 0-100.": "如果大于 0，则为指定百分比的匹配目标添加标签。取值范围为 0-100。"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "strings": {
+    "Identifier of the item to spawn, does nothing if SpeciesName is set. Separate by comma to have multiple items spawn at random.": "要生成的物品的标识符，若设置了 SpeciesName 则不起作用。用逗号分隔可随机生成多个物品。",
+    "Species name of the creature to spawn, takes priority if ItemIdentifier is set. Separate by comma to have multiple creatures spawn at random.": "要生成的生物的种类名称，若设置了 ItemIdentifier 则优先。用逗号分隔可随机生成多个生物。",
+    "Only spawn if crew members are within certain area": "仅当船员位于特定区域内时才生成",
+    "Shape of the area where crew members need to stay": "船员需要停留的区域的形状",
+    "Size of the rectangle where crew members need to stay. Does nothing if CrewAreaShape is set to Circle": "船员需要停留的矩形的尺寸。若 CrewAreaShape 设为 Circle 则不起作用",
+    "Radius of the circle to spawn stuff in. Does nothing if CrewAreaShape is set to Rectangle": "生成物体的圆形半径。若 CrewAreaShape 设为 Rectangle 则不起作用",
+    "Offset of the crew area from the center of the item": "船员区域相对于物品中心的偏移量",
+    "Shape of the area where enemies or items are spawned": "生成敌人或物品的区域的形状",
+    "Size of the rectangle where items or creatures will be spawned. Does nothing if SpawnAreaShape is set to Circle": "将生成物品或生物的矩形的尺寸。若 SpawnAreaShape 设为 Circle 则不起作用",
+    "Radius of the circle where items or creatures will be spawned. Does nothing if SpawnAreaShape is set to Rectangle": "将生成物品或生物的圆形半径。若 SpawnAreaShape 设为 Rectangle 则不起作用",
+    "Offset of the spawn area from the center of the item": "生成区域相对于物品中心的偏移量",
+    "Time range between spawn attempts in seconds. Set both to a negative value to disable automatic spawning.": "每次生成尝试之间的时间范围（以秒为单位）。将两者都设为负值可禁用自动生成。",
+    "Minumum and maximum amount of items or creatures to spawn in one attempt": "单次尝试中生成物品或生物的最小和最大数量",
+    "Total maximum amount of items or creatures that can be spawned. 0 = unrestricted.": "可生成物品或生物的总最大数量。0 = 不受限制。",
+    "Amount of items or creatures in the spawn area that will prevent further items or creatures from being spawned. 0 = unrestricted.": "生成区域内的物品或生物数量达到此值后将阻止继续生成物品或生物。0 = 不受限制。",
+    "Inflate the circle of rectangle by this value to extend the area that counts towards the maximum amount of items or enemies to be spawned": "用此值膨胀圆形或矩形，以扩大计入可生成物品或敌人最大数量的区域",
+    "Should the \"spawn monsters\" setting affect this item in the PvP mode?": "在 PvP 模式下，“生成怪物”设置是否应影响此物品？"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "The output of the item is restricted below this value.": "物品的输出被限制在此值以下。",
+    "The output of the item is restricted above this value.": "物品的输出被限制在此值以上。",
+    "The item must have received signals to both inputs within this timeframe to output the result. If set to 0, the inputs must be received at the same time.": "物品必须在此时限内收到两个输入的信号才会输出结果。若设为 0，则两个输入必须同时收到信号。"
+  }
+}

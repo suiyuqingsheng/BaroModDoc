@@ -1,0 +1,16 @@
+{
+  "strings": {
+    "Provides methods for registering custom implementations of `ItemComponent` that can be added to items.": "提供用于注册可添加到物品的自定义 `ItemComponent` 实现的方法。",
+    "Registers a custom item component to be recognized by the game.": "注册一个自定义物品组件，使游戏能够识别它。",
+    "Registers multiple custom item components to be recognized by the game.": "注册多个自定义物品组件，使游戏能够识别它们。",
+    "Registers all types in the calling plugin that inherit `ItemComponent`.": "注册调用插件中所有继承 `ItemComponent` 的类型。",
+    "Adds a custom item component to an already existing item.": "将自定义物品组件添加到已存在的物品上。",
+    "list of types inheriting `ItemComponent` to register.": "要注册的继承 `ItemComponent` 的类型列表。",
+    "if a type does not inherit `ItemComponent`.": "如果某个类型未继承 `ItemComponent`。",
+    "The method will find all types in the calling assembly that inherit `ItemComponent` via reflection and register them using [`RegisterItemComponents`](#registeritemcomponents).": "该方法会通过反射查找调用程序集中所有继承 `ItemComponent` 的类型，并使用 [`RegisterItemComponents`](#registeritemcomponents) 注册它们。",
+    "Identifier of the item to add the component to.": "要添加组件的物品的标识符。",
+    "The initial prefab element of the item component.": "物品组件的初始预制体元素。",
+    "Implementation of `ItemComponent` to register.": "要注册的 `ItemComponent` 实现。",
+    "MyItemComponent.cs:": "MyItemComponent.cs："
+  }
+}

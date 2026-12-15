@@ -1,0 +1,15 @@
+{
+  "strings": {
+    "How should the character behave when idling (not doing any particular task)?": "角色空闲（未执行任何特定任务）时应如何表现？",
+    "Can the character speak any random lines, or just ones specifically meant for the job?": "角色是可以说任意随机台词，还是只能说专门为该职业准备的台词？",
+    "The number of these characters in the crew the player starts with in the single player campaign.": "在单人战役中玩家初始船员里此类角色的数量。",
+    "Determines the order of the characters in the campaign setup ui.": "决定角色在战役设置界面中的顺序。",
+    "If set to true, a client that has chosen this as their preferred job will get it regardless of the maximum number or the amount of spawnpoints in the sub.": "如果设为 true，选择此职业作为首选职业的客户端将获得该职业，无论最大数量或潜艇中的出生点数量如何。",
+    "How many crew members can have the job (e.g. only one captain etc).": "可以拥有该职业的船员数量（例如仅一名船长等）。",
+    "How many crew members are required to have the job. I.e. if one captain is required, one captain is chosen even if all the players have set captain to lowest preference.": "必须拥有该职业的船员数量。也就是说，如果要求一名船长，即使所有玩家都将船长设为最低偏好，也会选出一名船长。",
+    "Minimum amount of karma a player must have to get assigned this job.": "玩家被分配该职业所需的最低业力值。",
+    "Multiplier on the base hiring cost when hiring the character from an outpost.": "在前哨站雇佣该角色时基础雇佣费用的乘数。",
+    "How much the vitality of the character is increased/reduced from the default value (e.g. 10 = 110 total vitality if the default vitality is 100.).": "角色的活力相对默认值的增加/减少量（例如，如果默认活力为 100，则 10 = 总活力 110。）。",
+    "Hidden jobs are not selectable by players, but can be used by e.g. outpost NPCs.": "隐藏职业无法由玩家选择，但可供例如前哨站 NPC 使用。"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "strings": {
+    "The range of the emitted light. Higher values are more performance-intensive.": "发射光的范围。数值越高，性能开销越大。",
+    "Should structures cast shadows when light from this light source hits them. Disabling shadows increases the performance of the game, and is recommended for lights with a short range. Lights that are set to be drawn behind subs don't cast shadows, regardless of this setting.": "当来自此光源的光照射到结构时，结构是否投射阴影。禁用阴影可提高游戏性能，建议用于短范围的光源。设置为绘制在潜艇后方的光无论此设置如何都不会投射阴影。",
+    "Lights drawn behind submarines don't cast any shadows and are much faster to draw than shadow-casting lights. It's recommended to enable this on decorative lights outside the submarine's hull.": "绘制在潜艇后方的光不会投射任何阴影，且绘制速度比投射阴影的光快得多。建议对潜艇外壳外的装饰灯启用此项。",
+    "Tag of the sound (defined in sounds.xml) played when the light flickers due to low voltage.": "当灯因低电压而闪烁时播放的声音标签（在 sounds.xml 中定义）。",
+    "Is the light currently on.": "灯当前是否亮着。",
+    "How heavily the light flickers. 0 = no flickering, 1 = the light will alternate between completely dark and full brightness.": "灯闪烁的剧烈程度。0 = 不闪烁，1 = 灯会在完全熄灭和最大亮度之间交替。",
+    "How fast the light flickers.": "灯闪烁的速度。",
+    "How rapidly the light pulsates (in Hz). 0 = no blinking.": "灯脉动的速度（以 Hz 为单位）。0 = 不闪烁。",
+    "How much light pulsates. 0 = not at all, 1 = alternates between full brightness and off.": "灯脉动的程度。0 = 完全不脉动，1 = 在最大亮度和熄灭之间交替。",
+    "How rapidly the light blinks on and off (in Hz). 0 = no blinking.": "灯开关闪烁的速度（以 Hz 为单位）。0 = 不闪烁。",
+    "The color of the emitted light (R,G,B,A).": "发射光的颜色（R,G,B,A）。",
+    "If enabled, the component will ignore continuous signals received in the toggle input (i.e. a continuous signal will only toggle it once).": "若启用，组件将忽略在开关输入中收到的连续信号（即连续信号只会使其切换一次）。",
+    "Should the light sprite be drawn on the item using alpha blending, in addition to being rendered in the light map? Can be used to make the light sprite stand out more.": "除了在光照贴图中渲染之外，是否还在物品上使用 Alpha 混合绘制光精灵？可用于让光精灵更加突出。",
+    "Offset of the light from the position of the item (in pixels).": "光相对于物品位置的偏移量（以像素为单位）。",
+    "Amount of plant light emitted by this light source. 0 = none.": "此光源发射的植物光照量。0 = 无。",
+    "The scale of the light sprite.": "光精灵的缩放比例。"
+  }
+}

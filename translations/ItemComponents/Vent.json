@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "Should oxygen from the vent increase the oxygen level of the hull it is in?": "来自通风口的氧气是否应提高其所在船体舱室的氧气水平？",
+    "Makes the vent pull a fixed amount of oxygen from linked vents, regardless of this vent's hull oxygen level.": "使通风口从关联通风口抽取固定量的氧气，而不论此通风口所在舱室的氧气水平如何。",
+    "Automatically links any vents that have the specified tag or id when this item spawns. Note that any previous links are cleared, meaning that manually placed links done through the submarine editor are lost.": "此物品生成时，自动关联具有指定标签或 id 的所有通风口。注意会清除先前的所有连接，这意味着通过潜艇编辑器手动放置的连接将会丢失。"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "strings": {
+    "The maximum distance the wire can extend (in pixels).": "电线可延伸的最大距离（像素）。",
+    "If enabled, the wire will not be visible in connection panels outside the submarine editor.": "如果启用，电线在潜艇编辑器之外的连接面板中将不可见。",
+    "If enabled, this wire will be ignored by the \"Lock all default wires\" setting.": "如果启用，此电线将被“锁定所有默认电线”设置忽略。",
+    "If enabled, this wire will use the sprite depth instead of a constant depth.": "如果启用，此电线将使用精灵深度而非固定深度。",
+    "If disabled, the wire will not be dropped from the inventory it's in when connected from both ends. Used in circuit box to store the wires inside the box.": "如果禁用，当电线两端都连接时不会从所在物品栏中掉落。用于电路盒，以将电线存放在盒内。"
+  }
+}

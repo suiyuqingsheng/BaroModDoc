@@ -1,0 +1,15 @@
+{
+  "strings": {
+    "The maximum amount of force applied to the triggering entitites.": "施加到触发实体的最大力。",
+    "The maximum amount of directional force applied to the triggering entitites.": "施加到触发实体的最大方向力。",
+    "If true, DirectionalForce is relative to the angle between the target and the item, Similar to Force.<br/>If false, it always pushes in the same direction, with respect to the item's rotation.": "若为 true，DirectionalForce 相对于目标与物品之间的角度，类似于 Force。<br/>若为 false，则始终相对于物品的旋转朝同一方向推动。",
+    "If false, no vertical force will be applied.": "若为 false，则不会施加垂直方向的力。",
+    "If false, no horizontal force will be applied.": "若为 false，则不会施加水平方向的力。",
+    "Determines if the force gets higher the closer the triggerer is to the center of the trigger.": "决定触发者离触发器中心越近时力是否越大。",
+    "Determines if the force fluctuates over time or if it stays constant.": "决定力是随时间波动还是保持恒定。",
+    "Maximum velocity the forces can accelerate the target to.": "这些力能将目标加速到的最大速度。",
+    "How much the fluctuation affects the force. 1 is the maximum fluctuation, 0 is no fluctuation.": "波动对力的影响程度。1 为最大波动，0 为无波动。",
+    "How fast (cycles per second) the force fluctuates.": "力波动的速度（每秒周期数）。",
+    "How often (in seconds) the force fluctuation is calculated.": "计算力波动的间隔时间（秒）。"
+  }
+}

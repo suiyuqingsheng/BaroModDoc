@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "Increases the skill level of a specific character.": "提高特定角色的技能等级。",
+    "Identifier of the skill to increase.": "要提升的技能标识符。",
+    "How much the skill should increase.": "技能应提升多少。",
+    "Tag of the character(s) whose skill to increase.": "要提升其技能的角色的标签。"
+  }
+}

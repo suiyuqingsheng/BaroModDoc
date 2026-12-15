@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "The item sends the output if both inputs have received a non-zero signal within the timeframe. If set to 0, the inputs must receive a signal at the same time.": "如果两个输入都在此时限内收到非零信号，物品就会发送输出。若设为 0，则两个输入必须同时收到信号。",
+    "The maximum length of the output strings. Warning: Large values can lead to large memory usage or networking issues.": "输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络问题。",
+    "The signal sent when the condition is met.": "满足条件时发送的信号。",
+    "The signal sent when the condition is met (if empty, no signal is sent).": "满足条件时发送的信号（若为空，则不发送任何信号）。"
+  }
+}

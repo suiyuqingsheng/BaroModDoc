@@ -1,0 +1,6 @@
+{
+  "strings": {
+    "Lower limit of the deconstruction time reduction caused by the character missing limbs. For example, 0.25 means missing limbs can reduce the time to 25% at most. Doesn't limit the character's own DeconstructTimeMultiplier.": "因角色缺少肢体而导致的拆解时间缩减的下限。例如 0.25 表示缺少肢体最多可将时间缩减至 25%。不限制角色自身的 DeconstructTimeMultiplier。",
+    "Should this item be removed if the linked character is null?": "如果关联的角色为 null，是否应移除此物品？"
+  }
+}

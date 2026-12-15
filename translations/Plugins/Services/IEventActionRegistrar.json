@@ -1,0 +1,13 @@
+{
+  "strings": {
+    "Provides methods for registering custom event actions to be loaded in `ScriptedEvent`.": "提供用于注册可在 `ScriptedEvent` 中加载的自定义事件动作的方法。",
+    "Registers a custom event action to be recognized by `ScriptedEvent`.": "注册一个自定义事件动作，使 `ScriptedEvent` 能够识别它。",
+    "Registers multiple custom event actions to be recognized by `ScriptedEvent`.": "注册多个自定义事件动作，使 `ScriptedEvent` 能够识别它们。",
+    "Registers all types in the calling plugin that inherit `EventAction`.": "注册调用插件中所有继承 `EventAction` 的类型。",
+    "if a type does not inherit `EventAction`.": "如果某个类型未继承 `EventAction`。",
+    "The method will find all types in the calling assembly that inherit `EventAction` and register them using [`RegisterEventActions`](#registereventactions).": "该方法会查找调用程序集中所有继承 `EventAction` 的类型，并使用 [`RegisterEventActions`](#registereventactions) 注册它们。",
+    "Implementation of `EventAction` to register.": "要注册的 `EventAction` 实现。",
+    "MyEventAction.cs:": "MyEventAction.cs：",
+    "Types of `EventAction` to register.": "要注册的 `EventAction` 类型。"
+  }
+}

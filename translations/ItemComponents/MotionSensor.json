@@ -1,0 +1,17 @@
+{
+  "strings": {
+    "Has the item currently detected movement. Intended to be used by StatusEffect conditionals (setting this value in XML has no effect).": "物品当前是否检测到移动。用于 StatusEffect 条件判断（在 XML 中设置此值无效）。",
+    "Which kind of targets can trigger the sensor?": "哪些类型的目标可以触发传感器？",
+    "Does the sensor react only to certain characters (species names, groups or tags)? Doesn't have an effect, if the Target Type is incorrect.": "传感器是否仅对特定角色（物种名称、组或标签）作出反应？若 Target Type 不正确则无效。",
+    "Should the sensor ignore the bodies of dead characters?": "传感器是否应忽略死亡角色的尸体？",
+    "Horizontal detection range.": "水平检测范围。",
+    "Vertical movement detection range.": "垂直移动检测范围。",
+    "The position to detect the movement at relative to the item. For example, 0,100 would detect movement 100 units above the item.": "相对于物品检测移动的位置。例如，0,100 会检测物品上方 100 个单位处的移动。",
+    "How often the sensor checks if there's something moving near it. Higher values are better for performance.": "传感器检查附近是否有物体移动的频率。数值越高，性能越好。",
+    "The maximum length of the output strings. Warning: Large values can lead to large memory usage or networking issues.": "输出字符串的最大长度。警告：较大的值可能导致内存占用过高或网络问题。",
+    "The signal the item outputs when it has detected movement.": "物品检测到移动时输出的信号。",
+    "The signal the item outputs when it has not detected movement.": "物品未检测到移动时输出的信号。",
+    "How fast the objects within the detector's range have to be moving (in m/s).": "检测器范围内物体的移动速度需达到多少（以 m/s 为单位）。",
+    "Should the sensor trigger when the item itself moves.": "物品自身移动时传感器是否应触发。"
+  }
+}

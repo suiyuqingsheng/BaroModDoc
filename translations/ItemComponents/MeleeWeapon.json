@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "An estimation of how close the item has to be to the target for it to hit. Used by AI characters to determine when they're close enough to hit a target.": "物品需要靠近目标多近才能命中的估计值。AI 角色用它来判断何时已足够接近目标以发起攻击。",
+    "How long the user has to wait before they can hit with the weapon again (in seconds).": "使用者再次用该武器攻击前必须等待的时间（秒）。",
+    "Can the weapon hit multiple targets per swing.": "武器每次挥击是否可以命中多个目标。",
+    "Disable to make the weapon ignore all hit effects when it collides with walls, doors, or other items.": "禁用后，武器在与墙壁、门或其他物品碰撞时将忽略所有命中效果。"
+  }
+}

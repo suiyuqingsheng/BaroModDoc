@@ -1,0 +1,9 @@
+{
+  "strings": {
+    "The maximum range of the sonar.": "声纳的最大范围。",
+    "Should the sonar display the walls of the submarine it is inside.": "声纳是否显示其所在潜艇的墙壁。",
+    "Does the sonar have to be connected to external transducers to work.": "声纳是否必须连接到外部换能器才能工作。",
+    "Should the sonar view be centered on the transducers or the submarine's center of mass. Only has an effect if UseTransducers is enabled.": "声纳视图是以换能器还是潜艇质心为中心。仅当启用 UseTransducers 时有效。",
+    "Does the sonar have mineral scanning mode.": "声纳是否有矿物扫描模式。"
+  }
+}

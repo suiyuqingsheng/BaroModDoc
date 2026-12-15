@@ -1,0 +1,10 @@
+{
+  "strings": {
+    "Check whether a specific connection of an item is wired to a specific kind of connection.": "检查物品的特定连接是否已接到特定类型的连接上。",
+    "Tag of the item to check.": "要检查的物品的标签。",
+    "The name of the connection to check on the target item.": "要在目标物品上检查的连接的名称。",
+    "Tag of the item the connection must be wired to. If omitted, it doesn't matter what the connection is wired to.": "该连接必须接到的物品的标签。如果省略，则连接接到什么物品都无所谓。",
+    "The name of the other connection the connection must be wired to. If omitted, it doesn't matter what the connection is wired to.": "该连接必须接到的另一个连接的名称。如果省略，则连接接到什么对象都无所谓。",
+    "Minimum number of matching connections for the check to succeed.": "检查成功所需的匹配连接的最小数量。"
+  }
+}

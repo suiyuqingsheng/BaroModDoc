@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "Setting this to true (e.g. continuously with a status effect) makes the item deteriorate for a short while, like it would when actively used.": "将其设为 true（例如通过状态效果持续设置）会使物品在短时间内劣化，如同被主动使用时一样。",
+    "How fast the condition of the item deteriorates per second.": "物品状况每秒劣化的速度。",
+    "Minimum initial delay before the item starts to deteriorate.": "物品开始劣化前的最短初始延迟。",
+    "Maximum initial delay before the item starts to deteriorate.": "物品开始劣化前的最长初始延迟。",
+    "The item won't deteriorate spontaneously if the condition is below this value. For example, if set to 10, the condition will spontaneously drop to 10 and then stop dropping (unless the item is damaged further by external factors). Percentages of max condition.": "如果状况低于此值，物品不会自发劣化。例如设为 10 时，状况会自发下降到 10 然后停止下降（除非物品被外部因素进一步损坏）。为最大状况的百分比。",
+    "How low a traitor must get the item's condition for it to start breaking down.": "叛徒必须将物品的状况降低到多低才会使其开始损坏。",
+    "How long will the item spontaneously deteriorate after being sabotaged.": "物品在被蓄意破坏后会自发劣化多长时间。",
+    "The condition of the item has to be below this for it to become repairable. Percentages of max condition.": "物品状况必须低于此值才能被修复。为最大状况的百分比。",
+    "How much faster the device can deteriorate when under stress (e.g. when operating at full speed/power).": "设备在承受压力时（例如以全速/全功率运行时）劣化速度最多能加快多少。",
+    "At what speed/power must the device be operating at to be considered \"under stress\".": "设备必须以多高的速度/功率运行才会被视为“承受压力”。",
+    "How fast the deterioration speed increases when under stress.": "承受压力时劣化速度增加的速度。",
+    "How fast the deterioration speed decreases when not under stress.": "未承受压力时劣化速度降低的速度。",
+    "The amount of time it takes to fix the item with insufficient skill levels.": "技能水平不足时修复物品所需的时间。",
+    "The amount of time it takes to fix the item with sufficient skill levels.": "技能水平足够时修复物品所需的时间。",
+    "An optional description of the needed repairs displayed in the repair interface.": "在修复界面中显示的所需修复的可选描述。"
+  }
+}

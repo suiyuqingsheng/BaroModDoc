@@ -1,0 +1,14 @@
+{
+  "strings": {
+    "Makes an NPC select an item, and operate it if it's something AI characters can operate.": "使 NPC 选择一个物品，并在该物品是 AI 角色能够操作的类型时对其进行操作。",
+    "Tag of the NPC(s) that should operate the item.": "应操作该物品的 NPC 的标签。",
+    "Tag of the item to operate. If it's not something AI characters can or know how to operate, such as a cabinet or an engine, the NPC will just select it.": "要操作的物品的标签。如果它不是 AI 角色能够或知道如何操作的东西（例如柜子或发动机），NPC 只会选中它。",
+    "Name of the component to operate. For example, the Controller component of a periscope or the Reactor component of a nuclear reactor.": "要操作的组件的名称。例如，潜望镜的 Controller 组件或核反应堆的 Reactor 组件。",
+    "Identifier of the option, if there are several ways the item can be operated. For example, \"powerup\" or \"shutdown\" when operating a reactor.": "当物品有多种操作方式时，选项的标识符。例如操作反应堆时的 \"powerup\" 或 \"shutdown\"。",
+    "Should the character equip the item before attempting to operate it (only valid if the item is equippable).": "角色在尝试操作物品前是否应先装备该物品（仅当物品可装备时有效）。",
+    "Should the character start or stop operating the item.": "角色是开始还是停止操作该物品。",
+    "Maximum number of NPCs the action can target. For example, you could only make a specific number of security officers man a periscope.": "该动作可以指定的 NPC 最大数量。例如，你可以只让特定数量的安保人员操作潜望镜。",
+    "AI priority for the action. Uses 100 by default, which is the absolute maximum for any objectives, meaning nothing can be prioritized over it, including the emergency objectives, such as find safety and combat.Setting the priority to 70 would function like a regular order, but with the highest priority.A priority of 60 would make the objective work like a lowest priority order.So, if we'll want the character to operate the item, but still be able to find safety, defend themselves when attacked, or flee from dangers,it's better to use e.g. 70 instead of 100.": "该动作的 AI 优先级。默认使用 100，这是所有目标的绝对最大值，意味着没有任何事情可以优先于它，包括紧急目标，例如寻找安全处和战斗。将优先级设置为 70 的作用类似于常规命令，但具有最高优先级。优先级 60 会使该目标像最低优先级的命令一样工作。因此，如果我们希望角色操作该物品，但仍能找到安全处、受到攻击时自卫或逃离危险，最好使用例如 70 而不是 100。",
+    "The event actions reset when a GoTo action makes the event jump to a different point. Should the NPC stop operating the item when the event resets?": "当 GoTo 动作使事件跳转到其他位置时，事件动作会被重置。事件重置时，NPC 是否应停止操作该物品？"
+  }
+}

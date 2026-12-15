@@ -1,0 +1,14 @@
+{
+  "strings": {
+    "Makes an NPC follow or stop following a specific target.": "使 NPC 跟随或停止跟随特定目标。",
+    "Tag of the NPC(s) that should follow the target.": "应跟随目标的 NPC 的标签。",
+    "Tag of the target. Can be any type of entity: if it's a static one like a device or a hull, the NPC will just stay at the position of that target.": "目标的标签。可以是任意类型的实体：如果是设备或船体之类的静态实体，NPC 只会停留在该目标的位置。",
+    "Should the NPC start or stop following the target?": "NPC 应该开始还是停止跟随目标？",
+    "Should the NPC be forced to walk towards the target?": "是否应强制 NPC 朝目标行走？",
+    "Maximum number of NPCs to target (e.g. you could choose to only make a specific number of security officers follow the player.)": "设为目标的 NPC 最大数量（例如你可以只让特定数量的安保人员跟随玩家）。",
+    "The event actions reset when a GoTo action makes the event jump to a different point. Should the NPC stop following the target when the event resets?": "当 GoTo 动作使事件跳转到其他节点时，事件动作会重置。事件重置时，NPC 是否应停止跟随目标？",
+    "AI priority for the action. Uses 90 by default, which is the priority of the emergency objectives, meaning the character can still react to emergencies, such as find safety and combat, while following.Setting the priority to 100 (the absolute maximum for any objectives) would mean nothing can be prioritized over it, including the emergency objectives.Setting the priority to 70 would function like a regular order, but with the highest priority.A priority of 60 would make the objective work like a lowest priority order.": "该动作的 AI 优先级。默认使用 90，即紧急目标的优先级，这意味着角色在跟随的同时仍然可以响应紧急情况，例如寻找安全和战斗。将优先级设为 100（任何目标的绝对最大值）意味着没有任何目标能优先于它，包括紧急目标。将优先级设为 70 的效果类似于普通命令，但具有最高优先级。优先级 60 会使该目标像最低优先级的命令一样工作。",
+    "If there are multiple entities with the target tag, should each NPC pick a random one of them as its own target (instead of all of them using the first one)? The targets are spread out as evenly as possible, so NPCs only share a target if there are more NPCs than targets.": "如果存在多个带有目标标签的实体，每个 NPC 是否应随机选择其中一个作为自己的目标（而不是所有 NPC 都使用第一个）？目标会尽可能均匀地分配，因此只有在 NPC 数量多于目标数量时，NPC 才会共享目标。",
+    "Optional tag of an entity the NPC should face after reaching the target (instead of facing the target itself).": "可选的实体标签，NPC 到达目标后应面向该实体（而不是面向目标本身）。"
+  }
+}

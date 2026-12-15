@@ -1,0 +1,7 @@
+{
+  "strings": {
+    "The main entry point for a Barotrauma plugin. The interface implements `IDisposable` to allow for cleanup when the plugin is unloaded.": "Barotrauma 插件的主要入口点。该接口实现了 `IDisposable`，以便在插件卸载时进行清理。",
+    "Used to initialize the plugin. This is where you would call plugin services to register events, hooks and whatever else you need.": "用于初始化插件。你可以在这里调用插件服务来注册事件、钩子以及你需要的其他内容。",
+    "Called after all the content of the content package has been loaded.": "在内容包的所有内容加载完毕后调用。"
+  }
+}

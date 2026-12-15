@@ -1,0 +1,9 @@
+{
+  "strings": {
+    "Can the item be damaged if too much power is supplied to the power grid.": "向电网输送过多功率时物品是否会受损。",
+    "How much power has to be supplied to the grid relative to the load before item starts taking damage. E.g. a value of 2 means that the grid has to be receiving twice as much power as the devices in the grid are consuming.": "相对于负载，向电网输送多少功率后物品才开始受损。例如值为 2 表示电网接收的功率必须达到电网中设备消耗量的两倍。",
+    "The probability for a fire to start when the item breaks.": "物品损坏时引发火灾的概率。",
+    "Tag of the sound (defined in sounds.xml) played when the item breaks due to overvoltage.": "物品因过压而损坏时播放的声音标签（定义于 sounds.xml）。",
+    "Is the item currently overloaded. Intended to be used by StatusEffect conditionals (setting the value from XML is not recommended).": "物品当前是否过载。专供 StatusEffect 条件判断使用（不建议在 XML 中设置该值）。"
+  }
+}
